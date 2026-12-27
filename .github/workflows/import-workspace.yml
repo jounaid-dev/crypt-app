@@ -18,16 +18,15 @@ jobs:
       - name: Download and verify change archive
         run: |
           set -euo pipefail
-          curl -fsSL "https://tmpfiles.org/dl/1798392955.0ff1448fea21c88b/w6AFxa24rD6v/crypt-changes.tar.gz" -o /tmp/changes.tar.gz
-          echo "2d36bc49b041eaacedd856802fb5b994c030c24952c400662dc923c05ec6e7c4  /tmp/changes.tar.gz" | sha256sum -c -
+          curl -fsSL "https://tmpfiles.org/dl/1798393261.3d05156bb1e86976/whAcxEGq6SOj/crypt-changes.tar.gz" -o /tmp/changes.tar.gz
+          echo "e8bf0e3e526170b329b3bea0a732270d638f0440ec21bd91abda9da132e05050  /tmp/changes.tar.gz" | sha256sum -c -
 
       - name: Apply archive and commit
         run: |
           set -euo pipefail
           tar -xzf /tmp/changes.tar.gz -C .
-          rm -f .github/workflows/import-workspace.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Fix translations, media viewing, user security, PIN test and signed APK workflow"
+          git commit -m "Fix translations, media viewing, user security, PIN test and workspace import"
           git push origin HEAD
