@@ -1,416 +1,457 @@
 {
-    "@@locale": "de",
-    "appName": "CRYPT",
-    "welcome": "Willkommen",
-    "login": "Anmelden",
-    "signup": "Registrieren",
-    "settings": "Einstellungen",
-    "chats": "Chats",
-    "typeMessage": "Nachricht...",
-    "send": "Senden",
-    "p2p": "P2P",
-    "connecting": "Verbindung wird hergestellt...",
-    "connectingP2p": "P2P-Verbindung wird hergestellt...",
-    "p2pConnectionNotReady": "P2P nicht bereit.",
-    "searchLanguage": "Sprache suchen...",
-    "language": "Sprache",
-    "forceEscapeSignOutTitle": "NOTFALL-ABMELDUNG?",
-    "forceEscapeSignOutContent": "WARNUNG: Alle Gerätedaten werden gelöscht.",
-    "cancel": "Abbrechen",
-    "wipeDevice": "GERÄT LÖSCHEN",
-    "accountDestructionAlertTitle": "KONTO LÖSCHEN",
-    "accountDestructionWarning": "WARNUNG: Gerätedaten und Nachrichten werden gelöscht.",
-    "accountDestructionCriticalNotice": "KRITISCH: Falsche Codes sperren das System. Verwenden Sie Ihr Kontopasswort oder die Notfallfunktion.",
-    "verificationSecurityKey": "Sicherheitsschlüssel: {code}",
-    "@verificationSecurityKey": {
-        "placeholders": {
-            "code": {
-                "type": "String"
-            }
-        }
-    },
-    "copyDigitsHint": "Kopieren Sie die 5 Ziffern oben",
-    "codeMismatchNotice": "Code stimmt nicht überein. Geben Sie Ihr Master-Passwort ein oder warten Sie 10 Minuten.",
-    "accountPasswordLabel": "Kontopasswort",
-    "deleteEverythingPermanently": "ALLES LÖSCHEN",
-    "escapeAndPurgeDeviceData": "Notfallfunktion & Daten löschen",
-    "addContact": "Kontakt hinzufügen",
-    "addContactConfirmation": "Diesen Kontakt hinzufügen?",
-    "noMessagesYet": "Noch keine Nachrichten",
-    "addNewContact": "Neuer Kontakt",
-    "usernameLabel": "Benutzername",
-    "nicknameOptionalLabel": "Spitzname (optional)",
-    "add": "Hinzufügen",
-    "usernameCannotBeEmpty": "Benutzername erforderlich",
-    "contactAlreadyExists": "Kontakt '{name}' ist bereits vorhanden.",
-    "@contactAlreadyExists": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "userNotFoundOnRegistry": "Benutzer '{name}' nicht gefunden. Gemeinsames Geheimnis nicht verfügbar.",
-    "@userNotFoundOnRegistry": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "successfullyAddedContact": "{name} hinzugefügt!",
-    "@successfullyAddedContact": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "contacts": "Kontakte",
-    "noContactsYet": "Noch keine Kontakte",
-    "securityLockoutActive": "Sicherheitssperre",
-    "tooManyAttemptsFrozen": "Zu viele Versuche. Für {minutes} Min. gesperrt.",
-    "@tooManyAttemptsFrozen": {
-        "placeholders": {
-            "minutes": {
-                "type": "int"
-            }
-        }
-    },
-    "acknowledge": "Bestätigen",
-    "accessBlocked": "Zugriff gesperrt",
-    "accessSuspended": "5 fehlgeschlagene Versuche. Für {minutes} Min. gesperrt.",
-    "@accessSuspended": {
-        "placeholders": {
-            "minutes": {
-                "type": "int"
-            }
-        }
-    },
-    "ok": "OK",
-    "unlockSecureNode": "Entsperren: {username}",
-    "@unlockSecureNode": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "verificationMetricsRemaining": "Verbleibende Versuche: {count}",
-    "@verificationMetricsRemaining": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "secureKeyPasscode": "Sicherheitscode",
-    "warningHardwareLockout": "WARNUNG: Der nächste Fehler sperrt das Sicherheitssystem.",
-    "abort": "Abbrechen",
-    "authenticate": "Authentifizieren",
-    "searchPipelinesHint": "Sichere Verbindungen suchen...",
-    "zeroPipelinesDiscovered": "Keine Verbindungen gefunden.",
-    "processingDecryption": "Entschlüsselung...",
-    "decrypting": "Entschlüsseln...",
-    "decryptionError": "[Entschlüsselungsfehler]",
-    "cryptContainerSecure": "CRYPT SICHER",
-    "connectAnAccount": "Konto verbinden",
-    "username": "Benutzername",
-    "password": "Passwort",
-    "enterMasterSecurityPassword": "Geben Sie Ihr Master-Passwort ein",
-    "pleaseFillAllFields": "Bitte alle Felder ausfüllen",
-    "wrongUsernameOrPassword": "Benutzername oder Passwort falsch",
-    "loginError": "Anmeldefehler: {error}",
-    "@loginError": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "dontHaveAnAccountSignUp": "Noch kein Konto? Registrieren",
-    "myIdentity": "Meine Identität",
-    "scanToAddMe": "Scannen, um mich hinzuzufügen",
-    "shareProfileLink": "Profil teilen",
-    "addMeOnCrypt": "Fügen Sie mich auf CRYPT hinzu!\n\n{link}",
-    "@addMeOnCrypt": {
-        "placeholders": {
-            "link": {
-                "type": "String"
-            }
-        }
-    },
-    "scanQr": "QR scannen",
-    "invalidCryptQrFormat": "Ungültiger CRYPT-QR-Code.",
-    "userScanned": "Benutzer gescannt!",
-    "addingUser": "{username} wird hinzugefügt...",
-    "@addingUser": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "defaultUser": "Benutzer",
-    "createAccount": "Konto erstellen",
-    "keepPasswordSecureHint": "Sicher aufbewahren. Das Passwort kann nicht geändert werden.",
-    "pleaseFillInAllFields": "Bitte alle Felder ausfüllen",
-    "usernameExceedsLimit": "Maximal 20 Zeichen",
-    "invalidUsernameCharacters": "Nur Buchstaben, Zahlen, _ oder - verwenden.",
-    "weakPasswordNotice": "8+ Zeichen, 1 Zahl und 1 Großbuchstabe.",
-    "unableToGenerateUniqueUsername": "Es konnte kein eindeutiger Benutzername erstellt werden.",
-    "accountCreated": "Konto erstellt",
-    "yourUsernameIs": "Ihr Benutzername:\n\n{username}",
-    "@yourUsernameIs": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "usernameTakenAssignedTag": "Der Benutzername '{chosen}' ist bereits vergeben.\n\nIhr Benutzername:\n\n{assigned}\n\nBewahren Sie ihn für die Anmeldung auf.",
-    "@usernameTakenAssignedTag": {
-        "placeholders": {
-            "chosen": {
-                "type": "String"
-            },
-            "assigned": {
-                "type": "String"
-            }
-        }
-    },
-    "continueText": "Weiter",
-    "failedToGenerateIdentity": "Identität konnte nicht erstellt werden: {error}",
-    "@failedToGenerateIdentity": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "welcomeToCrypt": "Willkommen bei CRYPT",
-    "signupDescription": "Erstellen Sie einen Benutzernamen und ein Passwort, um P2P-Schlüssel zu generieren.",
-    "chooseAUsername": "Benutzernamen wählen",
-    "usernameHelperText": "Verwenden Sie nicht Ihren echten Namen. Bei einer bereits vergebenen Adresse wird ein Suffix hinzugefügt.",
-    "masterAuthenticationRequired": "Master-Authentifizierung erforderlich",
-    "verify": "Verifizieren",
-    "darkThemeMode": "Dunkles Design",
-    "secureConversations": "Sichere Chats",
-    "noActiveConversations": "Keine aktiven Chats. Starten Sie einen Chat, um Sperren zu aktivieren.",
-    "logout": "Abmelden",
-    "wipeDeviceAndEscape": "GERÄT LÖSCHEN",
-    "falsePassword": "Falsches Passwort",
-    "accessSuspendedTimer": "Zugriff gesperrt. Versuchen Sie es in {time} erneut.",
-    "@accessSuspendedTimer": {
-        "placeholders": {
-            "time": {
-                "type": "String"
-            }
-        }
-    },
-    "selectSecureLockMethod": "Sperrmethode auswählen",
-    "selectSecureLockDescription": "Mit Fingerabdruck oder 4-stelliger PIN sperren?",
-    "fourDigitPin": "4-stellige PIN",
-    "fingerprintUnlock": "Fingerabdruck 🔓",
-    "supportSoloDeveloper": "Entwickler unterstützen",
-    "maybeLater": "Vielleicht später",
-    "submitProof": "Nachweis senden",
-    "couldNotOpenWallet": "Wallet konnte nicht geöffnet werden. Kopieren Sie stattdessen den Code unten.",
-    "proofSubmittedSnackbar": "Nachweis übermittelt. Manuelle Prüfung: 24–48 Stunden (Wochenenden ausgenommen).",
-    "termsAndConditions": "Allgemeine Geschäftsbedingungen",
-    "settingsTermsAndConditions": "Allgemeine Geschäftsbedingungen",
-    "termsIntro": "CRYPT ist eine Anwendung im Frühstadium, mit der Menschen direkt für Gespräche miteinander verbunden werden können. Sie sind für die ordnungsgemäße Nutzung der Anwendung und die Sicherheit Ihrer Kontodaten verantwortlich.",
-    "termsConnectivity": "CRYPT nutzt Online-Dienste, um Geräten beim Erkennen und Herstellen von Verbindungen zu helfen. Verfügbarkeit und Verbindungsverhalten können sich mit der Entwicklung der Anwendung ändern. Bitte verlassen Sie sich nicht auf CRYPT als Ihr einziges Kommunikationsmittel.",
-    "termsAgreement": "Indem Sie fortfahren, bestätigen Sie, dass Sie diese Bedingungen gelesen haben und damit einverstanden sind, CRYPT gemäß diesen Bedingungen zu nutzen.",
-    "agreeTerms": "Ich stimme den Allgemeinen Geschäftsbedingungen zu",
-    "agreeAndContinue": "Zustimmen und fortfahren",
-    "beforeYouStart": "Bevor Sie beginnen",
-    "connected": "Verbunden",
-    "connectFirstThenChat": "Erst verbinden, dann chatten",
-    "betaIntro": "CRYPT ist eine frühe Beta-Version, daher kann sich das Erlebnis in zukünftigen Versionen verbessern.",
-    "walkieTalkieExplanation": "CRYPT funktioniert wie ein Walkie-Talkie: Um die Verbindung herzustellen, müssen beide Personen online sein und CRYPT gleichzeitig geöffnet haben.",
-    "howToUseCrypt": "So verwenden Sie CRYPT:\n1. Scannen Sie den CRYPT-QR-Code der anderen Person.\n2. Beide Personen müssen CRYPT geöffnet und online haben.\n3. Warten Sie, während CRYPT die P2P-Verbindung aufbaut.\n4. Warten Sie, bis der Status „Verbinden...“ verschwindet und die Verbindung hergestellt wird.\n5. Sobald die Verbindung hergestellt ist, können Sie mit dem Chatten beginnen.",
-    "messageStorageExplanation": "Ihre Nachrichten sind so konzipiert, dass sie direkt zwischen verbundenen Geräten übertragen werden können. CRYPT speichert Ihre Chatnachrichten nicht auf unseren Servern. Der Server hilft derzeit bei der Verbindung und Signalisierung und der Chatverlauf wird nicht auf dem Server gespeichert. Wenn die andere Person offline ist, kann die aktuelle P2P-Verbindung nicht hergestellt werden.",
-    "settingsAndSupportExplanation": "Besuchen Sie die Einstellungen, um Ihr CRYPT-Erlebnis anzupassen. Weitere Anpassungsoptionen folgen in Kürze.\n\nMöchten Sie CRYPT unterstützen? Die Spendenoption finden Sie in den Einstellungen.",
-    "saving": "Sparen...",
-    "continueToCrypt": "Weiter zu CRYPT",
-    "showSplashScreen": "Begrüßungsbildschirm anzeigen",
-    "retry": "Wiederholen",
-    "connectionFailed": "Verbindung fehlgeschlagen",
-    "connectionFailedDetails": "Verbindung fehlgeschlagen. Um eine Verbindung herzustellen, müssen beide Geräte online sein und CRYPT geöffnet sein.",
-    "gallery": "Galerie",
-    "alignQrCode": "QR-CODE AUSRICHTEN",
-    "scanFromGallery": "AUS DER GALERIE SCANNEN",
-    "couldNotScanImage": "Das Bild konnte nicht gescannt werden.",
-    "couldNotShareQrCode": "QR-Code konnte nicht geteilt werden: {error}",
-    "newContact": "Neuer Kontakt: {username}",
-    "publicEncryptionKeyMissing": "Ihr öffentlicher Verschlüsselungsschlüssel fehlt.",
-    "contactEncryptionKeyMissing": "Der Kontaktverschlüsselungsschlüssel fehlt.",
-    "localEncryptionKeyMissing": "Der lokale Verschlüsselungsschlüssel fehlt.",
-    "noQrCodeFound": "In diesem Bild wurde kein QR-Code gefunden.",
-    "shareQrCode": "Teilen Sie den QR-Code",
-    "@couldNotShareQrCode": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "@newContact": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "supportIntro": "Hallo! Ich bin ein einzelner Entwickler und arbeite hart an CRYPT. Ich habe kein Budget und keine Unternehmensfinanzierung. Für die Verbesserung der App und dauerhaft keine Werbung bin ich auf Ihre Ehrlichkeit und Ihr Mitgefühl angewiesen.",
-    "chooseSupportAmount": "Wählen Sie Ihren Unterstützungsbetrag:",
-    "poorGang": "Ich gehöre zur armen Gruppe 🥀✌️",
-    "launchOfferMinimum": "Mindestbetrag des Startangebots 🚀",
-    "buyMeCoffee": "Spendieren Sie mir einen Kaffee ☕",
-    "superSupporter": "Super-Unterstützer 🔥",
-    "feature": "Funktion",
-    "freeTier": "Kostenlose Stufe",
-    "premium": "Premium-Tarif",
-    "chatLocks": "Chat-Sperren",
-    "maxOneRoom": "Maximal 1 Raum",
-    "unlimited": "Unbegrenzt",
-    "biometrics": "Biometrie",
-    "disabled": "Deaktiviert 🚫",
-    "supportWithSats": "Mit {amount} Sats unterstützen (Phoenix)",
-    "boltOffer": "BOLT12-Zahlungsangebot ⚡ • Zum Kopieren tippen",
-    "boltOfferCopied": "BOLT12-Zahlungsangebot kopiert",
-    "tapToCopyBoltOffer": "Tippen, um das BOLT12-Zahlungsangebot zu kopieren",
-    "simpleInstructionsToUnlock": "Einfache Anleitung zum Entsperren 📬:",
-    "unlockInstructions": "1. Zahlen Sie mit Phoenix Wallet auf Android (mindestens 7.500 zum Entsperren).\n2. Machen Sie einen Screenshot der erfolgreichen Transaktionsbestätigung.\n3. Senden Sie den Screenshot an jounaidnadirmed@gmail.com und nennen Sie Ihren Benutzernamen '{username}'.\n4. Geben Sie unten etwas ein, um Ihre Anfrage auf diesem Gerät zu speichern:",
-    "supportRequestHint": "Geben Sie hier Ihren Namen oder Transaktionsdaten ein...",
-    "@supportWithSats": {
-        "placeholders": {
-            "amount": {
-                "type": "String"
-            }
-        }
-    },
-    "@unlockInstructions": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "loadingChats": "Chats werden geladen...",
-    "noChatsYetTitle": "Noch keine Chats",
-    "noChatsYetHint": "Ein Chat beginnt, wenn Sie den CRYPT-QR-Code der anderen Person scannen. Öffnen Sie Ihre Identitätsseite, um Ihre Identität zu teilen, damit sie sie scannen können.",
-    "scanQrToStartChat": "Scannen Sie einen QR-Code",
-    "noChatsMatchSearch": "Keine Chats entsprechen Ihrer Suche",
-    "noChatsMatchSearchHint": "Versuchen Sie es mit einem anderen Namen oder löschen Sie die Suche, um alle Chats anzuzeigen.",
-    "requestSentTitle": "Anfrage gesendet",
-    "requestSentBody": "Ihre Anfrage ging an {username}. Bitte warten Sie, während sie es akzeptieren.",
-    "requestSentKeepOpen": "Der Chat wird geöffnet, sobald sie zustimmen. Lassen Sie CRYPT auf diesem Gerät geöffnet, damit Sie es nicht verpassen.",
-    "requestSentGotIt": "Verstanden",
-    "scanCouldNotReadCode": "Dieser Code konnte nicht gelesen werden. Scannen Sie einen CRYPT-QR-Code.",
-    "scanMissingTheirIdentity": "In diesem Code fehlt die Identität der Person. Scannen Sie den Code von der Identitätsseite.",
-    "scanOwnIdentityMissing": "Ihr eigener Verschlüsselungsschlüssel fehlt. Melden Sie sich ab und wieder an und scannen Sie dann erneut.",
-    "noLightningWalletFound": "Keine Lightning-Wallet gefunden. Installieren Sie eine oder kopieren Sie die Adresse und fügen Sie sie in eine Brieftasche ein.",
-    "settingsSectionAppearance": "Aussehen",
-    "settingsSectionPrivacy": "Privatsphäre und Sicherheit",
-    "settingsSectionPremium": "Premium",
-    "settingsSectionHelp": "Hilfe und Recht",
-    "settingsSectionAdministration": "Verwaltung",
-    "settingsSectionAccount": "Konto",
-    "settingsProtectTitle": "Schützen Sie die Einstellungen mit einem Master-Passwort",
-    "settingsProtectSubtitle": "Für den Zugriff auf die Einstellungen ist ein Passwort erforderlich",
-    "chatLockSetPinSubtitle": "Tippen Sie hier, um Ihre eigene PIN für diesen Chat festzulegen",
-    "premiumTileTitle": "Holen Sie sich Lifetime Premium",
-    "premiumActiveSubtitle": "Premium ist für Ihr Konto aktiviert",
-    "premiumPendingSubtitle": "Ich warte darauf, dass ein Administrator Ihren Screenshot überprüft",
-    "premiumHowItWorks": "So funktioniert Premium",
-    "reportProblemTitle": "Melden Sie ein Problem",
-    "reportProblemSubtitle": "Bugs, Missbrauch oder Spam",
-    "adminAccessTitle": "Admin-Zugriff",
-    "adminAccessSubtitle": "Geben Sie Ihren Admin-Code ein, um das Panel zu öffnen",
-    "chatLockOwnCodeSubtitle": "{method} – eigener Code, nur dieser Chat",
-    "premiumPayOnceSubtitle": "{amount} einmal mit Ihrem Lightning-Wallet, dann senden Sie einen Screenshot",
-    "premiumPendingBody": "Ihr Screenshot ist da. Ein Administrator überprüft ihn und aktiviert Premium für Ihr Konto {window}.",
-    "premiumHowItWorksBody": "1. Bezahlen {amount} mit {method}, oder {wallet}.\n2. Machen Sie einen Screenshot der Zahlungsbestätigung.\n3. Senden Sie es über Zahlungsnachweis einreichen.\n4. Premium schaltet sich ein und bleibt ein Leben lang eingeschaltet.\n\nCRYPT wurde von einem Einzelentwickler entwickelt, und das ist das ganze Angebot: eine Zahlung, kein Abonnement.",
-    "reportIntro": "Erzählen Sie uns, was passiert ist. Wenn Sie eine andere Person melden, fügen Sie deren Benutzernamen hinzu, damit wir auf das richtige Konto reagieren können.",
-    "reportSent": "Bericht gesendet. Danke schön.",
-    "reportSendFailed": "Der Bericht konnte nicht gesendet werden.",
-    "reportTypeLabel": "Art des Berichts",
-    "reportCategoryBug": "Fehler",
-    "reportCategoryAbuse": "Missbrauch",
-    "reportCategorySpam": "Spam",
-    "reportCategoryOther": "Andere",
-    "reportUsernameLabel": "Ihr Benutzername (optional)",
-    "reportUsernameHint": "z.B. jemand_Sie_wollen_gemeldet",
-    "reportDetailsLabel": "Was ist passiert?",
-    "reportScreenshotsLabel": "Screenshots",
-    "reportAddScreenshot": "Screenshot hinzufügen",
-    "reportSendButton": "Bericht senden",
-    "reportPrivacyNote": "Berichte werden von einem Administrator überprüft. Screenshots werden privat gespeichert und sind nur für Moderatoren sichtbar.",
-    "premiumOfferSummary": "{amount} einmal, {lifetime}.",
-    "premiumOfferBody": "Kein Abonnement und nichts zu verlängern. Bezahlen Sie mit {method}, senden Sie einen Screenshot der Bestätigung und schon ist Premium aktiviert {window}.",
-    "premiumSoloNote": "CRYPT wird von einem Einzelentwickler erstellt. Premium sorgt dafür, dass es werbefrei bleibt und aktiv gewartet wird.",
-    "premiumStepPay": "Bezahlen Sie mit Ihrem Portemonnaie",
-    "premiumLightningAddressLabel": "Blitzadresse",
-    "premiumOpenWallet": "Wallet öffnen",
-    "premiumCopyAddress": "Adresse kopieren",
-    "premiumWorksWith": "Funktioniert mit Phoenix und jeder anderen Lightning-Wallet.",
-    "premiumStepScreenshot": "Senden Sie Ihren Screenshot",
-    "premiumScreenshotHint": "Machen Sie einen Screenshot der Zahlungsbestätigung in Ihrem Lightning-Wallet und hängen Sie ihn unten an.",
-    "premiumAttachScreenshot": "Screenshot anhängen",
-    "premiumReplaceScreenshot": "Screenshot ersetzen",
-    "premiumStepAmount": "Bestätigen Sie den Betrag",
-    "premiumAmountLabel": "Von Ihnen gezahlter Betrag (USD)",
-    "premiumNoteLabel": "Hinweis (optional)",
-    "premiumSendProof": "Schicken Sie meinen Beweis",
-    "premiumAddressCopied": "Lightning-Adresse kopiert.",
-    "premiumAttachConfirmation": "Fügen Sie einen Screenshot Ihrer Zahlungsbestätigung bei.",
-    "premiumSendProofFailed": "Der Zahlungsnachweis konnte nicht gesendet werden.",
-    "premiumAmountHelper": "Minimum {amount}.",
-    "premiumActivationNote": "Die Aktivierung dauert {window}.",
-    "premiumProofReceived": "Beweis erhalten. Premium ist innerhalb eingeschaltet {window}.",
-    "premiumTableFeature": "Funktion",
-    "premiumTableFree": "Kostenlos",
-    "premiumTablePremium": "Premium",
-    "premiumTableEncrypted": "Verschlüsselte Peer-to-Peer-Nachrichtenübermittlung",
-    "premiumTableMessagesStay": "Nachrichten bleiben auf Ihren Geräten",
-    "premiumTableChatLocks": "Mit Ihrer eigenen PIN gesperrte Chats",
-    "premiumTableFingerprint": "Mit Fingerabdruck oder Gesicht entsperren",
-    "premiumTablePrice": "Preis",
-    "premiumTableAccess": "Zugang",
-    "premiumTableIncluded": "Im Lieferumfang enthalten",
-    "premiumTableOneChat": "1 Chat",
-    "premiumTableUnlimited": "Unbegrenzt",
-    "premiumTableNotIncluded": "Nicht im Lieferumfang enthalten",
-    "premiumTableFreeValue": "Kostenlos",
-    "premiumTableWhileFree": "Während die App kostenlos ist",
-    "premiumTableLifetime": "Lebenszeit",
-    "premiumTableOnePayment": "Eine Zahlung von {amount}",
-    "premiumPaymentOneTime": "Eine Zahlung von {amount} und Premium gehört Ihnen ein Leben lang. Es gibt kein Abonnement und es gibt nichts zu verlängern.",
-    "settingsSaveFailed": "Diese Einstellung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
-    "settingsLockFailed": "Dieser Chat konnte nicht gesperrt werden. Versuchen Sie es erneut.",
-    "settingsUnlockFailed": "Dieser Chat konnte nicht entsperrt werden. Versuchen Sie es erneut.",
-    "pinSetTitle": "Legen Sie eine PIN fest für {chat}",
-    "pinConfirmTitle": "Bestätigen Sie die PIN für {chat}",
-    "pinSetHelper": "Diese PIN wird geöffnet {chat} nur. Jeder Chat hat eine eigene, von Ihnen gewählte PIN. Es gibt keinen einzelnen Code für die App.",
-    "pinMismatch": "Die PINs stimmten nicht überein. Sperre nicht aktiviert.",
-    "biometricNotSetUp": "Auf diesem Gerät ist weder Fingerabdruck noch Gesichtsentsperrung eingerichtet.",
-    "biometricVerifyFailed": "Auf diesem Gerät konnte Ihre Identität nicht bestätigt werden.",
-    "lightningAddressCopied": "Lightning-Adresse kopiert. Fügen Sie es zum Bezahlen in eine Brieftasche ein.",
-    "accountSuspended": "Konto gesperrt",
-    "premiumLifetimeAccess": "Lebenslanger Premium-Zugang",
-    "premiumActivationStep1": "Zahlen {amount} aus {method} an die oben angegebene Lightning-Adresse.",
-    "premiumActivationStep2": "Machen Sie einen Screenshot der Zahlungsbestätigung und senden Sie ihn als Zahlungsnachweis ein.",
-    "pinFourDigits": "Geben Sie genau 4 Ziffern ein.",
-    "scanOwnCode": "Das ist Ihr eigener Code. Scannen Sie den CRYPT-Code einer anderen Person, um einen Chat mit dieser Person zu starten.",
-    "couldNotGenerateQrImage": "Das QR-Bild konnte nicht generiert werden",
-    "conversationUpdateFailed": "Konversationsaktualisierung fehlgeschlagen. Versuchen Sie es erneut.",
-    "conversationCreationFailed": "Die Konversationserstellung ist fehlgeschlagen. Versuchen Sie es erneut.",
-    "accountSuspendedByAdmin": "Dieses Konto wurde von einem Administrator gesperrt.",
-    "conversationRequestFailedTitle": "Verbindung nicht möglich",
-    "conversationRequestFailedOwnUsernameMissing": "Deinem Konto fehlt ein Benutzername. Melde dich ab und wieder an und versuche es erneut.",
-    "conversationRequestFailedOwnIdentityMissing": "Dein eigener Verschlüsselungsschlüssel fehlt. Melde dich ab und wieder an und versuche es erneut.",
-    "conversationRequestFailedIdMismatch": "Dieser Code gehört nicht zu dieser Verbindung. Scanne den Code erneut auf der Identitätsseite der anderen Person.",
-    "conversationRequestFailedSignaling": "Der Server war nicht erreichbar, um diese Anfrage anzunehmen. Prüfe deine Verbindung und versuche es erneut."
+  "@@locale": "de",
+  "appName": "CRYPT",
+  "welcome": "Willkommen",
+  "login": "Anmelden",
+  "signup": "Registrieren",
+  "settings": "Einstellungen",
+  "chats": "Chats",
+  "typeMessage": "Nachricht...",
+  "send": "Senden",
+  "p2p": "P2P",
+  "connecting": "Verbindung wird hergestellt...",
+  "connectingP2p": "P2P-Verbindung wird hergestellt...",
+  "p2pConnectionNotReady": "P2P nicht bereit.",
+  "searchLanguage": "Sprache suchen...",
+  "language": "Sprache",
+  "forceEscapeSignOutTitle": "NOTFALL-ABMELDUNG?",
+  "forceEscapeSignOutContent": "WARNUNG: Alle Gerätedaten werden gelöscht.",
+  "cancel": "Abbrechen",
+  "wipeDevice": "GERÄT LÖSCHEN",
+  "accountDestructionAlertTitle": "KONTO LÖSCHEN",
+  "accountDestructionWarning": "WARNUNG: Gerätedaten und Nachrichten werden gelöscht.",
+  "accountDestructionCriticalNotice": "KRITISCH: Falsche Codes sperren das System. Verwenden Sie Ihr Kontopasswort oder die Notfallfunktion.",
+  "verificationSecurityKey": "Sicherheitsschlüssel: {code}",
+  "@verificationSecurityKey": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "copyDigitsHint": "Kopieren Sie die 5 Ziffern oben",
+  "codeMismatchNotice": "Code stimmt nicht überein. Geben Sie Ihr Master-Passwort ein oder warten Sie 10 Minuten.",
+  "accountPasswordLabel": "Kontopasswort",
+  "deleteEverythingPermanently": "ALLES LÖSCHEN",
+  "escapeAndPurgeDeviceData": "Notfallfunktion & Daten löschen",
+  "addContact": "Kontakt hinzufügen",
+  "addContactConfirmation": "Diesen Kontakt hinzufügen?",
+  "noMessagesYet": "Noch keine Nachrichten",
+  "addNewContact": "Neuer Kontakt",
+  "usernameLabel": "Benutzername",
+  "nicknameOptionalLabel": "Spitzname (optional)",
+  "add": "Hinzufügen",
+  "usernameCannotBeEmpty": "Benutzername erforderlich",
+  "contactAlreadyExists": "Kontakt '{name}' ist bereits vorhanden.",
+  "@contactAlreadyExists": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userNotFoundOnRegistry": "Benutzer '{name}' nicht gefunden. Gemeinsames Geheimnis nicht verfügbar.",
+  "@userNotFoundOnRegistry": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "successfullyAddedContact": "{name} hinzugefügt!",
+  "@successfullyAddedContact": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contacts": "Kontakte",
+  "noContactsYet": "Noch keine Kontakte",
+  "securityLockoutActive": "Sicherheitssperre",
+  "tooManyAttemptsFrozen": "Zu viele Versuche. Für {minutes} Min. gesperrt.",
+  "@tooManyAttemptsFrozen": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "acknowledge": "Bestätigen",
+  "accessBlocked": "Zugriff gesperrt",
+  "accessSuspended": "5 fehlgeschlagene Versuche. Für {minutes} Min. gesperrt.",
+  "@accessSuspended": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ok": "OK",
+  "unlockSecureNode": "Entsperren: {username}",
+  "@unlockSecureNode": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationMetricsRemaining": "Verbleibende Versuche: {count}",
+  "@verificationMetricsRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "secureKeyPasscode": "Sicherheitscode",
+  "warningHardwareLockout": "WARNUNG: Der nächste Fehler sperrt das Sicherheitssystem.",
+  "abort": "Abbrechen",
+  "authenticate": "Authentifizieren",
+  "searchPipelinesHint": "Sichere Verbindungen suchen...",
+  "zeroPipelinesDiscovered": "Keine Verbindungen gefunden.",
+  "processingDecryption": "Entschlüsselung...",
+  "decrypting": "Entschlüsseln...",
+  "decryptionError": "[Entschlüsselungsfehler]",
+  "cryptContainerSecure": "CRYPT SICHER",
+  "connectAnAccount": "Konto verbinden",
+  "username": "Benutzername",
+  "password": "Passwort",
+  "enterMasterSecurityPassword": "Geben Sie Ihr Master-Passwort ein",
+  "pleaseFillAllFields": "Bitte alle Felder ausfüllen",
+  "wrongUsernameOrPassword": "Benutzername oder Passwort falsch",
+  "loginError": "Anmeldefehler: {error}",
+  "@loginError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dontHaveAnAccountSignUp": "Noch kein Konto? Registrieren",
+  "myIdentity": "Meine Identität",
+  "scanToAddMe": "Scannen, um mich hinzuzufügen",
+  "shareProfileLink": "Profil teilen",
+  "addMeOnCrypt": "Fügen Sie mich auf CRYPT hinzu!\n\n{link}",
+  "@addMeOnCrypt": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "scanQr": "QR scannen",
+  "invalidCryptQrFormat": "Ungültiger CRYPT-QR-Code.",
+  "userScanned": "Benutzer gescannt!",
+  "addingUser": "{username} wird hinzugefügt...",
+  "@addingUser": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultUser": "Benutzer",
+  "createAccount": "Konto erstellen",
+  "keepPasswordSecureHint": "Sicher aufbewahren. Das Passwort kann nicht geändert werden.",
+  "pleaseFillInAllFields": "Bitte alle Felder ausfüllen",
+  "usernameExceedsLimit": "Maximal 20 Zeichen",
+  "invalidUsernameCharacters": "Nur Buchstaben, Zahlen, _ oder - verwenden.",
+  "weakPasswordNotice": "8+ Zeichen, 1 Zahl und 1 Großbuchstabe.",
+  "unableToGenerateUniqueUsername": "Es konnte kein eindeutiger Benutzername erstellt werden.",
+  "accountCreated": "Konto erstellt",
+  "yourUsernameIs": "Ihr Benutzername:\n\n{username}",
+  "@yourUsernameIs": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "usernameTakenAssignedTag": "Der Benutzername '{chosen}' ist bereits vergeben.\n\nIhr Benutzername:\n\n{assigned}\n\nBewahren Sie ihn für die Anmeldung auf.",
+  "@usernameTakenAssignedTag": {
+    "placeholders": {
+      "chosen": {
+        "type": "String"
+      },
+      "assigned": {
+        "type": "String"
+      }
+    }
+  },
+  "continueText": "Weiter",
+  "failedToGenerateIdentity": "Identität konnte nicht erstellt werden: {error}",
+  "@failedToGenerateIdentity": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeToCrypt": "Willkommen bei CRYPT",
+  "signupDescription": "Erstellen Sie einen Benutzernamen und ein Passwort, um P2P-Schlüssel zu generieren.",
+  "chooseAUsername": "Benutzernamen wählen",
+  "usernameHelperText": "Verwenden Sie nicht Ihren echten Namen. Bei einer bereits vergebenen Adresse wird ein Suffix hinzugefügt.",
+  "masterAuthenticationRequired": "Master-Authentifizierung erforderlich",
+  "verify": "Verifizieren",
+  "darkThemeMode": "Dunkles Design",
+  "secureConversations": "Sichere Chats",
+  "noActiveConversations": "Keine aktiven Chats. Starten Sie einen Chat, um Sperren zu aktivieren.",
+  "logout": "Abmelden",
+  "wipeDeviceAndEscape": "GERÄT LÖSCHEN",
+  "falsePassword": "Falsches Passwort",
+  "accessSuspendedTimer": "Zugriff gesperrt. Versuchen Sie es in {time} erneut.",
+  "@accessSuspendedTimer": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "selectSecureLockMethod": "Sperrmethode auswählen",
+  "selectSecureLockDescription": "Mit Fingerabdruck oder 4-stelliger PIN sperren?",
+  "fourDigitPin": "4-stellige PIN",
+  "fingerprintUnlock": "Fingerabdruck 🔓",
+  "supportSoloDeveloper": "Entwickler unterstützen",
+  "maybeLater": "Vielleicht später",
+  "submitProof": "Nachweis senden",
+  "couldNotOpenWallet": "Wallet konnte nicht geöffnet werden. Kopieren Sie stattdessen den Code unten.",
+  "proofSubmittedSnackbar": "Nachweis übermittelt. Manuelle Prüfung: 24–48 Stunden (Wochenenden ausgenommen).",
+  "termsAndConditions": "Allgemeine Geschäftsbedingungen",
+  "settingsTermsAndConditions": "Allgemeine Geschäftsbedingungen",
+  "termsIntro": "CRYPT ist eine Anwendung im Frühstadium, mit der Menschen direkt für Gespräche miteinander verbunden werden können. Sie sind für die ordnungsgemäße Nutzung der Anwendung und die Sicherheit Ihrer Kontodaten verantwortlich.",
+  "termsConnectivity": "CRYPT nutzt Online-Dienste, um Geräten beim Erkennen und Herstellen von Verbindungen zu helfen. Verfügbarkeit und Verbindungsverhalten können sich mit der Entwicklung der Anwendung ändern. Bitte verlassen Sie sich nicht auf CRYPT als Ihr einziges Kommunikationsmittel.",
+  "termsAgreement": "Indem Sie fortfahren, bestätigen Sie, dass Sie diese Bedingungen gelesen haben und damit einverstanden sind, CRYPT gemäß diesen Bedingungen zu nutzen.",
+  "agreeTerms": "Ich stimme den Allgemeinen Geschäftsbedingungen zu",
+  "agreeAndContinue": "Zustimmen und fortfahren",
+  "beforeYouStart": "Bevor Sie beginnen",
+  "connected": "Verbunden",
+  "connectFirstThenChat": "Erst verbinden, dann chatten",
+  "betaIntro": "CRYPT ist eine frühe Beta-Version, daher kann sich das Erlebnis in zukünftigen Versionen verbessern.",
+  "walkieTalkieExplanation": "CRYPT funktioniert wie ein Walkie-Talkie: Um die Verbindung herzustellen, müssen beide Personen online sein und CRYPT gleichzeitig geöffnet haben.",
+  "howToUseCrypt": "So verwenden Sie CRYPT:\n1. Scannen Sie den CRYPT-QR-Code der anderen Person.\n2. Beide Personen müssen CRYPT geöffnet und online haben.\n3. Warten Sie, während CRYPT die P2P-Verbindung aufbaut.\n4. Warten Sie, bis der Status „Verbinden...“ verschwindet und die Verbindung hergestellt wird.\n5. Sobald die Verbindung hergestellt ist, können Sie mit dem Chatten beginnen.",
+  "messageStorageExplanation": "Ihre Nachrichten sind so konzipiert, dass sie direkt zwischen verbundenen Geräten übertragen werden können. CRYPT speichert Ihre Chatnachrichten nicht auf unseren Servern. Der Server hilft derzeit bei der Verbindung und Signalisierung und der Chatverlauf wird nicht auf dem Server gespeichert. Wenn die andere Person offline ist, kann die aktuelle P2P-Verbindung nicht hergestellt werden.",
+  "settingsAndSupportExplanation": "Besuchen Sie die Einstellungen, um Ihr CRYPT-Erlebnis anzupassen. Weitere Anpassungsoptionen folgen in Kürze.\n\nMöchten Sie CRYPT unterstützen? Die Spendenoption finden Sie in den Einstellungen.",
+  "saving": "Sparen...",
+  "continueToCrypt": "Weiter zu CRYPT",
+  "showSplashScreen": "Begrüßungsbildschirm anzeigen",
+  "retry": "Wiederholen",
+  "connectionFailed": "Verbindung fehlgeschlagen",
+  "connectionFailedDetails": "Verbindung fehlgeschlagen. Um eine Verbindung herzustellen, müssen beide Geräte online sein und CRYPT geöffnet sein.",
+  "gallery": "Galerie",
+  "alignQrCode": "QR-CODE AUSRICHTEN",
+  "scanFromGallery": "AUS DER GALERIE SCANNEN",
+  "couldNotScanImage": "Das Bild konnte nicht gescannt werden.",
+  "couldNotShareQrCode": "QR-Code konnte nicht geteilt werden: {error}",
+  "newContact": "Neuer Kontakt: {username}",
+  "publicEncryptionKeyMissing": "Ihr öffentlicher Verschlüsselungsschlüssel fehlt.",
+  "contactEncryptionKeyMissing": "Der Kontaktverschlüsselungsschlüssel fehlt.",
+  "localEncryptionKeyMissing": "Der lokale Verschlüsselungsschlüssel fehlt.",
+  "noQrCodeFound": "In diesem Bild wurde kein QR-Code gefunden.",
+  "shareQrCode": "Teilen Sie den QR-Code",
+  "@couldNotShareQrCode": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@newContact": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "supportIntro": "Hallo! Ich bin ein einzelner Entwickler und arbeite hart an CRYPT. Ich habe kein Budget und keine Unternehmensfinanzierung. Für die Verbesserung der App und dauerhaft keine Werbung bin ich auf Ihre Ehrlichkeit und Ihr Mitgefühl angewiesen.",
+  "chooseSupportAmount": "Wählen Sie Ihren Unterstützungsbetrag:",
+  "poorGang": "Ich gehöre zur armen Gruppe 🥀✌️",
+  "launchOfferMinimum": "Mindestbetrag des Startangebots 🚀",
+  "buyMeCoffee": "Spendieren Sie mir einen Kaffee ☕",
+  "superSupporter": "Super-Unterstützer 🔥",
+  "feature": "Funktion",
+  "freeTier": "Kostenlose Stufe",
+  "premium": "Premium-Tarif",
+  "chatLocks": "Chat-Sperren",
+  "maxOneRoom": "Maximal 1 Raum",
+  "unlimited": "Unbegrenzt",
+  "biometrics": "Biometrie",
+  "disabled": "Deaktiviert 🚫",
+  "supportWithSats": "Mit {amount} Sats unterstützen (Phoenix)",
+  "boltOffer": "BOLT12-Zahlungsangebot ⚡ • Zum Kopieren tippen",
+  "boltOfferCopied": "BOLT12-Zahlungsangebot kopiert",
+  "tapToCopyBoltOffer": "Tippen, um das BOLT12-Zahlungsangebot zu kopieren",
+  "simpleInstructionsToUnlock": "Einfache Anleitung zum Entsperren 📬:",
+  "unlockInstructions": "1. Zahlen Sie mit Phoenix Wallet auf Android (mindestens 7.500 zum Entsperren).\n2. Machen Sie einen Screenshot der erfolgreichen Transaktionsbestätigung.\n3. Senden Sie den Screenshot an jounaidnadirmed@gmail.com und nennen Sie Ihren Benutzernamen '{username}'.\n4. Geben Sie unten etwas ein, um Ihre Anfrage auf diesem Gerät zu speichern:",
+  "supportRequestHint": "Geben Sie hier Ihren Namen oder Transaktionsdaten ein...",
+  "@supportWithSats": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@unlockInstructions": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "loadingChats": "Chats werden geladen...",
+  "noChatsYetTitle": "Noch keine Chats",
+  "noChatsYetHint": "Ein Chat beginnt, wenn Sie den CRYPT-QR-Code der anderen Person scannen. Öffnen Sie Ihre Identitätsseite, um Ihre Identität zu teilen, damit sie sie scannen können.",
+  "scanQrToStartChat": "Scannen Sie einen QR-Code",
+  "noChatsMatchSearch": "Keine Chats entsprechen Ihrer Suche",
+  "noChatsMatchSearchHint": "Versuchen Sie es mit einem anderen Namen oder löschen Sie die Suche, um alle Chats anzuzeigen.",
+  "requestSentTitle": "Anfrage gesendet",
+  "requestSentBody": "Ihre Anfrage ging an {username}. Bitte warten Sie, während sie es akzeptieren.",
+  "requestSentKeepOpen": "Der Chat wird geöffnet, sobald sie zustimmen. Lassen Sie CRYPT auf diesem Gerät geöffnet, damit Sie es nicht verpassen.",
+  "requestSentGotIt": "Verstanden",
+  "scanCouldNotReadCode": "Dieser Code konnte nicht gelesen werden. Scannen Sie einen CRYPT-QR-Code.",
+  "scanMissingTheirIdentity": "In diesem Code fehlt die Identität der Person. Scannen Sie den Code von der Identitätsseite.",
+  "scanOwnIdentityMissing": "Ihr eigener Verschlüsselungsschlüssel fehlt. Melden Sie sich ab und wieder an und scannen Sie dann erneut.",
+  "noLightningWalletFound": "Keine Lightning-Wallet gefunden. Installieren Sie eine oder kopieren Sie die Adresse und fügen Sie sie in eine Brieftasche ein.",
+  "settingsSectionAppearance": "Aussehen",
+  "settingsSectionPrivacy": "Privatsphäre und Sicherheit",
+  "settingsSectionPremium": "Prämie",
+  "settingsSectionHelp": "Hilfe und Recht",
+  "settingsSectionAdministration": "Verwaltung",
+  "settingsSectionAccount": "Konto",
+  "settingsProtectTitle": "Schützen Sie die Einstellungen mit einem Master-Passwort",
+  "settingsProtectSubtitle": "Für den Zugriff auf die Einstellungen ist ein Passwort erforderlich",
+  "chatLockSetPinSubtitle": "Tippen Sie hier, um Ihre eigene PIN für diesen Chat festzulegen",
+  "premiumTileTitle": "Holen Sie sich Lifetime Premium",
+  "premiumActiveSubtitle": "Premium ist für Ihr Konto aktiviert",
+  "premiumPendingSubtitle": "Ich warte darauf, dass ein Administrator Ihren Screenshot überprüft",
+  "premiumHowItWorks": "So funktioniert Premium",
+  "reportProblemTitle": "Melden Sie ein Problem",
+  "reportProblemSubtitle": "Bugs, Missbrauch oder Spam",
+  "adminAccessTitle": "Admin-Zugriff",
+  "adminAccessSubtitle": "Geben Sie Ihren Admin-Code ein, um das Panel zu öffnen",
+  "chatLockOwnCodeSubtitle": "{method} – eigener Code, nur dieser Chat",
+  "premiumPayOnceSubtitle": "{amount} einmal mit Ihrem Lightning-Wallet, dann senden Sie einen Screenshot",
+  "premiumPendingBody": "Ihr Screenshot ist da. Ein Administrator überprüft ihn und aktiviert Premium für Ihr Konto {window}.",
+  "premiumHowItWorksBody": "1. Bezahlen {amount} mit {method}, oder {wallet}.\n2. Machen Sie einen Screenshot der Zahlungsbestätigung.\n3. Senden Sie es über Zahlungsnachweis einreichen.\n4. Premium schaltet sich ein und bleibt ein Leben lang eingeschaltet.\n\nCRYPT wurde von einem Einzelentwickler entwickelt, und das ist das ganze Angebot: eine Zahlung, kein Abonnement.",
+  "reportIntro": "Erzählen Sie uns, was passiert ist. Wenn Sie eine andere Person melden, fügen Sie deren Benutzernamen hinzu, damit wir auf das richtige Konto reagieren können.",
+  "reportSent": "Bericht gesendet. Danke schön.",
+  "reportSendFailed": "Der Bericht konnte nicht gesendet werden.",
+  "reportTypeLabel": "Art des Berichts",
+  "reportCategoryBug": "Fehler",
+  "reportCategoryAbuse": "Missbrauch",
+  "reportCategorySpam": "Spam",
+  "reportCategoryOther": "Andere",
+  "reportUsernameLabel": "Ihr Benutzername (optional)",
+  "reportUsernameHint": "z.B. jemand_Sie_wollen_gemeldet",
+  "reportDetailsLabel": "Was ist passiert?",
+  "reportScreenshotsLabel": "Screenshots",
+  "reportAddScreenshot": "Screenshot hinzufügen",
+  "reportSendButton": "Bericht senden",
+  "reportPrivacyNote": "Berichte werden von einem Administrator überprüft. Screenshots werden privat gespeichert und sind nur für Moderatoren sichtbar.",
+  "premiumOfferSummary": "{amount} einmal, {lifetime}.",
+  "premiumOfferBody": "Kein Abonnement und nichts zu verlängern. Bezahlen Sie mit {method}, senden Sie einen Screenshot der Bestätigung und schon ist Premium aktiviert {window}.",
+  "premiumSoloNote": "CRYPT wird von einem Einzelentwickler erstellt. Premium sorgt dafür, dass es werbefrei bleibt und aktiv gewartet wird.",
+  "premiumStepPay": "Bezahlen Sie mit Ihrem Portemonnaie",
+  "premiumLightningAddressLabel": "Blitzadresse",
+  "premiumOpenWallet": "Wallet öffnen",
+  "premiumCopyAddress": "Adresse kopieren",
+  "premiumWorksWith": "Funktioniert mit Phoenix und jeder anderen Lightning-Wallet.",
+  "premiumStepScreenshot": "Senden Sie Ihren Screenshot",
+  "premiumScreenshotHint": "Machen Sie einen Screenshot der Zahlungsbestätigung in Ihrem Lightning-Wallet und hängen Sie ihn unten an.",
+  "premiumAttachScreenshot": "Screenshot anhängen",
+  "premiumReplaceScreenshot": "Screenshot ersetzen",
+  "premiumStepAmount": "Bestätigen Sie den Betrag",
+  "premiumAmountLabel": "Von Ihnen gezahlter Betrag (USD)",
+  "premiumNoteLabel": "Hinweis (optional)",
+  "premiumSendProof": "Schicken Sie meinen Beweis",
+  "premiumAddressCopied": "Lightning-Adresse kopiert.",
+  "premiumAttachConfirmation": "Fügen Sie einen Screenshot Ihrer Zahlungsbestätigung bei.",
+  "premiumSendProofFailed": "Der Zahlungsnachweis konnte nicht gesendet werden.",
+  "premiumAmountHelper": "Mindestens {amount}.",
+  "premiumActivationNote": "Die Aktivierung dauert {window}.",
+  "premiumProofReceived": "Beweis erhalten. Premium ist innerhalb eingeschaltet {window}.",
+  "premiumTableFeature": "Funktion",
+  "premiumTableFree": "Kostenlos",
+  "premiumTablePremium": "Prämie",
+  "premiumTableEncrypted": "Verschlüsselte Peer-to-Peer-Nachrichtenübermittlung",
+  "premiumTableMessagesStay": "Nachrichten bleiben auf Ihren Geräten",
+  "premiumTableChatLocks": "Mit Ihrer eigenen PIN gesperrte Chats",
+  "premiumTableFingerprint": "Mit Fingerabdruck oder Gesicht entsperren",
+  "premiumTablePrice": "Preis",
+  "premiumTableAccess": "Zugang",
+  "premiumTableIncluded": "Im Lieferumfang enthalten",
+  "premiumTableOneChat": "1 Chat",
+  "premiumTableUnlimited": "Unbegrenzt",
+  "premiumTableNotIncluded": "Nicht im Lieferumfang enthalten",
+  "premiumTableFreeValue": "Kostenlos",
+  "premiumTableWhileFree": "Während die App kostenlos ist",
+  "premiumTableLifetime": "Lebenszeit",
+  "premiumTableOnePayment": "Eine Zahlung von {amount}",
+  "premiumPaymentOneTime": "Eine Zahlung von {amount} und Premium gehört Ihnen ein Leben lang. Es gibt kein Abonnement und es gibt nichts zu verlängern.",
+  "settingsSaveFailed": "Diese Einstellung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+  "settingsLockFailed": "Dieser Chat konnte nicht gesperrt werden. Versuchen Sie es erneut.",
+  "settingsUnlockFailed": "Dieser Chat konnte nicht entsperrt werden. Versuchen Sie es erneut.",
+  "pinSetTitle": "Legen Sie eine PIN fest für {chat}",
+  "pinConfirmTitle": "Bestätigen Sie die PIN für {chat}",
+  "pinSetHelper": "Diese PIN wird geöffnet {chat} nur. Jeder Chat hat eine eigene, von Ihnen gewählte PIN. Es gibt keinen einzelnen Code für die App.",
+  "pinMismatch": "Die PINs stimmten nicht überein. Sperre nicht aktiviert.",
+  "biometricNotSetUp": "Auf diesem Gerät ist weder Fingerabdruck noch Gesichtsentsperrung eingerichtet.",
+  "biometricVerifyFailed": "Auf diesem Gerät konnte Ihre Identität nicht bestätigt werden.",
+  "lightningAddressCopied": "Lightning-Adresse kopiert. Fügen Sie es zum Bezahlen in eine Brieftasche ein.",
+  "accountSuspended": "Konto gesperrt",
+  "premiumLifetimeAccess": "Lebenslanger Premium-Zugang",
+  "premiumActivationStep1": "Zahlen {amount} aus {method} an die oben angegebene Lightning-Adresse.",
+  "premiumActivationStep2": "Machen Sie einen Screenshot der Zahlungsbestätigung und senden Sie ihn als Zahlungsnachweis ein.",
+  "pinFourDigits": "Geben Sie genau 4 Ziffern ein.",
+  "scanOwnCode": "Das ist Ihr eigener Code. Scannen Sie den CRYPT-Code einer anderen Person, um einen Chat mit dieser Person zu starten.",
+  "couldNotGenerateQrImage": "Das QR-Bild konnte nicht generiert werden",
+  "conversationUpdateFailed": "Konversationsaktualisierung fehlgeschlagen. Versuchen Sie es erneut.",
+  "conversationCreationFailed": "Die Konversationserstellung ist fehlgeschlagen. Versuchen Sie es erneut.",
+  "accountSuspendedByAdmin": "Dieses Konto wurde von einem Administrator gesperrt.",
+  "conversationRequestFailedTitle": "Verbindung nicht möglich",
+  "conversationRequestFailedOwnUsernameMissing": "Deinem Konto fehlt ein Benutzername. Melde dich ab und wieder an und versuche es erneut.",
+  "conversationRequestFailedOwnIdentityMissing": "Dein eigener Verschlüsselungsschlüssel fehlt. Melde dich ab und wieder an und versuche es erneut.",
+  "conversationRequestFailedIdMismatch": "Dieser Code gehört nicht zu dieser Verbindung. Scanne den Code erneut auf der Identitätsseite der anderen Person.",
+  "conversationRequestFailedSignaling": "Der Server war nicht erreichbar, um diese Anfrage anzunehmen. Prüfe deine Verbindung und versuche es erneut.",
+  "premiumYourLightningWallet": "Ihr Lightning-Wallet",
+  "premiumActivationWindow": "24–48 Stunden (außer Wochenenden)",
+  "premiumLockLimitMessage": "Ihr kostenloses Konto sperrt bereits einen Chat. Premium sperrt jeden Chat, den Sie führen, und lässt jeden mit Ihrem Fingerabdruck oder Gesicht anstelle einer PIN öffnen.",
+  "premiumPayWithWallet": "Bezahlen Sie {amount} mit Ihrem Portemonnaie",
+  "premiumTapToCopyAddress": "Tippen Sie, um die Lightning-Adresse zu kopieren",
+  "fingerprintPremiumNote": "Das Entsperren per Fingerabdruck ist eine Premiumfunktion. In jedem Fall gehört der von Ihnen festgelegte Code nur zu diesem einen Chat.",
+  "thisChat": "dieser Chat",
+  "directP2pEncrypted": "Direktes P2P · Ende-zu-Ende-verschlüsselt",
+  "directP2pStoppedAtStep": "Direktes P2P · gestoppt bei Schritt {step}",
+  "directP2pStepOf": "Direktes P2P · Schritt {step} von {total}",
+  "handshakeStepIdentity": "Identität",
+  "handshakeStepPeer": "Peer",
+  "handshakeStepOffer": "Angebot",
+  "handshakeStepAnswer": "Antwort",
+  "handshakeStepIce": "EIS",
+  "handshakeStepSecure": "Sicher",
+  "traceIdentityReady": "Identität bereit",
+  "tracePeerReady": "Peer-Verbindung bereit",
+  "traceChannelOpen": "DATENKANAL OFFEN",
+  "traceOfferSent": "Angebot an {username} gesendet",
+  "traceHandshakeFailed": "Handshake fehlgeschlagen, Neuaufbau",
+  "traceOfferReceived": "Angebot erhalten",
+  "traceAnswerSent": "Antwort gesendet",
+  "traceAnswerApplying": "Antwort erhalten und angewendet",
+  "traceAnswerApplied": "Antwort angewendet",
+  "traceCandidateReceived": "Kandidat erhalten",
+  "reportValidationTooShort": "Bitte beschreiben Sie das Problem mit mindestens 10 Zeichen.",
+  "reportValidationTooLong": "Bitte beschränken Sie die Beschreibung auf 4000 Zeichen.",
+  "reportValidationInvalidUsername": "Dieser Benutzername enthält Zeichen, die nicht zulässig sind.",
+  "reportValidationTooManyScreenshots": "Sie können maximal 4 Screenshots anhängen.",
+  "reportValidationEmpty": "Nichts zu berichten.",
+  "proofValidationEmpty": "Nichts einzureichen.",
+  "proofValidationAmountMissing": "Geben Sie den Betrag ein, den Sie bezahlt haben.",
+  "proofValidationAmountBelowMin": "Die Mindestzahlung beträgt 5 USD.",
+  "proofValidationAmountTooLarge": "Dieser Betrag ist zu groß.",
+  "proofValidationAmountInvalid": "Dieser Betrag ist keine gültige Zahl.",
+  "proofValidationMethodMissing": "Wählen Sie, wie Sie bezahlt haben.",
+  "proofValidationReferenceMissing": "Geben Sie die Transaktionsreferenz von Ihrer Quittung ein.",
+  "proofValidationReferenceTooLong": "Dieser Verweis ist zu lang.",
+  "proofValidationNoteTooLong": "Bitte halten Sie die Notiz unter 500 Zeichen.",
+  "chatLockBiometricFailed": "Dieser Chat ist mit Ihrem Fingerabdruck oder Gesichtsentsperrung gesperrt und diese Prüfung wurde nicht bestanden. Deaktivieren Sie die Sperre in den Einstellungen, wenn Sie ohne sie eintreten müssen."
 }

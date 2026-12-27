@@ -1,416 +1,457 @@
 {
-    "@@locale": "ja",
-    "appName": "CRYPT",
-    "welcome": "ようこそ",
-    "login": "ログイン",
-    "signup": "サインアップ",
-    "settings": "設定",
-    "chats": "チャット",
-    "typeMessage": "メッセージを入力...",
-    "send": "送信",
-    "p2p": "P2P",
-    "connecting": "接続中...",
-    "connectingP2p": "P2Pに接続中...",
-    "p2pConnectionNotReady": "P2Pの準備ができていません。",
-    "searchLanguage": "言語を検索...",
-    "language": "言語",
-    "forceEscapeSignOutTitle": "強制サインアウトしますか？",
-    "forceEscapeSignOutContent": "警告：すべてのデバイスデータが消去されます。",
-    "cancel": "キャンセル",
-    "wipeDevice": "デバイスを消去",
-    "accountDestructionAlertTitle": "アカウント削除",
-    "accountDestructionWarning": "警告：デバイスデータとリモートメッセージが消去されます。",
-    "accountDestructionCriticalNotice": "重要：間違ったコードを入力するとシステムがロックされます。アカウントパスワードまたは緊急エスケープを使用してください。",
-    "verificationSecurityKey": "セキュリティキー：{code}",
-    "@verificationSecurityKey": {
-        "placeholders": {
-            "code": {
-                "type": "String"
-            }
-        }
-    },
-    "copyDigitsHint": "5桁の数字をコピー",
-    "codeMismatchNotice": "コードが一致しません。マスターパスワードを入力するか、10分間待ってください。",
-    "accountPasswordLabel": "アカウントパスワード",
-    "deleteEverythingPermanently": "すべてを完全に削除",
-    "escapeAndPurgeDeviceData": "エスケープしてデータを消去",
-    "addContact": "連絡先を追加",
-    "addContactConfirmation": "この連絡先を追加しますか？",
-    "noMessagesYet": "まだメッセージはありません",
-    "addNewContact": "新しい連絡先",
-    "usernameLabel": "ユーザー名",
-    "nicknameOptionalLabel": "ニックネーム（任意）",
-    "add": "追加",
-    "usernameCannotBeEmpty": "ユーザー名は必須です",
-    "contactAlreadyExists": "連絡先「{name}」はすでに存在します。",
-    "@contactAlreadyExists": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "userNotFoundOnRegistry": "ユーザー「{name}」が見つかりません。共有シークレットを利用できません。",
-    "@userNotFoundOnRegistry": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "successfullyAddedContact": "{name}を追加しました！",
-    "@successfullyAddedContact": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "contacts": "連絡先",
-    "noContactsYet": "まだ連絡先はありません",
-    "securityLockoutActive": "セキュリティロック",
-    "tooManyAttemptsFrozen": "試行回数が多すぎます。{minutes}分間ロックされます。",
-    "@tooManyAttemptsFrozen": {
-        "placeholders": {
-            "minutes": {
-                "type": "int"
-            }
-        }
-    },
-    "acknowledge": "確認",
-    "accessBlocked": "アクセスがブロックされました",
-    "accessSuspended": "5回の検証失敗。{minutes}分間アクセスが停止されます。",
-    "@accessSuspended": {
-        "placeholders": {
-            "minutes": {
-                "type": "int"
-            }
-        }
-    },
-    "ok": "OK",
-    "unlockSecureNode": "ロック解除：{username}",
-    "@unlockSecureNode": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "verificationMetricsRemaining": "残りの試行回数：{count}",
-    "@verificationMetricsRemaining": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "secureKeyPasscode": "セキュリティパスコード",
-    "warningHardwareLockout": "警告：次の失敗でセキュリティがロックされます。",
-    "abort": "中止",
-    "authenticate": "認証",
-    "searchPipelinesHint": "安全な接続を検索...",
-    "zeroPipelinesDiscovered": "接続が見つかりません。",
-    "processingDecryption": "復号中...",
-    "decrypting": "復号中...",
-    "decryptionError": "[復号エラー]",
-    "cryptContainerSecure": "CRYPTコンテナは安全です",
-    "connectAnAccount": "アカウントを接続",
-    "username": "ユーザー名",
-    "password": "パスワード",
-    "enterMasterSecurityPassword": "マスターパスワードを入力してください",
-    "pleaseFillAllFields": "すべての項目を入力してください",
-    "wrongUsernameOrPassword": "ユーザー名またはパスワードが間違っています",
-    "loginError": "ログインエラー：{error}",
-    "@loginError": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "dontHaveAnAccountSignUp": "アカウントをお持ちでないですか？サインアップ",
-    "myIdentity": "自分のID",
-    "scanToAddMe": "スキャンして追加",
-    "shareProfileLink": "プロフィールを共有",
-    "addMeOnCrypt": "CRYPTで追加してください！\n\n{link}",
-    "@addMeOnCrypt": {
-        "placeholders": {
-            "link": {
-                "type": "String"
-            }
-        }
-    },
-    "scanQr": "QRをスキャン",
-    "invalidCryptQrFormat": "無効なCRYPT QRコードです。",
-    "userScanned": "ユーザーをスキャンしました！",
-    "addingUser": "{username}を追加中...",
-    "@addingUser": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "defaultUser": "ユーザー",
-    "createAccount": "アカウントを作成",
-    "keepPasswordSecureHint": "安全に保管してください。パスワードは変更できません。",
-    "pleaseFillInAllFields": "すべての項目を入力してください",
-    "usernameExceedsLimit": "ユーザー名は最大20文字です",
-    "invalidUsernameCharacters": "英字、数字、_、-のみ使用してください。",
-    "weakPasswordNotice": "8文字以上、数字1つ、大文字1つを使用してください。",
-    "unableToGenerateUniqueUsername": "一意のユーザー名を生成できませんでした。",
-    "accountCreated": "アカウントを作成しました",
-    "yourUsernameIs": "あなたのユーザー名：\n\n{username}",
-    "@yourUsernameIs": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "usernameTakenAssignedTag": "ユーザー名「{chosen}」はすでに使用されています。\n\nあなたのユーザー名：\n\n{assigned}\n\nログインに必要なので保存しておいてください。",
-    "@usernameTakenAssignedTag": {
-        "placeholders": {
-            "chosen": {
-                "type": "String"
-            },
-            "assigned": {
-                "type": "String"
-            }
-        }
-    },
-    "continueText": "続行",
-    "failedToGenerateIdentity": "IDの作成に失敗しました：{error}",
-    "@failedToGenerateIdentity": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "welcomeToCrypt": "CRYPTへようこそ",
-    "signupDescription": "ユーザー名とパスワードを作成して、P2Pキーを生成します。",
-    "chooseAUsername": "ユーザー名を選択",
-    "usernameHelperText": "本名は使用しないでください。使用済みの場合はサフィックスが追加されます。",
-    "masterAuthenticationRequired": "マスター認証",
-    "verify": "確認",
-    "darkThemeMode": "ダークテーマ",
-    "secureConversations": "安全な会話",
-    "noActiveConversations": "アクティブなチャットはありません。開始するとロックが有効になります。",
-    "logout": "ログアウト",
-    "wipeDeviceAndEscape": "デバイスを消去",
-    "falsePassword": "間違ったパスワード",
-    "accessSuspendedTimer": "アクセスが停止されています。{time}後に再試行してください。",
-    "@accessSuspendedTimer": {
-        "placeholders": {
-            "time": {
-                "type": "String"
-            }
-        }
-    },
-    "selectSecureLockMethod": "ロック方法を選択",
-    "selectSecureLockDescription": "指紋または4桁のPINでロックしますか？",
-    "fourDigitPin": "4桁のPIN",
-    "fingerprintUnlock": "指紋 🔓",
-    "supportSoloDeveloper": "開発者を支援",
-    "maybeLater": "後で",
-    "submitProof": "証明を送信",
-    "couldNotOpenWallet": "ウォレットを開けませんでした。以下のコードをコピーしてください。",
-    "proofSubmittedSnackbar": "証明を送信しました。手動審査：24～48時間（週末を除く）。",
-    "termsAndConditions": "利用規約",
-    "settingsTermsAndConditions": "利用規約",
-    "termsIntro": "CRYPT は、人々を直接接続して会話を行うための初期段階のアプリケーションです。あなたには、アプリケーションを適切に使用し、アカウントの資格情報を安全に保つ責任があります。",
-    "termsConnectivity": "CRYPT はオンライン サービスを使用して、デバイスが接続を検出して確立できるようにします。可用性と接続の動作は、アプリケーションの開発に応じて変更される可能性があります。 CRYPT を唯一の通信手段として依存しないでください。",
-    "termsAgreement": "続行すると、これらの規約を読み、それに基づいて CRYPT を使用することに同意したことになります。",
-    "agreeTerms": "利用規約に同意します",
-    "agreeAndContinue": "同意して続行",
-    "beforeYouStart": "始める前に",
-    "connected": "接続済み",
-    "connectFirstThenChat": "まず接続してからチャットする",
-    "betaIntro": "CRYPT は初期のベータ版であるため、将来のバージョンではエクスペリエンスが向上する可能性があります。",
-    "walkieTalkieExplanation": "CRYPT はトランシーバーのように機能します。接続を確立するには、両方の人がオンラインになり、同時に CRYPT を開いている必要があります。",
-    "howToUseCrypt": "クリプトの使用方法:\n1. 相手の CRYPT QR コードをスキャンします。\n2. 両方の人が CRYPT をオープンかつオンラインにする必要があります。\n3. CRYPT が P2P 接続を確立するまで待ちます。\n4. 「接続中...」状態が消え、接続が確立されるまで待ちます。\n5. 接続したら、チャットを開始できます。",
-    "messageStorageExplanation": "メッセージは、接続されたデバイス間で直接送信されるように設計されています。 CRYPT はチャット メッセージをサーバーに保存しません。現在、サーバーは接続とシグナリングを支援しており、チャット履歴はサーバーに保存されません。相手がオフラインの場合、現在の P2P 接続は確立できません。",
-    "settingsAndSupportExplanation": "CRYPT エクスペリエンスをカスタマイズするには、[設定] にアクセスしてください。さらに多くのカスタマイズ オプションが近日公開される予定です。\n\nCRYPTをサポートしたいですか?寄付オプションは「設定」にあります。",
-    "saving": "保存中...",
-    "continueToCrypt": "クリプトに進む",
-    "showSplashScreen": "スプラッシュ画面を表示する",
-    "retry": "リトライ",
-    "connectionFailed": "接続に失敗しました",
-    "connectionFailedDetails": "接続に失敗しました。接続するには、両方のデバイスがオンラインで、CRYPT が開いている必要があります。",
-    "gallery": "ギャラリー",
-    "alignQrCode": "QRコードを揃える",
-    "scanFromGallery": "ギャラリーからスキャン",
-    "couldNotScanImage": "画像をスキャンできませんでした。",
-    "couldNotShareQrCode": "QR コードを共有できませんでした: {error}",
-    "newContact": "新しい連絡先: {username}",
-    "publicEncryptionKeyMissing": "公開暗号化キーがありません。",
-    "contactEncryptionKeyMissing": "連絡先の暗号化キーがありません。",
-    "localEncryptionKeyMissing": "ローカル暗号化キーがありません。",
-    "noQrCodeFound": "この画像には QR コードが見つかりません。",
-    "shareQrCode": "QRコードを共有する",
-    "@couldNotShareQrCode": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "@newContact": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "supportIntro": "おい！ 👋 私は CRYPT に熱心に取り組んでいるソロ開発者です。予算も企業資金もありません。アプリを改善し続け、広告が永久に表示されないことを保証するために、私はあなたの正直さと共感に全面的に依存しています。",
-    "chooseSupportAmount": "価格を選択してください (サポートにスライド):",
-    "poorGang": "私は可哀想なギャングです🥀✌️",
-    "launchOfferMinimum": "ローンチオファーの最低価格 🚀",
-    "buyMeCoffee": "コーヒー買ってきて ☕",
-    "superSupporter": "スーパーサポーター🔥",
-    "feature": "特徴",
-    "freeTier": "無料利用枠",
-    "premium": "プレミアム",
-    "chatLocks": "チャットロック",
-    "maxOneRoom": "最大1部屋",
-    "unlimited": "無制限",
-    "biometrics": "生体認証",
-    "disabled": "🚫 無効",
-    "supportWithSats": "{amount} の衛星によるサポート (フェニックス)",
-    "boltOffer": "⚡ BOLT12 支払い特典 • タップしてコピー",
-    "boltOfferCopied": "BOLT12 支払いオファーがコピーされました",
-    "tapToCopyBoltOffer": "タップして BOLT12 支払いオファーをコピーします",
-    "simpleInstructionsToUnlock": "📬 ロックを解除するための簡単な手順:",
-    "unlockInstructions": "1. Android で Phoenix Wallet を使用して支払います (ロック解除するには最低 7,500 が必要です。それ以上の場合は常に感謝されます)。\n2. 成功した取引確認画面のスクリーンショットを撮ります。\n3. そのスクリーンショットを jounaidnadirmed@gmail.com に電子メールで送信し、誰が支払ったのかがわかるように、自分の一意のアカウントのユーザー名「{username}」を教えてください。\n4. 以下のボックスに何かを入力して、このデバイスにリクエストを保存します。",
-    "supportRequestHint": "ここに名前または取引情報を入力してください...",
-    "@supportWithSats": {
-        "placeholders": {
-            "amount": {
-                "type": "String"
-            }
-        }
-    },
-    "@unlockInstructions": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "loadingChats": "チャットを読み込んでいます...",
-    "noChatsYetTitle": "まだチャットはありません",
-    "noChatsYetHint": "相手のCRYPT QRコードを読み取るとチャットが始まります。自分の ID ページを開いて自分の ID ページを共有し、相手がそれをスキャンできるようにします。",
-    "scanQrToStartChat": "QRコードをスキャンしてください",
-    "noChatsMatchSearch": "検索に一致するチャットはありません",
-    "noChatsMatchSearchHint": "別の名前を試すか、検索をクリアしてすべてのチャットを表示します。",
-    "requestSentTitle": "リクエストを送信しました",
-    "requestSentBody": "リクエストは以下に送信されました{username}。受け付けるまでお待ちください。",
-    "requestSentKeepOpen": "受け入れられるとすぐにチャットが開きます。見逃さないように、このデバイスで CRYPT を開いたままにしてください。",
-    "requestSentGotIt": "分かりました",
-    "scanCouldNotReadCode": "そのコードは読み取れませんでした。 CRYPT QR コードをスキャンします。",
-    "scanMissingTheirIdentity": "そのコードにはその人の身元が欠けています。 ID ページからコードをスキャンします。",
-    "scanOwnIdentityMissing": "自分の暗号化キーがありません。サインアウトして再度サインインし、再度スキャンします。",
-    "noLightningWalletFound": "Lightning ウォレットが見つかりません。インストールするか、アドレスをコピーしてウォレットに貼り付けます。",
-    "settingsSectionAppearance": "外観",
-    "settingsSectionPrivacy": "プライバシーとセキュリティ",
-    "settingsSectionPremium": "プレミアム",
-    "settingsSectionHelp": "ヘルプと法的",
-    "settingsSectionAdministration": "管理",
-    "settingsSectionAccount": "アカウント",
-    "settingsProtectTitle": "マスターパスワードで設定を保護する",
-    "settingsProtectSubtitle": "設定にアクセスするにはパスワードが必要です",
-    "chatLockSetPinSubtitle": "タップしてこのチャットに独自の PIN を設定します",
-    "premiumTileTitle": "生涯プレミアムを入手",
-    "premiumActiveSubtitle": "あなたのアカウントではプレミアムが有効です",
-    "premiumPendingSubtitle": "管理者がスクリーンショットを確認するのを待っています",
-    "premiumHowItWorks": "プレミアムの仕組み",
-    "reportProblemTitle": "問題を報告する",
-    "reportProblemSubtitle": "バグ、不正行為、またはスパム",
-    "adminAccessTitle": "管理者アクセス",
-    "adminAccessSubtitle": "管理者コードを入力してパネルを開きます",
-    "chatLockOwnCodeSubtitle": "{method}— 独自のコード、このチャットのみ",
-    "premiumPayOnceSubtitle": "{amount}Lightning ウォレットで一度、スクリーンショットを送信してください",
-    "premiumPendingBody": "あなたのスクリーンショットが含まれています。管理者がそれを確認し、以内にアカウントのプレミアムが有効になります。{window}。",
-    "premiumHowItWorksBody": "1.支払い{amount}と{method}、 または{wallet}。\n2. 支払い確認のスクリーンショットを撮ります。\n3. 支払い証明の送信から送信します。\n4. プレミアムはオンになり、永久にオンのままになります。\n\nCRYPT は個人の開発者によって構築されており、これがすべてのオファーです。支払いは 1 回で、サブスクリプションは不要です。",
-    "reportIntro": "何が起こったのか教えてください。別の人を報告する場合は、適切なアカウントに基づいて対応できるよう、そのユーザー名を追加してください。",
-    "reportSent": "レポートが送信されました。ありがとう。",
-    "reportSendFailed": "レポートを送信できませんでした。",
-    "reportTypeLabel": "レポートの種類",
-    "reportCategoryBug": "バグ",
-    "reportCategoryAbuse": "虐待",
-    "reportCategorySpam": "スパムメール",
-    "reportCategoryOther": "その他",
-    "reportUsernameLabel": "ユーザー名 (オプション)",
-    "reportUsernameHint": "例:あなたが欲しい人が報告しました",
-    "reportDetailsLabel": "何が起こったのでしょうか？",
-    "reportScreenshotsLabel": "スクリーンショット",
-    "reportAddScreenshot": "スクリーンショットを追加",
-    "reportSendButton": "レポートの送信",
-    "reportPrivacyNote": "レポートは管理者によってレビューされます。スクリーンショットは非公開で保存され、モデレーターのみが閲覧できます。",
-    "premiumOfferSummary": "{amount}一度、{lifetime}。",
-    "premiumOfferBody": "サブスクリプションも更新も必要ありません。で支払う{method}、確認のスクリーンショットを送信すると、以内にプレミアムがオンになります。{window}。",
-    "premiumSoloNote": "CRYPT は個人の開発者によって構築されています。プレミアムは広告なしでアクティブに維持できるものです。",
-    "premiumStepPay": "財布で支払う",
-    "premiumLightningAddressLabel": "ライトニングアドレス",
-    "premiumOpenWallet": "ウォレットを開く",
-    "premiumCopyAddress": "アドレスをコピーする",
-    "premiumWorksWith": "Phoenix およびその他の Lightning ウォレットで動作します。",
-    "premiumStepScreenshot": "スクリーンショットを送信してください",
-    "premiumScreenshotHint": "Lightning ウォレットの支払い確認のスクリーンショットを撮り、以下に添付してください。",
-    "premiumAttachScreenshot": "スクリーンショットを添付する",
-    "premiumReplaceScreenshot": "スクリーンショットを置き換える",
-    "premiumStepAmount": "金額を確認する",
-    "premiumAmountLabel": "支払った金額 (USD)",
-    "premiumNoteLabel": "注記 (オプション)",
-    "premiumSendProof": "証拠を送ってください",
-    "premiumAddressCopied": "ライトニングアドレスがコピーされました。",
-    "premiumAttachConfirmation": "支払い確認のスクリーンショットを添付してください。",
-    "premiumSendProofFailed": "支払い証明書を送信できませんでした。",
-    "premiumAmountHelper": "最小{amount}。",
-    "premiumActivationNote": "アクティベーションにかかる時間{window}。",
-    "premiumProofReceived": "証拠を受け取りました。プレミアムは 以内にオンになります{window}。",
-    "premiumTableFeature": "特徴",
-    "premiumTableFree": "無料",
-    "premiumTablePremium": "プレミアム",
-    "premiumTableEncrypted": "暗号化されたピアツーピアメッセージング",
-    "premiumTableMessagesStay": "メッセージはデバイスに残ります",
-    "premiumTableChatLocks": "自分の PIN でロックされたチャット",
-    "premiumTableFingerprint": "指紋または顔でロックを解除する",
-    "premiumTablePrice": "価格",
-    "premiumTableAccess": "アクセス",
-    "premiumTableIncluded": "付属",
-    "premiumTableOneChat": "1 チャット",
-    "premiumTableUnlimited": "無制限",
-    "premiumTableNotIncluded": "含まれていない",
-    "premiumTableFreeValue": "無料",
-    "premiumTableWhileFree": "アプリが無料である間は",
-    "premiumTableLifetime": "生涯",
-    "premiumTableOnePayment": "1回のお支払いで{amount}",
-    "premiumPaymentOneTime": "1回のお支払いで{amount}そしてプレミアムは生涯あなたのものです。サブスクリプションや更新する必要はありません。",
-    "settingsSaveFailed": "その設定を保存できませんでした。もう一度やり直してください。",
-    "settingsLockFailed": "このチャットをロックできませんでした。もう一度やり直してください。",
-    "settingsUnlockFailed": "このチャットのロックを解除できませんでした。もう一度やり直してください。",
-    "pinSetTitle": "PIN を設定する{chat}",
-    "pinConfirmTitle": "PINを確認してください{chat}",
-    "pinSetHelper": "このPINは開きます{chat}のみ。すべてのチャットには、あなたが選択した独自の PIN があります。アプリには単一のコードはありません。",
-    "pinMismatch": "PIN が一致しませんでした。ロックが有効になっていません。",
-    "biometricNotSetUp": "このデバイスには指紋または顔によるロック解除が設定されていません。",
-    "biometricVerifyFailed": "このデバイス上であなたであることを確認できませんでした。",
-    "lightningAddressCopied": "ライトニングアドレスがコピーされました。それをウォレットに貼り付けて支払います。",
-    "accountSuspended": "アカウントが停止されました",
-    "premiumLifetimeAccess": "生涯プレミアムアクセス",
-    "premiumActivationStep1": "支払う{amount}から{method}上記の Lightning アドレスに送信します。",
-    "premiumActivationStep2": "支払い確認のスクリーンショットを撮り、支払い証明として送信してください。",
-    "pinFourDigits": "正確に 4 桁を入力してください。",
-    "scanOwnCode": "それはあなた自身のコードです。他の人の CRYPT コードをスキャンしてチャットを開始します。",
-    "couldNotGenerateQrImage": "QR画像を生成できませんでした",
-    "conversationUpdateFailed": "会話の更新に失敗しました。もう一度やり直してください。",
-    "conversationCreationFailed": "会話の作成に失敗しました。もう一度やり直してください。",
-    "accountSuspendedByAdmin": "このアカウントは管理者によって停止されました。",
-    "conversationRequestFailedTitle": "接続できませんでした",
-    "conversationRequestFailedOwnUsernameMissing": "アカウントにユーザー名がありません。サインアウトしてから再度サインインし、もう一度お試しください。",
-    "conversationRequestFailedOwnIdentityMissing": "あなたの暗号化キーが見つかりません。サインアウトしてから再度サインインし、もう一度お試しください。",
-    "conversationRequestFailedIdMismatch": "このコードはこの接続と一致しません。相手のIDページからコードをもう一度スキャンしてください。",
-    "conversationRequestFailedSignaling": "このリクエストを承認するためにサーバーへ接続できませんでした。接続を確認してもう一度お試しください。"
+  "@@locale": "ja",
+  "appName": "CRYPT",
+  "welcome": "ようこそ",
+  "login": "ログイン",
+  "signup": "サインアップ",
+  "settings": "設定",
+  "chats": "チャット",
+  "typeMessage": "メッセージを入力...",
+  "send": "送信",
+  "p2p": "P2P",
+  "connecting": "接続中...",
+  "connectingP2p": "P2Pに接続中...",
+  "p2pConnectionNotReady": "P2Pの準備ができていません。",
+  "searchLanguage": "言語を検索...",
+  "language": "言語",
+  "forceEscapeSignOutTitle": "強制サインアウトしますか？",
+  "forceEscapeSignOutContent": "警告：すべてのデバイスデータが消去されます。",
+  "cancel": "キャンセル",
+  "wipeDevice": "デバイスを消去",
+  "accountDestructionAlertTitle": "アカウント削除",
+  "accountDestructionWarning": "警告：デバイスデータとリモートメッセージが消去されます。",
+  "accountDestructionCriticalNotice": "重要：間違ったコードを入力するとシステムがロックされます。アカウントパスワードまたは緊急エスケープを使用してください。",
+  "verificationSecurityKey": "セキュリティキー：{code}",
+  "@verificationSecurityKey": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "copyDigitsHint": "5桁の数字をコピー",
+  "codeMismatchNotice": "コードが一致しません。マスターパスワードを入力するか、10分間待ってください。",
+  "accountPasswordLabel": "アカウントパスワード",
+  "deleteEverythingPermanently": "すべてを完全に削除",
+  "escapeAndPurgeDeviceData": "エスケープしてデータを消去",
+  "addContact": "連絡先を追加",
+  "addContactConfirmation": "この連絡先を追加しますか？",
+  "noMessagesYet": "まだメッセージはありません",
+  "addNewContact": "新しい連絡先",
+  "usernameLabel": "ユーザー名",
+  "nicknameOptionalLabel": "ニックネーム（任意）",
+  "add": "追加",
+  "usernameCannotBeEmpty": "ユーザー名は必須です",
+  "contactAlreadyExists": "連絡先「{name}」はすでに存在します。",
+  "@contactAlreadyExists": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userNotFoundOnRegistry": "ユーザー「{name}」が見つかりません。共有シークレットを利用できません。",
+  "@userNotFoundOnRegistry": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "successfullyAddedContact": "{name}を追加しました！",
+  "@successfullyAddedContact": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contacts": "連絡先",
+  "noContactsYet": "まだ連絡先はありません",
+  "securityLockoutActive": "セキュリティロック",
+  "tooManyAttemptsFrozen": "試行回数が多すぎます。{minutes}分間ロックされます。",
+  "@tooManyAttemptsFrozen": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "acknowledge": "確認",
+  "accessBlocked": "アクセスがブロックされました",
+  "accessSuspended": "5回の検証失敗。{minutes}分間アクセスが停止されます。",
+  "@accessSuspended": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ok": "OK",
+  "unlockSecureNode": "ロック解除：{username}",
+  "@unlockSecureNode": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationMetricsRemaining": "残りの試行回数：{count}",
+  "@verificationMetricsRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "secureKeyPasscode": "セキュリティパスコード",
+  "warningHardwareLockout": "警告：次の失敗でセキュリティがロックされます。",
+  "abort": "中止",
+  "authenticate": "認証",
+  "searchPipelinesHint": "安全な接続を検索...",
+  "zeroPipelinesDiscovered": "接続が見つかりません。",
+  "processingDecryption": "復号中...",
+  "decrypting": "復号中...",
+  "decryptionError": "[復号エラー]",
+  "cryptContainerSecure": "CRYPTコンテナは安全です",
+  "connectAnAccount": "アカウントを接続",
+  "username": "ユーザー名",
+  "password": "パスワード",
+  "enterMasterSecurityPassword": "マスターパスワードを入力してください",
+  "pleaseFillAllFields": "すべての項目を入力してください",
+  "wrongUsernameOrPassword": "ユーザー名またはパスワードが間違っています",
+  "loginError": "ログインエラー：{error}",
+  "@loginError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dontHaveAnAccountSignUp": "アカウントをお持ちでないですか？サインアップ",
+  "myIdentity": "自分のID",
+  "scanToAddMe": "スキャンして追加",
+  "shareProfileLink": "プロフィールを共有",
+  "addMeOnCrypt": "CRYPTで追加してください！\n\n{link}",
+  "@addMeOnCrypt": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "scanQr": "QRをスキャン",
+  "invalidCryptQrFormat": "無効なCRYPT QRコードです。",
+  "userScanned": "ユーザーをスキャンしました！",
+  "addingUser": "{username}を追加中...",
+  "@addingUser": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultUser": "ユーザー",
+  "createAccount": "アカウントを作成",
+  "keepPasswordSecureHint": "安全に保管してください。パスワードは変更できません。",
+  "pleaseFillInAllFields": "すべての項目を入力してください",
+  "usernameExceedsLimit": "ユーザー名は最大20文字です",
+  "invalidUsernameCharacters": "英字、数字、_、-のみ使用してください。",
+  "weakPasswordNotice": "8文字以上、数字1つ、大文字1つを使用してください。",
+  "unableToGenerateUniqueUsername": "一意のユーザー名を生成できませんでした。",
+  "accountCreated": "アカウントを作成しました",
+  "yourUsernameIs": "あなたのユーザー名：\n\n{username}",
+  "@yourUsernameIs": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "usernameTakenAssignedTag": "ユーザー名「{chosen}」はすでに使用されています。\n\nあなたのユーザー名：\n\n{assigned}\n\nログインに必要なので保存しておいてください。",
+  "@usernameTakenAssignedTag": {
+    "placeholders": {
+      "chosen": {
+        "type": "String"
+      },
+      "assigned": {
+        "type": "String"
+      }
+    }
+  },
+  "continueText": "続行",
+  "failedToGenerateIdentity": "IDの作成に失敗しました：{error}",
+  "@failedToGenerateIdentity": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeToCrypt": "CRYPTへようこそ",
+  "signupDescription": "ユーザー名とパスワードを作成して、P2Pキーを生成します。",
+  "chooseAUsername": "ユーザー名を選択",
+  "usernameHelperText": "本名は使用しないでください。使用済みの場合はサフィックスが追加されます。",
+  "masterAuthenticationRequired": "マスター認証",
+  "verify": "確認",
+  "darkThemeMode": "ダークテーマ",
+  "secureConversations": "安全な会話",
+  "noActiveConversations": "アクティブなチャットはありません。開始するとロックが有効になります。",
+  "logout": "ログアウト",
+  "wipeDeviceAndEscape": "デバイスを消去",
+  "falsePassword": "間違ったパスワード",
+  "accessSuspendedTimer": "アクセスが停止されています。{time}後に再試行してください。",
+  "@accessSuspendedTimer": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "selectSecureLockMethod": "ロック方法を選択",
+  "selectSecureLockDescription": "指紋または4桁のPINでロックしますか？",
+  "fourDigitPin": "4桁のPIN",
+  "fingerprintUnlock": "指紋 🔓",
+  "supportSoloDeveloper": "開発者を支援",
+  "maybeLater": "後で",
+  "submitProof": "証明を送信",
+  "couldNotOpenWallet": "ウォレットを開けませんでした。以下のコードをコピーしてください。",
+  "proofSubmittedSnackbar": "証明を送信しました。手動審査：24～48時間（週末を除く）。",
+  "termsAndConditions": "利用規約",
+  "settingsTermsAndConditions": "利用規約",
+  "termsIntro": "CRYPT は、人々を直接接続して会話を行うための初期段階のアプリケーションです。あなたには、アプリケーションを適切に使用し、アカウントの資格情報を安全に保つ責任があります。",
+  "termsConnectivity": "CRYPT はオンライン サービスを使用して、デバイスが接続を検出して確立できるようにします。可用性と接続の動作は、アプリケーションの開発に応じて変更される可能性があります。 CRYPT を唯一の通信手段として依存しないでください。",
+  "termsAgreement": "続行すると、これらの規約を読み、それに基づいて CRYPT を使用することに同意したことになります。",
+  "agreeTerms": "利用規約に同意します",
+  "agreeAndContinue": "同意して続行",
+  "beforeYouStart": "始める前に",
+  "connected": "接続済み",
+  "connectFirstThenChat": "まず接続してからチャットする",
+  "betaIntro": "CRYPT は初期のベータ版であるため、将来のバージョンではエクスペリエンスが向上する可能性があります。",
+  "walkieTalkieExplanation": "CRYPT はトランシーバーのように機能します。接続を確立するには、両方の人がオンラインになり、同時に CRYPT を開いている必要があります。",
+  "howToUseCrypt": "クリプトの使用方法:\n1. 相手の CRYPT QR コードをスキャンします。\n2. 両方の人が CRYPT をオープンかつオンラインにする必要があります。\n3. CRYPT が P2P 接続を確立するまで待ちます。\n4. 「接続中...」状態が消え、接続が確立されるまで待ちます。\n5. 接続したら、チャットを開始できます。",
+  "messageStorageExplanation": "メッセージは、接続されたデバイス間で直接送信されるように設計されています。 CRYPT はチャット メッセージをサーバーに保存しません。現在、サーバーは接続とシグナリングを支援しており、チャット履歴はサーバーに保存されません。相手がオフラインの場合、現在の P2P 接続は確立できません。",
+  "settingsAndSupportExplanation": "CRYPT エクスペリエンスをカスタマイズするには、[設定] にアクセスしてください。さらに多くのカスタマイズ オプションが近日公開される予定です。\n\nCRYPTをサポートしたいですか?寄付オプションは「設定」にあります。",
+  "saving": "保存中...",
+  "continueToCrypt": "クリプトに進む",
+  "showSplashScreen": "スプラッシュ画面を表示する",
+  "retry": "リトライ",
+  "connectionFailed": "接続に失敗しました",
+  "connectionFailedDetails": "接続に失敗しました。接続するには、両方のデバイスがオンラインで、CRYPT が開いている必要があります。",
+  "gallery": "ギャラリー",
+  "alignQrCode": "QRコードを揃える",
+  "scanFromGallery": "ギャラリーからスキャン",
+  "couldNotScanImage": "画像をスキャンできませんでした。",
+  "couldNotShareQrCode": "QR コードを共有できませんでした: {error}",
+  "newContact": "新しい連絡先: {username}",
+  "publicEncryptionKeyMissing": "公開暗号化キーがありません。",
+  "contactEncryptionKeyMissing": "連絡先の暗号化キーがありません。",
+  "localEncryptionKeyMissing": "ローカル暗号化キーがありません。",
+  "noQrCodeFound": "この画像には QR コードが見つかりません。",
+  "shareQrCode": "QRコードを共有する",
+  "@couldNotShareQrCode": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@newContact": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "supportIntro": "おい！ 👋 私は CRYPT に熱心に取り組んでいるソロ開発者です。予算も企業資金もありません。アプリを改善し続け、広告が永久に表示されないことを保証するために、私はあなたの正直さと共感に全面的に依存しています。",
+  "chooseSupportAmount": "価格を選択してください (サポートにスライド):",
+  "poorGang": "私は可哀想なギャングです🥀✌️",
+  "launchOfferMinimum": "ローンチオファーの最低価格 🚀",
+  "buyMeCoffee": "コーヒー買ってきて ☕",
+  "superSupporter": "スーパーサポーター🔥",
+  "feature": "特徴",
+  "freeTier": "無料利用枠",
+  "premium": "プレミアム",
+  "chatLocks": "チャットロック",
+  "maxOneRoom": "最大1部屋",
+  "unlimited": "無制限",
+  "biometrics": "生体認証",
+  "disabled": "🚫 無効",
+  "supportWithSats": "{amount} の衛星によるサポート (フェニックス)",
+  "boltOffer": "⚡ BOLT12 支払い特典 • タップしてコピー",
+  "boltOfferCopied": "BOLT12 支払いオファーがコピーされました",
+  "tapToCopyBoltOffer": "タップして BOLT12 支払いオファーをコピーします",
+  "simpleInstructionsToUnlock": "📬 ロックを解除するための簡単な手順:",
+  "unlockInstructions": "1. Android で Phoenix Wallet を使用して支払います (ロック解除するには最低 7,500 が必要です。それ以上の場合は常に感謝されます)。\n2. 成功した取引確認画面のスクリーンショットを撮ります。\n3. そのスクリーンショットを jounaidnadirmed@gmail.com に電子メールで送信し、誰が支払ったのかがわかるように、自分の一意のアカウントのユーザー名「{username}」を教えてください。\n4. 以下のボックスに何かを入力して、このデバイスにリクエストを保存します。",
+  "supportRequestHint": "ここに名前または取引情報を入力してください...",
+  "@supportWithSats": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@unlockInstructions": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "loadingChats": "チャットを読み込んでいます...",
+  "noChatsYetTitle": "まだチャットはありません",
+  "noChatsYetHint": "相手のCRYPT QRコードを読み取るとチャットが始まります。自分の ID ページを開いて自分の ID ページを共有し、相手がそれをスキャンできるようにします。",
+  "scanQrToStartChat": "QRコードをスキャンしてください",
+  "noChatsMatchSearch": "検索に一致するチャットはありません",
+  "noChatsMatchSearchHint": "別の名前を試すか、検索をクリアしてすべてのチャットを表示します。",
+  "requestSentTitle": "リクエストを送信しました",
+  "requestSentBody": "リクエストは以下に送信されました{username}。受け付けるまでお待ちください。",
+  "requestSentKeepOpen": "受け入れられるとすぐにチャットが開きます。見逃さないように、このデバイスで CRYPT を開いたままにしてください。",
+  "requestSentGotIt": "分かりました",
+  "scanCouldNotReadCode": "そのコードは読み取れませんでした。 CRYPT QR コードをスキャンします。",
+  "scanMissingTheirIdentity": "そのコードにはその人の身元が欠けています。 ID ページからコードをスキャンします。",
+  "scanOwnIdentityMissing": "自分の暗号化キーがありません。サインアウトして再度サインインし、再度スキャンします。",
+  "noLightningWalletFound": "Lightning ウォレットが見つかりません。インストールするか、アドレスをコピーしてウォレットに貼り付けます。",
+  "settingsSectionAppearance": "外観",
+  "settingsSectionPrivacy": "プライバシーとセキュリティ",
+  "settingsSectionPremium": "プレミアム",
+  "settingsSectionHelp": "ヘルプと法的",
+  "settingsSectionAdministration": "管理",
+  "settingsSectionAccount": "アカウント",
+  "settingsProtectTitle": "マスターパスワードで設定を保護する",
+  "settingsProtectSubtitle": "設定にアクセスするにはパスワードが必要です",
+  "chatLockSetPinSubtitle": "タップしてこのチャットに独自の PIN を設定します",
+  "premiumTileTitle": "生涯プレミアムを入手",
+  "premiumActiveSubtitle": "あなたのアカウントではプレミアムが有効です",
+  "premiumPendingSubtitle": "管理者がスクリーンショットを確認するのを待っています",
+  "premiumHowItWorks": "プレミアムの仕組み",
+  "reportProblemTitle": "問題を報告する",
+  "reportProblemSubtitle": "バグ、不正行為、またはスパム",
+  "adminAccessTitle": "管理者アクセス",
+  "adminAccessSubtitle": "管理者コードを入力してパネルを開きます",
+  "chatLockOwnCodeSubtitle": "{method}— 独自のコード、このチャットのみ",
+  "premiumPayOnceSubtitle": "{amount}Lightning ウォレットで一度、スクリーンショットを送信してください",
+  "premiumPendingBody": "あなたのスクリーンショットが含まれています。管理者がそれを確認し、以内にアカウントのプレミアムが有効になります。{window}。",
+  "premiumHowItWorksBody": "1.支払い{amount}と{method}、 または{wallet}。\n2. 支払い確認のスクリーンショットを撮ります。\n3. 支払い証明の送信から送信します。\n4. プレミアムはオンになり、永久にオンのままになります。\n\nCRYPT は個人の開発者によって構築されており、これがすべてのオファーです。支払いは 1 回で、サブスクリプションは不要です。",
+  "reportIntro": "何が起こったのか教えてください。別の人を報告する場合は、適切なアカウントに基づいて対応できるよう、そのユーザー名を追加してください。",
+  "reportSent": "レポートが送信されました。ありがとう。",
+  "reportSendFailed": "レポートを送信できませんでした。",
+  "reportTypeLabel": "レポートの種類",
+  "reportCategoryBug": "バグ",
+  "reportCategoryAbuse": "虐待",
+  "reportCategorySpam": "スパムメール",
+  "reportCategoryOther": "その他",
+  "reportUsernameLabel": "ユーザー名 (オプション)",
+  "reportUsernameHint": "例:あなたが欲しい人が報告しました",
+  "reportDetailsLabel": "何が起こったのでしょうか？",
+  "reportScreenshotsLabel": "スクリーンショット",
+  "reportAddScreenshot": "スクリーンショットを追加",
+  "reportSendButton": "レポートの送信",
+  "reportPrivacyNote": "レポートは管理者によってレビューされます。スクリーンショットは非公開で保存され、モデレーターのみが閲覧できます。",
+  "premiumOfferSummary": "{amount}一度、{lifetime}。",
+  "premiumOfferBody": "サブスクリプションも更新も必要ありません。で支払う{method}、確認のスクリーンショットを送信すると、以内にプレミアムがオンになります。{window}。",
+  "premiumSoloNote": "CRYPT は個人の開発者によって構築されています。プレミアムは広告なしでアクティブに維持できるものです。",
+  "premiumStepPay": "財布で支払う",
+  "premiumLightningAddressLabel": "ライトニングアドレス",
+  "premiumOpenWallet": "ウォレットを開く",
+  "premiumCopyAddress": "アドレスをコピーする",
+  "premiumWorksWith": "Phoenix およびその他の Lightning ウォレットで動作します。",
+  "premiumStepScreenshot": "スクリーンショットを送信してください",
+  "premiumScreenshotHint": "Lightning ウォレットの支払い確認のスクリーンショットを撮り、以下に添付してください。",
+  "premiumAttachScreenshot": "スクリーンショットを添付する",
+  "premiumReplaceScreenshot": "スクリーンショットを置き換える",
+  "premiumStepAmount": "金額を確認する",
+  "premiumAmountLabel": "支払った金額 (USD)",
+  "premiumNoteLabel": "注記 (オプション)",
+  "premiumSendProof": "証拠を送ってください",
+  "premiumAddressCopied": "ライトニングアドレスがコピーされました。",
+  "premiumAttachConfirmation": "支払い確認のスクリーンショットを添付してください。",
+  "premiumSendProofFailed": "支払い証明書を送信できませんでした。",
+  "premiumAmountHelper": "最小{amount}。",
+  "premiumActivationNote": "アクティベーションにかかる時間{window}。",
+  "premiumProofReceived": "証拠を受け取りました。プレミアムは 以内にオンになります{window}。",
+  "premiumTableFeature": "特徴",
+  "premiumTableFree": "無料",
+  "premiumTablePremium": "プレミアム",
+  "premiumTableEncrypted": "暗号化されたピアツーピアメッセージング",
+  "premiumTableMessagesStay": "メッセージはデバイスに残ります",
+  "premiumTableChatLocks": "自分の PIN でロックされたチャット",
+  "premiumTableFingerprint": "指紋または顔でロックを解除する",
+  "premiumTablePrice": "価格",
+  "premiumTableAccess": "アクセス",
+  "premiumTableIncluded": "付属",
+  "premiumTableOneChat": "1 チャット",
+  "premiumTableUnlimited": "無制限",
+  "premiumTableNotIncluded": "含まれていない",
+  "premiumTableFreeValue": "無料",
+  "premiumTableWhileFree": "アプリが無料である間は",
+  "premiumTableLifetime": "生涯",
+  "premiumTableOnePayment": "1回のお支払いで{amount}",
+  "premiumPaymentOneTime": "1回のお支払いで{amount}そしてプレミアムは生涯あなたのものです。サブスクリプションや更新する必要はありません。",
+  "settingsSaveFailed": "その設定を保存できませんでした。もう一度やり直してください。",
+  "settingsLockFailed": "このチャットをロックできませんでした。もう一度やり直してください。",
+  "settingsUnlockFailed": "このチャットのロックを解除できませんでした。もう一度やり直してください。",
+  "pinSetTitle": "PIN を設定する{chat}",
+  "pinConfirmTitle": "PINを確認してください{chat}",
+  "pinSetHelper": "このPINは開きます{chat}のみ。すべてのチャットには、あなたが選択した独自の PIN があります。アプリには単一のコードはありません。",
+  "pinMismatch": "PIN が一致しませんでした。ロックが有効になっていません。",
+  "biometricNotSetUp": "このデバイスには指紋または顔によるロック解除が設定されていません。",
+  "biometricVerifyFailed": "このデバイス上であなたであることを確認できませんでした。",
+  "lightningAddressCopied": "ライトニングアドレスがコピーされました。それをウォレットに貼り付けて支払います。",
+  "accountSuspended": "アカウントが停止されました",
+  "premiumLifetimeAccess": "生涯プレミアムアクセス",
+  "premiumActivationStep1": "支払う{amount}から{method}上記の Lightning アドレスに送信します。",
+  "premiumActivationStep2": "支払い確認のスクリーンショットを撮り、支払い証明として送信してください。",
+  "pinFourDigits": "正確に 4 桁を入力してください。",
+  "scanOwnCode": "それはあなた自身のコードです。他の人の CRYPT コードをスキャンしてチャットを開始します。",
+  "couldNotGenerateQrImage": "QR画像を生成できませんでした",
+  "conversationUpdateFailed": "会話の更新に失敗しました。もう一度やり直してください。",
+  "conversationCreationFailed": "会話の作成に失敗しました。もう一度やり直してください。",
+  "accountSuspendedByAdmin": "このアカウントは管理者によって停止されました。",
+  "conversationRequestFailedTitle": "接続できませんでした",
+  "conversationRequestFailedOwnUsernameMissing": "アカウントにユーザー名がありません。サインアウトしてから再度サインインし、もう一度お試しください。",
+  "conversationRequestFailedOwnIdentityMissing": "あなたの暗号化キーが見つかりません。サインアウトしてから再度サインインし、もう一度お試しください。",
+  "conversationRequestFailedIdMismatch": "このコードはこの接続と一致しません。相手のIDページからコードをもう一度スキャンしてください。",
+  "conversationRequestFailedSignaling": "このリクエストを承認するためにサーバーへ接続できませんでした。接続を確認してもう一度お試しください。",
+  "premiumYourLightningWallet": "あなたのライトニングウォレット",
+  "premiumActivationWindow": "24～48時間（週末を除く）",
+  "premiumLockLimitMessage": "無料アカウントではすでに 1 つのチャットがロックされています。プレミアムでは、すべてのチャットがロックされ、PIN の代わりに指紋または顔で各チャットを開くことができます。",
+  "premiumPayWithWallet": "{amount} をウォレットで支払います",
+  "premiumTapToCopyAddress": "タップして Lightning アドレスをコピーします",
+  "fingerprintPremiumNote": "指紋によるロック解除はプレミアム機能です。いずれにせよ、設定したコードはこの 1 つのチャットにのみ属します。",
+  "thisChat": "このチャット",
+  "directP2pEncrypted": "直接 P2P · エンドツーエンド暗号化",
+  "directP2pStoppedAtStep": "ダイレクト P2P · ステップ {step} で停止",
+  "directP2pStepOf": "ダイレクトP2P・{total}のステップ{step}",
+  "handshakeStepIdentity": "アイデンティティ",
+  "handshakeStepPeer": "ピア",
+  "handshakeStepOffer": "オファー",
+  "handshakeStepAnswer": "答え",
+  "handshakeStepIce": "アイス",
+  "handshakeStepSecure": "安全",
+  "traceIdentityReady": "アイデンティティの準備ができています",
+  "tracePeerReady": "ピア接続の準備ができました",
+  "traceChannelOpen": "データチャネルがオープンしました",
+  "traceOfferSent": "オファーが{username}に送信されました",
+  "traceHandshakeFailed": "ハンドシェイクが失敗しました。再構築しています",
+  "traceOfferReceived": "オファーを受け取りました",
+  "traceAnswerSent": "回答が送信されました",
+  "traceAnswerApplying": "回答を受け取り、適用中です",
+  "traceAnswerApplied": "回答が適用されました",
+  "traceCandidateReceived": "候補者が受け取りました",
+  "reportValidationTooShort": "問題を 10 文字以上で説明してください。",
+  "reportValidationTooLong": "説明は 4000 文字以内にしてください。",
+  "reportValidationInvalidUsername": "そのユーザー名には使用できない文字が含まれています。",
+  "reportValidationTooManyScreenshots": "スクリーンショットは最大 4 枚まで添付できます。",
+  "reportValidationEmpty": "報告するものは何もありません。",
+  "proofValidationEmpty": "提出するものはありません。",
+  "proofValidationAmountMissing": "支払った金額を入力します。",
+  "proofValidationAmountBelowMin": "最低支払い額は 5 米ドルです。",
+  "proofValidationAmountTooLarge": "その量は多すぎます。",
+  "proofValidationAmountInvalid": "その金額は有効な数値ではありません。",
+  "proofValidationMethodMissing": "支払い方法を選択してください。",
+  "proofValidationReferenceMissing": "レシートにある取引参照を入力します。",
+  "proofValidationReferenceTooLong": "その参照は長すぎます。",
+  "proofValidationNoteTooLong": "メモは 500 文字以内にしてください。",
+  "chatLockBiometricFailed": "このチャットは指紋または顔によるロック解除でロックされていますが、そのチェックは合格しませんでした。ロックなしで入る必要がある場合は、設定でロックをオフにしてください。"
 }

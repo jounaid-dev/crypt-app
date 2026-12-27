@@ -981,4 +981,148 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'Не удалось связаться с сервером, чтобы принять этот запрос. Проверьте соединение и повторите попытку.';
+
+  @override
+  String get premiumYourLightningWallet => 'ваш Lightning-кошелек';
+
+  @override
+  String get premiumActivationWindow => '24-48 часов (кроме выходных)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'В вашей бесплатной учетной записи уже заблокирован один чат. Премиум блокирует все ваши чаты и позволяет открывать каждый из них с помощью отпечатка пальца или лица вместо PIN-кода.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'Оплатите $amount своим кошельком';
+  }
+
+  @override
+  String get premiumTapToCopyAddress =>
+      'Нажмите, чтобы скопировать адрес Lightning';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'Разблокировка отпечатком пальца — это премиум-функция. В любом случае установленный вами код принадлежит только этому чату.';
+
+  @override
+  String get thisChat => 'этот чат';
+
+  @override
+  String get directP2pEncrypted => 'Прямой P2P · сквозное шифрование';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'Прямой P2P · остановлен на шаге $step';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'Прямой P2P · шаг $step из $total';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'идентичность';
+
+  @override
+  String get handshakeStepPeer => 'Пэр';
+
+  @override
+  String get handshakeStepOffer => 'Предложение';
+
+  @override
+  String get handshakeStepAnswer => 'Ответ';
+
+  @override
+  String get handshakeStepIce => 'ЛЕД';
+
+  @override
+  String get handshakeStepSecure => 'Безопасный';
+
+  @override
+  String get traceIdentityReady => 'личность готова';
+
+  @override
+  String get tracePeerReady => 'Одноранговое соединение готово';
+
+  @override
+  String get traceChannelOpen => 'КАНАЛ ДАННЫХ ОТКРЫТ';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'предложение отправлено на $username';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'рукопожатие не удалось, восстановление';
+
+  @override
+  String get traceOfferReceived => 'предложение получено';
+
+  @override
+  String get traceAnswerSent => 'ответ отправлен';
+
+  @override
+  String get traceAnswerApplying => 'ответ получен и применяется';
+
+  @override
+  String get traceAnswerApplied => 'ответ применен';
+
+  @override
+  String get traceCandidateReceived => 'кандидат получил';
+
+  @override
+  String get reportValidationTooShort =>
+      'Пожалуйста, опишите проблему не менее чем в 10 символах.';
+
+  @override
+  String get reportValidationTooLong =>
+      'Пожалуйста, не превышайте 4000 символов в описании.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'Это имя пользователя содержит недопустимые символы.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'Вы можете прикрепить максимум 4 скриншота.';
+
+  @override
+  String get reportValidationEmpty => 'Нечего сообщать.';
+
+  @override
+  String get proofValidationEmpty => 'Нечего отправлять.';
+
+  @override
+  String get proofValidationAmountMissing =>
+      'Введите сумму, которую вы заплатили.';
+
+  @override
+  String get proofValidationAmountBelowMin =>
+      'Минимальный платеж составляет 5 долларов США.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'Эта сумма слишком велика.';
+
+  @override
+  String get proofValidationAmountInvalid =>
+      'Эта сумма не является допустимым числом.';
+
+  @override
+  String get proofValidationMethodMissing => 'Выберите способ оплаты.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'Введите ссылку на транзакцию из квитанции.';
+
+  @override
+  String get proofValidationReferenceTooLong => 'Эта ссылка слишком длинная.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'Пожалуйста, не превышайте 500 символов.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'Этот чат заблокирован с помощью вашего отпечатка пальца или разблокировки по лицу, и эта проверка не прошла. Отключите блокировку в настройках, если вам нужно войти без нее.';
 }

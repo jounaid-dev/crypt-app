@@ -971,4 +971,147 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'ਇਹ ਬੇਨਤੀ ਸਵੀਕਾਰ ਕਰਨ ਲਈ ਸਰਵਰ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕੇ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+
+  @override
+  String get premiumYourLightningWallet => 'ਤੁਹਾਡਾ ਬਿਜਲੀ ਵਾਲਾ ਬਟੂਆ';
+
+  @override
+  String get premiumActivationWindow => '24-48 ਘੰਟੇ (ਵੀਕਐਂਡ ਨੂੰ ਛੱਡ ਕੇ)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'ਤੁਹਾਡਾ ਮੁਫਤ ਖਾਤਾ ਪਹਿਲਾਂ ਹੀ ਇੱਕ ਚੈਟ ਨੂੰ ਲਾਕ ਕਰਦਾ ਹੈ। ਪ੍ਰੀਮੀਅਮ ਤੁਹਾਡੀ ਹਰ ਚੈਟ ਨੂੰ ਲਾਕ ਕਰਦਾ ਹੈ, ਅਤੇ ਹਰੇਕ ਨੂੰ ਪਿੰਨ ਦੀ ਬਜਾਏ ਤੁਹਾਡੇ ਫਿੰਗਰਪ੍ਰਿੰਟ ਜਾਂ ਚਿਹਰੇ ਨਾਲ ਖੋਲ੍ਹਣ ਦਿੰਦਾ ਹੈ।';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'ਆਪਣੇ ਵਾਲਿਟ ਨਾਲ $amount ਦਾ ਭੁਗਤਾਨ ਕਰੋ';
+  }
+
+  @override
+  String get premiumTapToCopyAddress =>
+      'ਲਾਈਟਨਿੰਗ ਐਡਰੈੱਸ ਨੂੰ ਕਾਪੀ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'ਫਿੰਗਰਪ੍ਰਿੰਟ ਅਨਲੌਕ ਇੱਕ ਪ੍ਰੀਮੀਅਮ ਵਿਸ਼ੇਸ਼ਤਾ ਹੈ। ਕਿਸੇ ਵੀ ਤਰ੍ਹਾਂ, ਤੁਹਾਡੇ ਦੁਆਰਾ ਸੈੱਟ ਕੀਤਾ ਕੋਡ ਸਿਰਫ ਇਸ ਇੱਕ ਚੈਟ ਨਾਲ ਸਬੰਧਤ ਹੈ।';
+
+  @override
+  String get thisChat => 'ਇਹ ਗੱਲਬਾਤ';
+
+  @override
+  String get directP2pEncrypted => 'ਡਾਇਰੈਕਟ P2P · ਐਂਡ-ਟੂ-ਐਂਡ ਐਨਕ੍ਰਿਪਟਡ';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'ਸਿੱਧਾ P2P · $step ਕਦਮ \'ਤੇ ਰੁਕਿਆ';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'ਸਿੱਧਾ P2P · $total ਦਾ $step ਕਦਮ';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'ਪਛਾਣ';
+
+  @override
+  String get handshakeStepPeer => 'ਪੀਰ';
+
+  @override
+  String get handshakeStepOffer => 'ਪੇਸ਼ਕਸ਼';
+
+  @override
+  String get handshakeStepAnswer => 'ਜਵਾਬ';
+
+  @override
+  String get handshakeStepIce => 'ਆਈ.ਸੀ.ਈ';
+
+  @override
+  String get handshakeStepSecure => 'ਸੁਰੱਖਿਅਤ';
+
+  @override
+  String get traceIdentityReady => 'ਪਛਾਣ ਤਿਆਰ ਹੈ';
+
+  @override
+  String get tracePeerReady => 'ਪੀਅਰ ਕੁਨੈਕਸ਼ਨ ਤਿਆਰ ਹੈ';
+
+  @override
+  String get traceChannelOpen => 'ਡਾਟਾ ਚੈਨਲ ਖੁੱਲ੍ਹਾ';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'ਪੇਸ਼ਕਸ਼ $username ਨੂੰ ਭੇਜੀ ਗਈ';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'ਹੱਥ ਮਿਲਾਉਣਾ ਅਸਫਲ, ਮੁੜ ਨਿਰਮਾਣ';
+
+  @override
+  String get traceOfferReceived => 'ਪੇਸ਼ਕਸ਼ ਪ੍ਰਾਪਤ ਹੋਈ';
+
+  @override
+  String get traceAnswerSent => 'ਜਵਾਬ ਭੇਜਿਆ';
+
+  @override
+  String get traceAnswerApplying => 'ਜਵਾਬ ਪ੍ਰਾਪਤ ਹੋਇਆ ਅਤੇ ਲਾਗੂ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ';
+
+  @override
+  String get traceAnswerApplied => 'ਜਵਾਬ ਲਾਗੂ ਕੀਤਾ';
+
+  @override
+  String get traceCandidateReceived => 'ਉਮੀਦਵਾਰ ਪ੍ਰਾਪਤ ਕੀਤਾ';
+
+  @override
+  String get reportValidationTooShort =>
+      'ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ 10 ਅੱਖਰਾਂ ਵਿੱਚ ਸਮੱਸਿਆ ਦਾ ਵਰਣਨ ਕਰੋ।';
+
+  @override
+  String get reportValidationTooLong =>
+      'ਕਿਰਪਾ ਕਰਕੇ ਵਰਣਨ ਨੂੰ 4000 ਅੱਖਰਾਂ ਤੋਂ ਘੱਟ ਰੱਖੋ।';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'ਉਸ ਵਰਤੋਂਕਾਰ ਨਾਂ ਵਿੱਚ ਅਜਿਹੇ ਅੱਖਰ ਸ਼ਾਮਲ ਹਨ ਜਿਨ੍ਹਾਂ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ।';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'ਤੁਸੀਂ ਵੱਧ ਤੋਂ ਵੱਧ 4 ਸਕ੍ਰੀਨਸ਼ਾਟ ਨੱਥੀ ਕਰ ਸਕਦੇ ਹੋ।';
+
+  @override
+  String get reportValidationEmpty => 'ਰਿਪੋਰਟ ਕਰਨ ਲਈ ਕੁਝ ਨਹੀਂ।';
+
+  @override
+  String get proofValidationEmpty => 'ਦਰਜ ਕਰਨ ਲਈ ਕੁਝ ਨਹੀਂ।';
+
+  @override
+  String get proofValidationAmountMissing =>
+      'ਤੁਹਾਡੇ ਦੁਆਰਾ ਅਦਾ ਕੀਤੀ ਰਕਮ ਦਾਖਲ ਕਰੋ।';
+
+  @override
+  String get proofValidationAmountBelowMin => 'ਘੱਟੋ-ਘੱਟ ਭੁਗਤਾਨ \$5 USD ਹੈ।';
+
+  @override
+  String get proofValidationAmountTooLarge => 'ਇਹ ਰਕਮ ਬਹੁਤ ਵੱਡੀ ਹੈ।';
+
+  @override
+  String get proofValidationAmountInvalid => 'ਉਹ ਰਕਮ ਇੱਕ ਵੈਧ ਨੰਬਰ ਨਹੀਂ ਹੈ।';
+
+  @override
+  String get proofValidationMethodMissing =>
+      'ਚੁਣੋ ਕਿ ਤੁਸੀਂ ਕਿਵੇਂ ਭੁਗਤਾਨ ਕੀਤਾ ਹੈ।';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'ਆਪਣੀ ਰਸੀਦ ਤੋਂ ਲੈਣ-ਦੇਣ ਦਾ ਹਵਾਲਾ ਦਾਖਲ ਕਰੋ।';
+
+  @override
+  String get proofValidationReferenceTooLong => 'ਉਹ ਹਵਾਲਾ ਬਹੁਤ ਲੰਮਾ ਹੈ।';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'ਕਿਰਪਾ ਕਰਕੇ ਨੋਟ ਨੂੰ 500 ਅੱਖਰਾਂ ਤੋਂ ਘੱਟ ਰੱਖੋ।';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'ਇਹ ਚੈਟ ਤੁਹਾਡੇ ਫਿੰਗਰਪ੍ਰਿੰਟ ਜਾਂ ਫੇਸ ਅਨਲਾਕ ਨਾਲ ਲਾਕ ਹੈ, ਅਤੇ ਇਹ ਚੈਕ ਪਾਸ ਨਹੀਂ ਹੋਇਆ। ਜੇਕਰ ਤੁਹਾਨੂੰ ਇਸ ਤੋਂ ਬਿਨਾਂ ਅੰਦਰ ਜਾਣ ਦੀ ਲੋੜ ਹੈ ਤਾਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਲਾਕ ਨੂੰ ਬੰਦ ਕਰੋ।';
 }

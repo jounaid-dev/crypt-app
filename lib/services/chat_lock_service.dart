@@ -526,11 +526,7 @@ class ChatLockService {
         builder: (dialogContext) {
           return AlertDialog(
             title: Text(l10n.accessBlocked),
-            content: Text(
-              'This chat is locked with your fingerprint or face '
-              'unlock, and that check did not pass. Turn the lock off '
-              'in Settings if you need to get in without it.',
-            ),
+            content: Text(l10n.chatLockBiometricFailed),
             actions: [
               TextButton(
                 onPressed: () {

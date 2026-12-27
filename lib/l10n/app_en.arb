@@ -835,5 +835,77 @@
   "conversationRequestFailedSignaling": "Could not reach the server to accept this request. Check your connection and try again.",
   "@conversationRequestFailedSignaling": {
     "description": "Reason shown when signaling is disconnected"
-  }
+  },
+  "premiumYourLightningWallet": "your Lightning wallet",
+  "premiumActivationWindow": "24-48 hours (excluding weekends)",
+  "premiumLockLimitMessage": "Your free account already locks one chat. Premium locks every chat you have, and lets each one open with your fingerprint or face instead of a PIN.",
+  "premiumPayWithWallet": "Pay {amount} with your wallet",
+  "@premiumPayWithWallet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumTapToCopyAddress": "Tap to copy the Lightning address",
+  "fingerprintPremiumNote": "Fingerprint unlock is a premium feature. Either way, the code you set belongs to this one chat only.",
+  "thisChat": "this chat",
+  "directP2pEncrypted": "Direct P2P · end-to-end encrypted",
+  "directP2pStoppedAtStep": "Direct P2P · stopped at step {step}",
+  "@directP2pStoppedAtStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "directP2pStepOf": "Direct P2P · step {step} of {total}",
+  "@directP2pStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "handshakeStepIdentity": "Identity",
+  "handshakeStepPeer": "Peer",
+  "handshakeStepOffer": "Offer",
+  "handshakeStepAnswer": "Answer",
+  "handshakeStepIce": "ICE",
+  "handshakeStepSecure": "Secure",
+  "traceIdentityReady": "identity ready",
+  "tracePeerReady": "peer connection ready",
+  "traceChannelOpen": "DATA CHANNEL OPEN",
+  "traceOfferSent": "offer sent to {username}",
+  "@traceOfferSent": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "traceHandshakeFailed": "handshake failed, rebuilding",
+  "traceOfferReceived": "offer received",
+  "traceAnswerSent": "answer sent",
+  "traceAnswerApplying": "answer received and being applied",
+  "traceAnswerApplied": "answer applied",
+  "traceCandidateReceived": "candidate received",
+  "reportValidationTooShort": "Please describe the problem in at least 10 characters.",
+  "reportValidationTooLong": "Please keep the description under 4000 characters.",
+  "reportValidationInvalidUsername": "That username contains characters that are not allowed.",
+  "reportValidationTooManyScreenshots": "You can attach at most 4 screenshots.",
+  "reportValidationEmpty": "Nothing to report.",
+  "proofValidationEmpty": "Nothing to submit.",
+  "proofValidationAmountMissing": "Enter the amount you paid.",
+  "proofValidationAmountBelowMin": "The minimum payment is $5 USD.",
+  "proofValidationAmountTooLarge": "That amount is too large.",
+  "proofValidationAmountInvalid": "That amount is not a valid number.",
+  "proofValidationMethodMissing": "Choose how you paid.",
+  "proofValidationReferenceMissing": "Enter the transaction reference from your receipt.",
+  "proofValidationReferenceTooLong": "That reference is too long.",
+  "proofValidationNoteTooLong": "Please keep the note under 500 characters.",
+  "chatLockBiometricFailed": "This chat is locked with your fingerprint or face unlock, and that check did not pass. Turn the lock off in Settings if you need to get in without it."
 }

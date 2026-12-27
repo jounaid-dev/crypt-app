@@ -150,10 +150,10 @@ class PremiumPaymentInstructions extends StatelessWidget {
     final List<String> steps = <String>[
       loc.premiumActivationStep1(
         PremiumOffer.minimumAmountLabel,
-        PremiumOffer.paymentMethodLabel,
+        loc.premiumYourLightningWallet,
       ),
       loc.premiumActivationStep2,
-      loc.premiumActivationNote(PremiumOffer.activationWindow),
+      loc.premiumActivationNote(loc.premiumActivationWindow),
     ];
 
     return Container(

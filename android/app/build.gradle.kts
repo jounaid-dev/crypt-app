@@ -3,14 +3,17 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-val releaseKeystoreFile =
-    project.findProperty("CRYPT_KEYSTORE_FILE") as String?
-val releaseKeystorePassword =
-    project.findProperty("CRYPT_KEYSTORE_PASSWORD") as String?
-val releaseKeyAlias =
-    project.findProperty("CRYPT_KEY_ALIAS") as String?
-val releaseKeyPassword =
-    project.findProperty("CRYPT_KEY_PASSWORD") as String?
+// CI passes the signing values as environment variables so no password ever
+// has to be written into a Gradle properties file. Local builds can still use
+// -PCRYPT_... Gradle properties.
+fun signingValue(name: String): String? =
+    (System.getenv(name) ?: project.findProperty(name)?.toString())
+        ?.takeIf { it.isNotBlank() }
+
+val releaseKeystoreFile = signingValue("CRYPT_KEYSTORE_FILE")
+val releaseKeystorePassword = signingValue("CRYPT_KEYSTORE_PASSWORD")
+val releaseKeyAlias = signingValue("CRYPT_KEY_ALIAS")
+val releaseKeyPassword = signingValue("CRYPT_KEY_PASSWORD")
 
 android {
     namespace = "com.khas.crypt"

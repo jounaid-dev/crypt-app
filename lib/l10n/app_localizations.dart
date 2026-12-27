@@ -6,15 +6,24 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
+import 'app_localizations_bg.dart';
+import 'app_localizations_bho.dart';
 import 'app_localizations_bn.dart';
+import 'app_localizations_cs.dart';
+import 'app_localizations_da.dart';
 import 'app_localizations_de.dart';
+import 'app_localizations_el.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_fa.dart';
+import 'app_localizations_fi.dart';
 import 'app_localizations_fr.dart';
 import 'app_localizations_gu.dart';
 import 'app_localizations_ha.dart';
+import 'app_localizations_he.dart';
 import 'app_localizations_hi.dart';
+import 'app_localizations_hr.dart';
+import 'app_localizations_hu.dart';
 import 'app_localizations_id.dart';
 import 'app_localizations_it.dart';
 import 'app_localizations_ja.dart';
@@ -22,12 +31,17 @@ import 'app_localizations_kn.dart';
 import 'app_localizations_ko.dart';
 import 'app_localizations_ml.dart';
 import 'app_localizations_mr.dart';
+import 'app_localizations_ms.dart';
 import 'app_localizations_nl.dart';
+import 'app_localizations_no.dart';
 import 'app_localizations_or.dart';
 import 'app_localizations_pa.dart';
 import 'app_localizations_pl.dart';
 import 'app_localizations_pt.dart';
+import 'app_localizations_ro.dart';
 import 'app_localizations_ru.dart';
+import 'app_localizations_sk.dart';
+import 'app_localizations_sv.dart';
 import 'app_localizations_sw.dart';
 import 'app_localizations_ta.dart';
 import 'app_localizations_te.dart';
@@ -109,8 +123,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -118,23 +131,30 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
+    Locale('bg'),
+    Locale('bho'),
     Locale('bn'),
+    Locale('cs'),
+    Locale('da'),
     Locale('de'),
+    Locale('el'),
     Locale('en'),
     Locale('es'),
     Locale('fa'),
+    Locale('fi'),
     Locale('fr'),
     Locale('gu'),
     Locale('ha'),
+    Locale('he'),
     Locale('hi'),
+    Locale('hr'),
+    Locale('hu'),
     Locale('id'),
     Locale('it'),
     Locale('ja'),
@@ -142,12 +162,17 @@ abstract class AppLocalizations {
     Locale('ko'),
     Locale('ml'),
     Locale('mr'),
+    Locale('ms'),
     Locale('nl'),
+    Locale('no'),
     Locale('or'),
     Locale('pa'),
     Locale('pl'),
     Locale('pt'),
+    Locale('ro'),
     Locale('ru'),
+    Locale('sk'),
+    Locale('sv'),
     Locale('sw'),
     Locale('ta'),
     Locale('te'),
@@ -1821,6 +1846,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not reach the server to accept this request. Check your connection and try again.'**
   String get conversationRequestFailedSignaling;
+
+  /// No description provided for @premiumYourLightningWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'your Lightning wallet'**
+  String get premiumYourLightningWallet;
+
+  /// No description provided for @premiumActivationWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'24-48 hours (excluding weekends)'**
+  String get premiumActivationWindow;
+
+  /// No description provided for @premiumLockLimitMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free account already locks one chat. Premium locks every chat you have, and lets each one open with your fingerprint or face instead of a PIN.'**
+  String get premiumLockLimitMessage;
+
+  /// No description provided for @premiumPayWithWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount} with your wallet'**
+  String premiumPayWithWallet(String amount);
+
+  /// No description provided for @premiumTapToCopyAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to copy the Lightning address'**
+  String get premiumTapToCopyAddress;
+
+  /// No description provided for @fingerprintPremiumNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fingerprint unlock is a premium feature. Either way, the code you set belongs to this one chat only.'**
+  String get fingerprintPremiumNote;
+
+  /// No description provided for @thisChat.
+  ///
+  /// In en, this message translates to:
+  /// **'this chat'**
+  String get thisChat;
+
+  /// No description provided for @directP2pEncrypted.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct P2P · end-to-end encrypted'**
+  String get directP2pEncrypted;
+
+  /// No description provided for @directP2pStoppedAtStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct P2P · stopped at step {step}'**
+  String directP2pStoppedAtStep(int step);
+
+  /// No description provided for @directP2pStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct P2P · step {step} of {total}'**
+  String directP2pStepOf(int step, int total);
+
+  /// No description provided for @handshakeStepIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity'**
+  String get handshakeStepIdentity;
+
+  /// No description provided for @handshakeStepPeer.
+  ///
+  /// In en, this message translates to:
+  /// **'Peer'**
+  String get handshakeStepPeer;
+
+  /// No description provided for @handshakeStepOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer'**
+  String get handshakeStepOffer;
+
+  /// No description provided for @handshakeStepAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get handshakeStepAnswer;
+
+  /// No description provided for @handshakeStepIce.
+  ///
+  /// In en, this message translates to:
+  /// **'ICE'**
+  String get handshakeStepIce;
+
+  /// No description provided for @handshakeStepSecure.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure'**
+  String get handshakeStepSecure;
+
+  /// No description provided for @traceIdentityReady.
+  ///
+  /// In en, this message translates to:
+  /// **'identity ready'**
+  String get traceIdentityReady;
+
+  /// No description provided for @tracePeerReady.
+  ///
+  /// In en, this message translates to:
+  /// **'peer connection ready'**
+  String get tracePeerReady;
+
+  /// No description provided for @traceChannelOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'DATA CHANNEL OPEN'**
+  String get traceChannelOpen;
+
+  /// No description provided for @traceOfferSent.
+  ///
+  /// In en, this message translates to:
+  /// **'offer sent to {username}'**
+  String traceOfferSent(String username);
+
+  /// No description provided for @traceHandshakeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'handshake failed, rebuilding'**
+  String get traceHandshakeFailed;
+
+  /// No description provided for @traceOfferReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'offer received'**
+  String get traceOfferReceived;
+
+  /// No description provided for @traceAnswerSent.
+  ///
+  /// In en, this message translates to:
+  /// **'answer sent'**
+  String get traceAnswerSent;
+
+  /// No description provided for @traceAnswerApplying.
+  ///
+  /// In en, this message translates to:
+  /// **'answer received and being applied'**
+  String get traceAnswerApplying;
+
+  /// No description provided for @traceAnswerApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'answer applied'**
+  String get traceAnswerApplied;
+
+  /// No description provided for @traceCandidateReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'candidate received'**
+  String get traceCandidateReceived;
+
+  /// No description provided for @reportValidationTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Please describe the problem in at least 10 characters.'**
+  String get reportValidationTooShort;
+
+  /// No description provided for @reportValidationTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Please keep the description under 4000 characters.'**
+  String get reportValidationTooLong;
+
+  /// No description provided for @reportValidationInvalidUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'That username contains characters that are not allowed.'**
+  String get reportValidationInvalidUsername;
+
+  /// No description provided for @reportValidationTooManyScreenshots.
+  ///
+  /// In en, this message translates to:
+  /// **'You can attach at most 4 screenshots.'**
+  String get reportValidationTooManyScreenshots;
+
+  /// No description provided for @reportValidationEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to report.'**
+  String get reportValidationEmpty;
+
+  /// No description provided for @proofValidationEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to submit.'**
+  String get proofValidationEmpty;
+
+  /// No description provided for @proofValidationAmountMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the amount you paid.'**
+  String get proofValidationAmountMissing;
+
+  /// No description provided for @proofValidationAmountBelowMin.
+  ///
+  /// In en, this message translates to:
+  /// **'The minimum payment is \$5 USD.'**
+  String get proofValidationAmountBelowMin;
+
+  /// No description provided for @proofValidationAmountTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That amount is too large.'**
+  String get proofValidationAmountTooLarge;
+
+  /// No description provided for @proofValidationAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That amount is not a valid number.'**
+  String get proofValidationAmountInvalid;
+
+  /// No description provided for @proofValidationMethodMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how you paid.'**
+  String get proofValidationMethodMissing;
+
+  /// No description provided for @proofValidationReferenceMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the transaction reference from your receipt.'**
+  String get proofValidationReferenceMissing;
+
+  /// No description provided for @proofValidationReferenceTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'That reference is too long.'**
+  String get proofValidationReferenceTooLong;
+
+  /// No description provided for @proofValidationNoteTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Please keep the note under 500 characters.'**
+  String get proofValidationNoteTooLong;
+
+  /// No description provided for @chatLockBiometricFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat is locked with your fingerprint or face unlock, and that check did not pass. Turn the lock off in Settings if you need to get in without it.'**
+  String get chatLockBiometricFailed;
 }
 
 class _AppLocalizationsDelegate
@@ -1835,15 +2106,24 @@ class _AppLocalizationsDelegate
   @override
   bool isSupported(Locale locale) => <String>[
     'ar',
+    'bg',
+    'bho',
     'bn',
+    'cs',
+    'da',
     'de',
+    'el',
     'en',
     'es',
     'fa',
+    'fi',
     'fr',
     'gu',
     'ha',
+    'he',
     'hi',
+    'hr',
+    'hu',
     'id',
     'it',
     'ja',
@@ -1851,12 +2131,17 @@ class _AppLocalizationsDelegate
     'ko',
     'ml',
     'mr',
+    'ms',
     'nl',
+    'no',
     'or',
     'pa',
     'pl',
     'pt',
+    'ro',
     'ru',
+    'sk',
+    'sv',
     'sw',
     'ta',
     'te',
@@ -1878,24 +2163,42 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'ar':
       return AppLocalizationsAr();
+    case 'bg':
+      return AppLocalizationsBg();
+    case 'bho':
+      return AppLocalizationsBho();
     case 'bn':
       return AppLocalizationsBn();
+    case 'cs':
+      return AppLocalizationsCs();
+    case 'da':
+      return AppLocalizationsDa();
     case 'de':
       return AppLocalizationsDe();
+    case 'el':
+      return AppLocalizationsEl();
     case 'en':
       return AppLocalizationsEn();
     case 'es':
       return AppLocalizationsEs();
     case 'fa':
       return AppLocalizationsFa();
+    case 'fi':
+      return AppLocalizationsFi();
     case 'fr':
       return AppLocalizationsFr();
     case 'gu':
       return AppLocalizationsGu();
     case 'ha':
       return AppLocalizationsHa();
+    case 'he':
+      return AppLocalizationsHe();
     case 'hi':
       return AppLocalizationsHi();
+    case 'hr':
+      return AppLocalizationsHr();
+    case 'hu':
+      return AppLocalizationsHu();
     case 'id':
       return AppLocalizationsId();
     case 'it':
@@ -1910,8 +2213,12 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsMl();
     case 'mr':
       return AppLocalizationsMr();
+    case 'ms':
+      return AppLocalizationsMs();
     case 'nl':
       return AppLocalizationsNl();
+    case 'no':
+      return AppLocalizationsNo();
     case 'or':
       return AppLocalizationsOr();
     case 'pa':
@@ -1920,8 +2227,14 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsPl();
     case 'pt':
       return AppLocalizationsPt();
+    case 'ro':
+      return AppLocalizationsRo();
     case 'ru':
       return AppLocalizationsRu();
+    case 'sk':
+      return AppLocalizationsSk();
+    case 'sv':
+      return AppLocalizationsSv();
     case 'sw':
       return AppLocalizationsSw();
     case 'ta':

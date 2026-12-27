@@ -979,4 +979,149 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'ఈ అభ్యర్థనను అంగీకరించడానికి సర్వర్‌ను చేరుకోలేకపోయాం. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get premiumYourLightningWallet => 'మీ మెరుపు వాలెట్';
+
+  @override
+  String get premiumActivationWindow => '24-48 గంటలు (వారాంతాల్లో మినహా)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'మీ ఉచిత ఖాతా ఇప్పటికే ఒక చాట్‌ను లాక్ చేసింది. ప్రీమియం మీరు కలిగి ఉన్న ప్రతి చాట్‌ను లాక్ చేస్తుంది మరియు ప్రతి ఒక్కటి పిన్‌కు బదులుగా మీ వేలిముద్ర లేదా ముఖంతో తెరవడానికి అనుమతిస్తుంది.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'మీ వాలెట్‌తో $amount చెల్లించండి';
+  }
+
+  @override
+  String get premiumTapToCopyAddress =>
+      'మెరుపు చిరునామాను కాపీ చేయడానికి నొక్కండి';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'ఫింగర్‌ప్రింట్ అన్‌లాక్ ప్రీమియం ఫీచర్. ఎలాగైనా, మీరు సెట్ చేసిన కోడ్ ఈ ఒక్క చాట్‌కు మాత్రమే చెందినది.';
+
+  @override
+  String get thisChat => 'ఈ చాట్';
+
+  @override
+  String get directP2pEncrypted =>
+      'డైరెక్ట్ P2P · ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడింది';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'డైరెక్ట్ P2P · $step దశలో ఆగిపోయింది';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'ప్రత్యక్ష P2P · $totalలో $step దశ';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'గుర్తింపు';
+
+  @override
+  String get handshakeStepPeer => 'పీర్';
+
+  @override
+  String get handshakeStepOffer => 'ఆఫర్';
+
+  @override
+  String get handshakeStepAnswer => 'సమాధానం';
+
+  @override
+  String get handshakeStepIce => 'ICE';
+
+  @override
+  String get handshakeStepSecure => 'సురక్షితం';
+
+  @override
+  String get traceIdentityReady => 'గుర్తింపు సిద్ధంగా ఉంది';
+
+  @override
+  String get tracePeerReady => 'పీర్ కనెక్షన్ సిద్ధంగా ఉంది';
+
+  @override
+  String get traceChannelOpen => 'డేటా ఛానెల్ తెరవబడింది';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'ఆఫర్ $usernameకి పంపబడింది';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'కరచాలనం విఫలమైంది, పునర్నిర్మాణం';
+
+  @override
+  String get traceOfferReceived => 'ఆఫర్ అందుకుంది';
+
+  @override
+  String get traceAnswerSent => 'సమాధానం పంపబడింది';
+
+  @override
+  String get traceAnswerApplying =>
+      'సమాధానం స్వీకరించబడింది మరియు వర్తించబడుతుంది';
+
+  @override
+  String get traceAnswerApplied => 'సమాధానం వర్తించబడింది';
+
+  @override
+  String get traceCandidateReceived => 'అభ్యర్థి అందుకున్నారు';
+
+  @override
+  String get reportValidationTooShort =>
+      'దయచేసి సమస్యను కనీసం 10 అక్షరాలలో వివరించండి.';
+
+  @override
+  String get reportValidationTooLong =>
+      'దయచేసి వివరణను 4000 అక్షరాలలోపు ఉంచండి.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'ఆ వినియోగదారు పేరు అనుమతించబడని అక్షరాలను కలిగి ఉంది.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'మీరు గరిష్టంగా 4 స్క్రీన్‌షాట్‌లను జోడించవచ్చు.';
+
+  @override
+  String get reportValidationEmpty => 'నివేదించడానికి ఏమీ లేదు.';
+
+  @override
+  String get proofValidationEmpty => 'సమర్పించడానికి ఏమీ లేదు.';
+
+  @override
+  String get proofValidationAmountMissing =>
+      'మీరు చెల్లించిన మొత్తాన్ని నమోదు చేయండి.';
+
+  @override
+  String get proofValidationAmountBelowMin => 'కనీస చెల్లింపు \$5 USD.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'ఆ మొత్తం చాలా పెద్దది.';
+
+  @override
+  String get proofValidationAmountInvalid =>
+      'ఆ మొత్తం చెల్లుబాటు అయ్యే సంఖ్య కాదు.';
+
+  @override
+  String get proofValidationMethodMissing => 'మీరు ఎలా చెల్లించారో ఎంచుకోండి.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'మీ రసీదు నుండి లావాదేవీ సూచనను నమోదు చేయండి.';
+
+  @override
+  String get proofValidationReferenceTooLong => 'ఆ సూచన చాలా పొడవుగా ఉంది.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'దయచేసి గమనికను 500 అక్షరాలలోపు ఉంచండి.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'ఈ చాట్ మీ వేలిముద్ర లేదా ఫేస్ అన్‌లాక్‌తో లాక్ చేయబడింది మరియు ఆ చెక్ పాస్ కాలేదు. మీరు లాక్ చేయకుండానే ప్రవేశించవలసి వస్తే సెట్టింగ్‌లలో లాక్ ఆఫ్ చేయండి.';
 }

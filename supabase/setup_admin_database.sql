@@ -28,6 +28,7 @@
 drop policy if exists users_select_own on public.users;
 drop policy if exists users_insert_own on public.users;
 drop policy if exists users_update_own on public.users;
+drop policy if exists users_delete_own on public.users;
 
 drop policy if exists reports_insert_own on public.reports;
 drop policy if exists reports_select_own on public.reports;
@@ -57,6 +58,8 @@ drop function if exists public.admin_review_payment_proof(uuid, text, text);
 drop function if exists public.admin_search_users(text);
 drop function if exists public.admin_signed_url(text, text);
 drop function if exists public.my_account_flags();
+drop function if exists public.get_my_identity();
+drop function if exists public.username_exists(text);
 drop function if exists public.is_admin();
 drop function if exists public.current_username();
 
@@ -83,6 +86,13 @@ alter table public.users
   add column if not exists premium_since timestamptz,
   add column if not exists created_at    timestamptz not null default now(),
   add column if not exists auth_user_id  uuid;
+
+alter table public.users
+  alter column password_hash drop not null;
+
+update public.users
+   set password_hash = null
+ where password_hash is not null;
 
 create index if not exists users_username_idx
   on public.users (username);
@@ -310,20 +320,113 @@ create policy users_update_own
   using (auth_user_id = auth.uid())
   with check (auth_user_id = auth.uid());
 
+drop policy if exists users_delete_own on public.users;
+create policy users_delete_own
+  on public.users
+  for delete
+  to authenticated
+  using (auth_user_id = auth.uid());
+
+-- Column-level grants: clients cannot read password_hash or set admin flags.
+revoke all on table public.users from anon, authenticated;
+
+grant select (
+  username,
+  public_id,
+  public_key,
+  public_signing_key,
+  password_salt,
+  auth_user_id,
+  is_premium,
+  is_banned,
+  banned_reason,
+  is_admin,
+  created_at
+) on table public.users to authenticated;
+
+grant insert (
+  username,
+  public_id,
+  public_key,
+  public_signing_key,
+  encrypted_identity,
+  password_salt,
+  password_hash,
+  auth_user_id
+) on table public.users to authenticated;
+
+grant update (
+  username,
+  public_id,
+  public_key,
+  public_signing_key,
+  encrypted_identity,
+  password_salt,
+  password_hash
+) on table public.users to authenticated;
+
+grant delete on table public.users to authenticated;
+
 drop view if exists public.user_public_identity;
 
-create view public.user_public_identity
-with (security_invoker = on)
-as
+-- Owner-only identity backup. Runs with owner rights and filters on auth.uid(),
+-- so it returns only the caller's own row and never password_hash.
+create view public.user_public_identity as
   select username,
          public_id,
          public_key,
          public_signing_key,
          encrypted_identity,
          password_salt
-    from public.users;
+    from public.users
+   where auth_user_id = auth.uid();
 
+revoke all on public.user_public_identity from public, anon;
 grant select on public.user_public_identity to authenticated;
+
+create or replace function public.get_my_identity()
+returns table (
+  username text,
+  public_id text,
+  public_key text,
+  public_signing_key text,
+  encrypted_identity text,
+  password_salt text
+)
+language sql
+stable
+security definer
+set search_path = public, extensions
+as $$
+  select u.username,
+         u.public_id,
+         u.public_key,
+         u.public_signing_key,
+         u.encrypted_identity,
+         u.password_salt
+    from public.users u
+   where u.auth_user_id = auth.uid();
+$$;
+
+revoke all on function public.get_my_identity() from public, anon;
+grant execute on function public.get_my_identity() to authenticated;
+
+create or replace function public.username_exists(check_username text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, extensions
+as $$
+  select exists (
+    select 1
+      from public.users u
+     where lower(u.username) = lower(btrim(coalesce(check_username, '')))
+  );
+$$;
+
+revoke all on function public.username_exists(text) from public;
+grant execute on function public.username_exists(text) to anon, authenticated;
 
 alter table public.reports enable row level security;
 
@@ -713,7 +816,7 @@ begin
     raise exception 'invalid bucket: %', bucket_id;
   end if;
 
-  return storage.create_signed_url(bucket_id, object_path, 300);
+  return storage.create_signed_url(bucket_id, object_path, 300) ->> 'signedURL';
 end;
 $$;
 
@@ -736,6 +839,9 @@ create table if not exists public.admin_access (
   failed_at     timestamptz,
   failed_count  integer     not null default 0
 );
+
+alter table public.admin_access enable row level security;
+revoke all on table public.admin_access from anon, authenticated;
 
 -- Dropped first so the return type and parameter name are
 -- always exactly what the app calls:

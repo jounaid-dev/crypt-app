@@ -535,7 +535,7 @@ class _SettingsPageState extends State<SettingsPage>
       }
     }
 
-    return "this chat";
+    return AppLocalizations.of(context)!.thisChat;
   }
 
   /// Reads premium and the user's own payment proof status from the server.
@@ -765,9 +765,17 @@ class _SettingsPageState extends State<SettingsPage>
 
     String filterQuery = "";
 
+    // Only languages that actually have a localization file. Listing a
+    // language from LanguageNames without a translation made the app fall back
+    // to English after the user picked it.
+    final Set<String> supportedCodes = AppLocalizations.supportedLocales
+        .map((locale) => locale.languageCode)
+        .toSet();
+
     final List<Map<String, String>> languageList = LanguageNames
         .nativeNames
         .keys
+        .where(supportedCodes.contains)
         .map((code) {
           return {
             'code': code,
@@ -969,11 +977,9 @@ class _SettingsPageState extends State<SettingsPage>
                     // locked chat", which came across as an error rather
                     // than an offer.
                     // ======================================================
-                    const Text(
-                      'Your free account already locks one chat. '
-                      'Premium locks every chat you have, and lets each one '
-                      'open with your fingerprint or face instead of a PIN.',
-                      style: TextStyle(
+                    Text(
+                      loc.premiumLockLimitMessage,
+                      style: const TextStyle(
                         fontSize: 12,
                         height: 1.35,
                       ),
@@ -1006,8 +1012,9 @@ class _SettingsPageState extends State<SettingsPage>
                         ),
                         icon: const Icon(Icons.bolt),
                         label: Text(
-                          'Pay ${PremiumOffer.minimumAmountLabel} '
-                          'with your wallet',
+                          loc.premiumPayWithWallet(
+                            PremiumOffer.minimumAmountLabel,
+                          ),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
@@ -1083,8 +1090,8 @@ class _SettingsPageState extends State<SettingsPage>
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                'Tap to copy the Lightning address',
-                                style: TextStyle(
+                                loc.premiumTapToCopyAddress,
+                                style: const TextStyle(
                                   color: Colors.amber,
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold,
@@ -1246,10 +1253,9 @@ class _SettingsPageState extends State<SettingsPage>
           children: [
             Text(loc.selectSecureLockDescription),
             const SizedBox(height: 10),
-            const Text(
-              'Fingerprint unlock is a premium feature. Either way, the '
-              'code you set belongs to this one chat only.',
-              style: TextStyle(
+            Text(
+              loc.fingerprintPremiumNote,
+              style: const TextStyle(
                 fontSize: 12,
                 color: Colors.grey,
                 height: 1.3,
@@ -1673,11 +1679,11 @@ class _SettingsPageState extends State<SettingsPage>
                 Text(
                   _pendingProof
                       ? loc.premiumPendingBody(
-                          PremiumOffer.activationWindow,
+                          loc.premiumActivationWindow,
                         )
                       : loc.premiumHowItWorksBody(
                           PremiumOffer.minimumAmountLabel,
-                          PremiumOffer.paymentMethodLabel,
+                          loc.premiumYourLightningWallet,
                           PremiumOffer.recommendedWallet,
                         ),
                   style: theme.textTheme.bodySmall,

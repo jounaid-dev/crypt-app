@@ -615,7 +615,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsSectionPrivacy => 'حریم خصوصی و امنیت';
 
   @override
-  String get settingsSectionPremium => 'Premium';
+  String get settingsSectionPremium => 'حق بیمه';
 
   @override
   String get settingsSectionHelp => 'کمک و قانونی';
@@ -816,7 +816,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get premiumTableFree => 'رایگان';
 
   @override
-  String get premiumTablePremium => 'Premium';
+  String get premiumTablePremium => 'حق بیمه';
 
   @override
   String get premiumTableEncrypted => 'پیام های همتا به همتا رمزگذاری شده';
@@ -964,4 +964,146 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'برای پذیرش این درخواست به سرور دسترسی پیدا نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.';
+
+  @override
+  String get premiumYourLightningWallet => 'کیف پول لایتنینگ شما';
+
+  @override
+  String get premiumActivationWindow =>
+      '24-48 ساعت (به استثنای تعطیلات آخر هفته)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'حساب رایگان شما در حال حاضر یک چت را قفل کرده است. Premium هر چتی را که دارید قفل می‌کند و به هرکدام اجازه می‌دهد به جای پین با اثر انگشت یا چهره شما باز شود.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'با کیف پول خود $amount بپردازید';
+  }
+
+  @override
+  String get premiumTapToCopyAddress =>
+      'برای کپی کردن آدرس Lightning ضربه بزنید';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'باز کردن قفل اثر انگشت یک ویژگی برتر است. در هر صورت، کدی که تنظیم کردید فقط به این یک چت تعلق دارد.';
+
+  @override
+  String get thisChat => 'این چت';
+
+  @override
+  String get directP2pEncrypted => 'P2P مستقیم · رمزگذاری سرتاسر';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'P2P مستقیم · در مرحله $step متوقف شد';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'P2P مستقیم · مرحله $step از $total';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'هویت';
+
+  @override
+  String get handshakeStepPeer => 'همتا';
+
+  @override
+  String get handshakeStepOffer => 'پیشنهاد';
+
+  @override
+  String get handshakeStepAnswer => 'پاسخ دهید';
+
+  @override
+  String get handshakeStepIce => 'یخ';
+
+  @override
+  String get handshakeStepSecure => 'امن';
+
+  @override
+  String get traceIdentityReady => 'هویت آماده';
+
+  @override
+  String get tracePeerReady => 'اتصال همتا آماده است';
+
+  @override
+  String get traceChannelOpen => 'کانال داده باز است';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'پیشنهاد به $username ارسال شد';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'دست دادن ناموفق بود، بازسازی شد';
+
+  @override
+  String get traceOfferReceived => 'پیشنهاد دریافت شده';
+
+  @override
+  String get traceAnswerSent => 'پاسخ ارسال شد';
+
+  @override
+  String get traceAnswerApplying => 'پاسخ دریافت شده و در حال اعمال است';
+
+  @override
+  String get traceAnswerApplied => 'پاسخ اعمال شد';
+
+  @override
+  String get traceCandidateReceived => 'نامزد دریافت کرد';
+
+  @override
+  String get reportValidationTooShort =>
+      'لطفا مشکل را حداقل در 10 کاراکتر توضیح دهید.';
+
+  @override
+  String get reportValidationTooLong =>
+      'لطفا توضیحات را زیر 4000 کاراکتر نگه دارید.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'آن نام کاربری حاوی کاراکترهایی است که مجاز نیستند.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'می توانید حداکثر 4 اسکرین شات را پیوست کنید.';
+
+  @override
+  String get reportValidationEmpty => 'چیزی برای گزارش نیست';
+
+  @override
+  String get proofValidationEmpty => 'چیزی برای ارائه نیست.';
+
+  @override
+  String get proofValidationAmountMissing => 'مبلغ پرداختی را وارد کنید.';
+
+  @override
+  String get proofValidationAmountBelowMin => 'حداقل پرداخت 5 دلار آمریکا است.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'این مقدار خیلی زیاد است.';
+
+  @override
+  String get proofValidationAmountInvalid => 'این مبلغ عدد معتبری نیست.';
+
+  @override
+  String get proofValidationMethodMissing => 'نحوه پرداخت را انتخاب کنید.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'مرجع تراکنش را از رسید خود وارد کنید.';
+
+  @override
+  String get proofValidationReferenceTooLong => 'آن مرجع خیلی طولانی است.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'لطفاً یادداشت را کمتر از 500 کاراکتر نگه دارید.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'این چت با اثر انگشت یا بازگشایی چهره شما قفل می‌شود و این بررسی انجام نشد. اگر می‌خواهید بدون قفل وارد شوید، قفل را در تنظیمات خاموش کنید.';
 }

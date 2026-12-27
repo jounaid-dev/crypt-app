@@ -1,416 +1,457 @@
 {
-    "@@locale": "ha",
-    "appName": "CRYPT",
-    "welcome": "Barka da Zuwa",
-    "login": "Shiga",
-    "signup": "Yi Rajista",
-    "settings": "Saituna",
-    "chats": "Tattaunawa",
-    "typeMessage": "Rubuta saƙo...",
-    "send": "Aika",
-    "p2p": "P2P",
-    "connecting": "Ana haɗawa...",
-    "connectingP2p": "Ana haɗawa da P2P...",
-    "p2pConnectionNotReady": "P2P bai shirya ba.",
-    "searchLanguage": "Nemi harshe...",
-    "language": "Harshe",
-    "forceEscapeSignOutTitle": "TILASTA FITAR GAGGawa?",
-    "forceEscapeSignOutContent": "GARƘADI: Yin hakan zai goge duk wani bayanai gaba ɗaya daga wannan na'ura.",
-    "cancel": "Soke",
-    "wipeDevice": "GOGE NA'URA",
-    "accountDestructionAlertTitle": "GARGADI GAME DA RUSHE ASUSU",
-    "accountDestructionWarning": "GARƘADI: Wannan mataki zai goge dukkan bayanan ku daga wannan na'ura. Lokacin da kuke da alaƙa da Intanet, hakan zai haifar da umarnin lalata kai na nesa. Kowane saƙo da aka aika daga keɓantaccen ID na Mai amfani za a goge shi na dindindin daga duk tunanin abokan hulɗa.",
-    "accountDestructionCriticalNotice": "MAHIMMI: Idan kun rubuta waɗannan lambobin tabbatarwa ba daidai ba, tsarin zai kulle. Don buɗe shi, dole ne ku samar da Babban Kalmar Sirri ta Asusun ku, ko amfani da hanyar fita ta gaggawa wacce ke share dukkan bayanan na'urar nan take.",
-    "verificationSecurityKey": "Mabuɗin Tsaron Tabbatarwa: {code}",
-    "@verificationSecurityKey": {
-        "placeholders": {
-            "code": {
-                "type": "String"
-            }
-        }
-    },
-    "copyDigitsHint": "Kwafi lambobi 5 na sama",
-    "codeMismatchNotice": "Lambar Ba Ta Dace Ba! Shigar da Babban Kalmar Sirri don soke ko fuskanci Kullewa na Minti 10:",
-    "accountPasswordLabel": "Kalmar Sirri ta Asusun",
-    "deleteEverythingPermanently": "GOGE KOWANE ABU NA DINDINDIN",
-    "escapeAndPurgeDeviceData": "Fita & Share Bayanan Na'ura",
-    "addContact": "Ƙara Lambar Tuntuɓi",
-    "addContactConfirmation": "Shin kuna son ƙara wannan lambar tuntuɓar?",
-    "noMessagesYet": "Babu saƙonni tukunna",
-    "addNewContact": "Ƙara Sabuwar Lamba",
-    "usernameLabel": "Sunan mai amfani",
-    "nicknameOptionalLabel": "Inkiya (Na Zabi)",
-    "add": "Ƙara",
-    "usernameCannotBeEmpty": "Sunan mai amfani ba zai iya kasancewa tupu ba",
-    "contactAlreadyExists": "Lambar tuntuɓar '{name}' tana cikin littafin adireshi na ku riga.",
-    "@contactAlreadyExists": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "userNotFoundOnRegistry": "Ba a sami mai amfani '{name}' a cikin rajistar hanyar sadarwa ba. Ba za a iya samar da asirin raba kaddara ba.",
-    "@userNotFoundOnRegistry": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "successfullyAddedContact": "An yi nasarar ƙara {name}!",
-    "@successfullyAddedContact": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "contacts": "Lambobi",
-    "noContactsYet": "Babu lambobi tukunna",
-    "securityLockoutActive": "Kullewar Tsaro Tana Aiki",
-    "tooManyAttemptsFrozen": "Yawan gwaji mara kyau. An dakatar da ku na tsadin mintuna {minutes}.",
-    "@tooManyAttemptsFrozen": {
-        "placeholders": {
-            "minutes": {
-                "type": "int"
-            }
-        }
-    },
-    "acknowledge": "Yarda",
-    "accessBlocked": "An Kulle Hanyar Shiga",
-    "accessSuspended": "An sami kuskuren tabbatarwa har sau 5. An dakatar da damar shiga na tsawon mintuna {minutes} masu zuwa.",
-    "@accessSuspended": {
-        "placeholders": {
-            "minutes": {
-                "type": "int"
-            }
-        }
-    },
-    "ok": "Lafiya",
-    "unlockSecureNode": "Buɗe Kullin Tsaro: {username}",
-    "@unlockSecureNode": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "verificationMetricsRemaining": "Sauran ma'aunin tabbatarwa: Gwaji {count}.",
-    "@verificationMetricsRemaining": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "secureKeyPasscode": "Lambar Sirri ta Mabuɗin Tsaro",
-    "warningHardwareLockout": "GARƘADI: Rashin dacewar tsari na gaba zai haifar da kullewar tsaro ta kayan aiki.",
-    "abort": "Soke",
-    "authenticate": "Tabbatar da Shaidarka",
-    "searchPipelinesHint": "Bincika hanyoyin sadarwa amintattu da ke aiki...",
-    "zeroPipelinesDiscovered": "Babu wasu hanyoyin sadarwa masu dacewa da aka gano.",
-    "processingDecryption": "Ana sarrafa buɗe sirrin...",
-    "decrypting": "Ana buɗe sirrin...",
-    "decryptionError": "[Kuskuren Buɗe Sirrin]",
-    "cryptContainerSecure": "AKWANTIN CRYPT CIKIN TSARO YAKE",
-    "connectAnAccount": "Haɗa Asusun",
-    "username": "Sunan mai amfani",
-    "password": "Kalmar sirri",
-    "enterMasterSecurityPassword": "Shigar da babban kalmar sirri ta tsaro",
-    "pleaseFillAllFields": "Tafadhali cika dukkan wurare",
-    "wrongUsernameOrPassword": "Sunan mai amfani ko kalmar sirri ba daidai ba",
-    "loginError": "Kuskuren shiga: {error}",
-    "@loginError": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "dontHaveAnAccountSignUp": "Ba ku da asusu? Yi rajista",
-    "myIdentity": "Shaidata ta Keɓance",
-    "scanToAddMe": "Bincika QR code don ƙara ni",
-    "shareProfileLink": "Raba Haɗin Bayanan Labari",
-    "addMeOnCrypt": "Ƙara ni a CRYPT!\n\n{link}",
-    "@addMeOnCrypt": {
-        "placeholders": {
-            "link": {
-                "type": "String"
-            }
-        }
-    },
-    "scanQr": "Duba QR",
-    "invalidCryptQrFormat": "Tsarin Lambar QR ta CRYPT ba daidai ba ne.",
-    "userScanned": "An bincika Mai amfani!",
-    "addingUser": "Ana ƙara {username}...",
-    "@addingUser": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "defaultUser": "Mai amfani",
-    "createAccount": "Ƙirƙiri Asusun",
-    "keepPasswordSecureHint": "Kiyaye shi da kyau, ba za a iya canza kalmar sirri daga baya ba",
-    "pleaseFillInAllFields": "Tafadhali cika kowane sashe",
-    "usernameExceedsLimit": "Sunan mai amfani ba zai iya wuce haruffa 20 ba",
-    "invalidUsernameCharacters": "Sunan mai amfani zai iya ƙunsar haruffa, lambobi, layukan ƙasa, da dashi kawai",
-    "weakPasswordNotice": "Dole ne kalmar sirri ta kasance haruffa 8+, haɗa da lamba da babban harafi",
-    "unableToGenerateUniqueUsername": "Ba za a iya samar da sunan mai amfani na musamman ba.",
-    "accountCreated": "An Ƙirƙiri Asusun",
-    "yourUsernameIs": "Sunan mai amfani na ku shine:\n\n{username}",
-    "@yourUsernameIs": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "usernameTakenAssignedTag": "An riga an ɗauki sunan mai amfani '{chosen}'.\n\nSunan mai amfani na ku shine:\n\n{assigned}\n\nTafadhali tuna shi. Kuna buƙatarsa don shiga.",
-    "@usernameTakenAssignedTag": {
-        "placeholders": {
-            "chosen": {
-                "type": "String"
-            },
-            "assigned": {
-                "type": "String"
-            }
-        }
-    },
-    "continueText": "Ci gaba",
-    "failedToGenerateIdentity": "An kasa samar da amintacciyar shaida: {error}",
-    "@failedToGenerateIdentity": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "welcomeToCrypt": "Barka da zuwa CRYPT",
-    "signupDescription": "Shigar da sunan mai amfani da kalmar sirri don fara mabuɗan ɓonye sirrin ku na aboki-da-aboki (P2P).",
-    "chooseAUsername": "Zaɓi sunan mai amfani",
-    "usernameHelperText": "Kada ku yi amfani da ainihin sunanku. Idan an ɗauki sunan mai amfani, za mu ƙara ƙari na musamman ta atomatik.",
-    "masterAuthenticationRequired": "Ana Bukatar Babban Tabbatarwa",
-    "verify": "Tabbatar",
-    "darkThemeMode": "Yanayin Jigo Mai Duhu",
-    "secureConversations": "Tattaunawa Amintattu",
-    "noActiveConversations": "Ba a sami tattaunawa mai aiki ba. Fara tattaunawa tukunna don amfani da keɓaɓɓen kulle tsaro.",
-    "logout": "Fita",
-    "wipeDeviceAndEscape": "GOGE NA'URA & GUDU",
-    "falsePassword": "Kalmar Sirri ta Karya",
-    "accessSuspendedTimer": "An dakatar da damar shiga don kariya ta tsaro. Sake gwadawa bayan {time}.",
-    "@accessSuspendedTimer": {
-        "placeholders": {
-            "time": {
-                "type": "String"
-            }
-        }
-    },
-    "selectSecureLockMethod": "Zaɓi Hanyar Kulle Amintacciya",
-    "selectSecureLockDescription": "Shin kuna son kulle wannan ɗakin tattaunawa ta amfani da Shaidar Yatsa ta na'ura ko daidaitaccen lambar PIN ta Tarakimu 4?",
-    "fourDigitPin": "PIN na Tarakimu 4",
-    "fingerprintUnlock": "Binciken Yatsa 🔓",
-    "supportSoloDeveloper": "Taimaka wa Mai Haɓaka Shirye-shirye Solo",
-    "maybeLater": "Wataƙila Daga Baya",
-    "submitProof": "Wasilisha Shaidar Tabbatarwa",
-    "couldNotOpenWallet": "An kasa buɗe walat ta atomatik. Tafadhali kwafi muryar lambar rubutu da ke ƙasa a maimakon haka.",
-    "proofSubmittedSnackbar": "An wasilisha shaidar! Bita ta hannu tana ɗaukar sa'o'i 24-48 (banda karshen mako). Kuna iya ci gaba da amfani da aikace-aikacen kamar yadda kuka saba!",
-    "termsAndConditions": "Sharuɗɗa & Sharuɗɗa",
-    "settingsTermsAndConditions": "Sharuɗɗa & Sharuɗɗa",
-    "termsIntro": "CRYPT aikace-aikacen farko ne don haɗa mutane kai tsaye don tattaunawa. Kai ne ke da alhakin amfani da aikace-aikacen yadda ya kamata da kuma kiyaye amincin bayanan asusun ku.",
-    "termsConnectivity": "CRYPT tana amfani da sabis na kan layi don taimakawa na'urori ganowa da kafa haɗin gwiwa. Kasancewa da halayen haɗin kai na iya canzawa yayin da aikace-aikacen ke haɓaka. Da fatan kar a dogara da CRYPT a matsayin hanyar sadarwar ku kawai.",
-    "termsAgreement": "Ta ci gaba, kun tabbatar da cewa kun karanta kuma kun yarda kuyi amfani da CRYPT a ƙarƙashin waɗannan sharuɗɗan.",
-    "agreeTerms": "Na yarda da Sharuɗɗa & Sharuɗɗa",
-    "agreeAndContinue": "Yarda da ci gaba",
-    "beforeYouStart": "Kafin Ka Fara",
-    "connected": "An haɗa",
-    "connectFirstThenChat": "Haɗa farko, sannan hira",
-    "betaIntro": "CRYPT sigar beta ce ta farko, don haka ƙwarewar na iya haɓakawa a sigar gaba.",
-    "walkieTalkieExplanation": "CRYPT tana aiki kamar walkie-talkie: duka mutane biyu suna buƙatar kasancewa akan layi kuma a buɗe CRYPT a lokaci guda don kafa haɗin.",
-    "howToUseCrypt": "Yadda ake amfani da CRYPT:\n1. Duba lambar CRYPT QR na wani.\n2. Duk mutanen biyu suna buƙatar CRYPT a buɗe kuma a kan layi.\n3. Jira yayin da CRYPT ke kafa haɗin P2P.\n4. Jira har sai an kafa haɗin.\n5. Da zarar an haɗa, za ku iya fara hira.",
-    "messageStorageExplanation": "An tsara saƙonninku don tafiya kai tsaye tsakanin na'urorin da aka haɗa. CRYPT ba ya adana saƙonnin taɗi a kan sabar mu. Sabar a halin yanzu tana taimakawa tare da haɗi da sigina, kuma ba a adana tarihin taɗi akan sabar. Idan ɗayan yana layi, ba za a iya kafa haɗin P2P na yanzu ba.",
-    "settingsAndSupportExplanation": "Ziyarci Saituna don keɓance ƙwarewar CRYPT ɗin ku. Ƙarin zaɓuɓɓukan gyare-gyare suna zuwa nan ba da jimawa ba.\n\nKuna son tallafawa CRYPT? Kuna iya nemo zaɓin gudummawa a cikin Saituna.",
-    "saving": "Ana ajiyewa...",
-    "continueToCrypt": "Ci gaba zuwa CRYPT",
-    "showSplashScreen": "Nuna allon fantsama",
-    "retry": "Sake gwadawa",
-    "connectionFailed": "Haɗin ya gaza",
-    "connectionFailedDetails": "Haɗin ya gaza. Duk na'urorin dole ne su kasance kan layi tare da buɗe CRYPT don haɗawa.",
-    "gallery": "Hoton zane",
-    "alignQrCode": "DORA CODE QR",
-    "scanFromGallery": "Duba daga kundin hotuna",
-    "couldNotScanImage": "An kasa duba hoto.",
-    "couldNotShareQrCode": "An kasa raba lambar QR: {error}",
-    "newContact": "Sabuwar lamba: {username}",
-    "publicEncryptionKeyMissing": "Maɓallin ɓoyewar jama'a ya ɓace.",
-    "contactEncryptionKeyMissing": "Maɓallin ɓoyayyen lamba ya ɓace.",
-    "localEncryptionKeyMissing": "Maɓallin ɓoye na gida ya ɓace.",
-    "noQrCodeFound": "Ba a sami lambar QR a wannan hoton ba.",
-    "shareQrCode": "Raba lambar QR",
-    "@couldNotShareQrCode": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "@newContact": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "supportIntro": "Kai! 👋 Ni mai haɓakawa ne kawai wanda ke aiki tuƙuru akan CRYPT. Ba ni da kasafin kuɗi ko kuɗin kamfani. Na dogara gaba ɗaya ga gaskiyar ku da jin daɗin ku don ci gaba da haɓaka app ɗin kuma in ba da garantin BABU ADS HAR ABADA.",
-    "chooseSupportAmount": "Zaɓi Farashin ku (Maɗaukaki don tallafawa):",
-    "poorGang": "Ni talaka ne 🥀✌️",
-    "launchOfferMinimum": "Ƙaddamar da Mafi ƙarancin 🚀",
-    "buyMeCoffee": "Sayi Min Kofi ☕",
-    "superSupporter": "Babban mai tallafi 🔥",
-    "feature": "Siffar",
-    "freeTier": "Matakin Kyauta",
-    "premium": "Na musamman",
-    "chatLocks": "Makullan Taɗi",
-    "maxOneRoom": "Max 1 Daki",
-    "unlimited": "Babu iyaka",
-    "biometrics": "Kwayoyin halitta",
-    "disabled": "🚫 Nakasa",
-    "supportWithSats": "Tallafa da sats {amount} (Phoenix)",
-    "boltOffer": "⚡ tayin biyan BOLT12 • Matsa don kwafi",
-    "boltOfferCopied": "An kwafi tayin biyan kuɗi na BOLT12",
-    "tapToCopyBoltOffer": "Matsa don kwafe tayin biyan kuɗi na BOLT12",
-    "simpleInstructionsToUnlock": "📬 Sauƙaƙan Umarni don Buɗe:",
-    "unlockInstructions": "1. Biya ta amfani da Phoenix Wallet akan Android (ƙananan 7,500 don buɗewa - ƙarin ana godiya koyaushe).\n2. Ɗauki hoton allo na nasarar tabbatar da ciniki.\n3. Email that screenshot zuwa jounaidnadirmed@gmail.com kuma gaya mani sunan mai amfani na asusunka na musamman: '{username}' don sanin wanda ya biya.\n4. Rubuta wani abu a cikin akwatin da ke ƙasa don adana buƙatarku akan wannan na'urar:",
-    "supportRequestHint": "Buga sunan ku ko bayanin ciniki a nan...",
-    "@supportWithSats": {
-        "placeholders": {
-            "amount": {
-                "type": "String"
-            }
-        }
-    },
-    "@unlockInstructions": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "loadingChats": "Ana loda taɗi...",
-    "noChatsYetTitle": "Babu hira tukuna",
-    "noChatsYetHint": "Taɗi yana farawa lokacin da kuka bincika lambar CRYPT QR na wani. Bude shafin shaidar ku don raba naku don su iya duba shi.",
-    "scanQrToStartChat": "Duba lambar QR",
-    "noChatsMatchSearch": "Babu taɗi da ya dace da bincikenku",
-    "noChatsMatchSearchHint": "Gwada wani suna daban, ko share binciken don ganin kowace taɗi.",
-    "requestSentTitle": "An aika buƙatar",
-    "requestSentBody": "Bukatar ku ta tafi {username}. Da fatan za a jira yayin da suke karba.",
-    "requestSentKeepOpen": "Hirar tana buɗewa da zarar sun karɓa. Ci gaba da buɗe CRYPT akan wannan na'urar don kada ku rasa ta.",
-    "requestSentGotIt": "Na samu",
-    "scanCouldNotReadCode": "Ba a iya karanta wannan lambar ba. Duba lambar CRYPT QR.",
-    "scanMissingTheirIdentity": "Wannan lambar ta rasa ainihin mutum. Duba lambar daga shafin shaidar su.",
-    "scanOwnIdentityMissing": "Maɓallin ɓoyewar ku ya ɓace. Fita kuma koma ciki, sannan a sake dubawa.",
-    "noLightningWalletFound": "Ba a sami walat ɗin Lightning ba. Shigar ɗaya, ko kwafi adireshin kuma liƙa a cikin walat.",
-    "settingsSectionAppearance": "Bayyanar",
-    "settingsSectionPrivacy": "Keɓantawa da tsaro",
-    "settingsSectionPremium": "Premium",
-    "settingsSectionHelp": "Taimako da doka",
-    "settingsSectionAdministration": "Gudanarwa",
-    "settingsSectionAccount": "Asusu",
-    "settingsProtectTitle": "Kare saituna tare da babban kalmar sirri",
-    "settingsProtectSubtitle": "Bukatar kalmar sirri don samun damar saituna",
-    "chatLockSetPinSubtitle": "Matsa don saita PIN naka don wannan taɗi",
-    "premiumTileTitle": "Samun Premium Lifetime",
-    "premiumActiveSubtitle": "Premium yana kunne don asusun ku",
-    "premiumPendingSubtitle": "Jiran admin don duba hoton ka",
-    "premiumHowItWorks": "Yadda premium ke aiki",
-    "reportProblemTitle": "Bayar da rahoto",
-    "reportProblemSubtitle": "Bugs, zagi ko spam",
-    "adminAccessTitle": "Shiga Admin",
-    "adminAccessSubtitle": "Shigar da lambar gudanarwa don buɗe panel",
-    "chatLockOwnCodeSubtitle": "{method} - lambar kansa, wannan hira kawai",
-    "premiumPayOnceSubtitle": "{amount} sau ɗaya tare da walat ɗin Lightning, sannan aika hoton allo",
-    "premiumPendingBody": "Hoton ka yana ciki. Manajan yana duba shi kuma yana kunna premium don asusunka a ciki {window}.",
-    "premiumHowItWorksBody": "1. Biya {amount} tare da {method}, ko {wallet}.\n2. Screenshot da tabbacin biyan kuɗi.\n3. Aika shi daga ƙaddamar da shaidar biyan kuɗi.\n4. Premium yana kunna kuma yana ci gaba da rayuwa.\n\nCRYPT mai haɓakawa ne ya gina shi, kuma wannan shine duka tayin: biya ɗaya, babu biyan kuɗi.",
-    "reportIntro": "Fada mana abinda ya faru. Idan kuna ba da rahoton wani mutum, ƙara sunan mai amfani don mu iya yin aiki akan asusun da ya dace.",
-    "reportSent": "An aika rahoton. Na gode.",
-    "reportSendFailed": "An kasa aika rahoton.",
-    "reportTypeLabel": "Nau'in rahoto",
-    "reportCategoryBug": "Bug",
-    "reportCategoryAbuse": "Zagi",
-    "reportCategorySpam": "Spam",
-    "reportCategoryOther": "Sauran",
-    "reportUsernameLabel": "Sunan mai amfani (na zaɓi)",
-    "reportUsernameHint": "misali wani_kuke_rahoto",
-    "reportDetailsLabel": "Me ya faru?",
-    "reportScreenshotsLabel": "Hotunan hotuna",
-    "reportAddScreenshot": "Ƙara hoton allo",
-    "reportSendButton": "Aika rahoto",
-    "reportPrivacyNote": "Ana duba rahotanni daga mai gudanarwa. Ana adana hotunan kariyar kwamfuta a asirce kuma ana iya gani ga masu daidaitawa kawai.",
-    "premiumOfferSummary": "{amount} sau daya, {lifetime}.",
-    "premiumOfferBody": "Babu biyan kuɗi kuma babu abin da za a sabunta. Biya da {method}, aika hoton sikirin tabbatarwa, kuma ana kunna kari a ciki {window}.",
-    "premiumSoloNote": "CRYPT mai haɓakawa solo ne ya gina shi. Premium shine abin da ke kiyaye shi kyauta kuma ana kiyaye shi sosai.",
-    "premiumStepPay": "Biya da walat ɗin ku",
-    "premiumLightningAddressLabel": "Adireshin Lightning",
-    "premiumOpenWallet": "Bude walat",
-    "premiumCopyAddress": "Kwafi adireshin",
-    "premiumWorksWith": "Yana aiki tare da Phoenix da kowane walat ɗin Lightning.",
-    "premiumStepScreenshot": "Aika hoton allo",
-    "premiumScreenshotHint": "Ɗauki hoton tabbacin biyan kuɗi a cikin walat ɗin Lightning kuma haɗa shi a ƙasa.",
-    "premiumAttachScreenshot": "Haɗa hoton allo",
-    "premiumReplaceScreenshot": "Sauya hoton allo",
-    "premiumStepAmount": "Tabbatar da adadin",
-    "premiumAmountLabel": "Adadin da kuka biya (USD)",
-    "premiumNoteLabel": "Bayanan kula (na zaɓi)",
-    "premiumSendProof": "Aiko hujjata",
-    "premiumAddressCopied": "An kwafi adireshin Lightning.",
-    "premiumAttachConfirmation": "Haɗa hoton sikirin tabbacin biyan kuɗin ku.",
-    "premiumSendProofFailed": "An kasa aika shaidar biyan kuɗi.",
-    "premiumAmountHelper": "Mafi ƙarancin {amount}.",
-    "premiumActivationNote": "Kunnawa yana ɗauka {window}.",
-    "premiumProofReceived": "An samu hujja. Ana kunna Premium a ciki {window}.",
-    "premiumTableFeature": "Siffar",
-    "premiumTableFree": "Kyauta",
-    "premiumTablePremium": "Premium",
-    "premiumTableEncrypted": "Rufaffen saƙon tsara-zuwa-tsara",
-    "premiumTableMessagesStay": "Saƙonni suna kan na'urorinku",
-    "premiumTableChatLocks": "An kulle taɗi tare da PIN naka",
-    "premiumTableFingerprint": "Buɗe da sawun yatsa ko fuska",
-    "premiumTablePrice": "Farashin",
-    "premiumTableAccess": "Shiga",
-    "premiumTableIncluded": "Kunshe",
-    "premiumTableOneChat": "1 hira",
-    "premiumTableUnlimited": "Unlimited",
-    "premiumTableNotIncluded": "Ba a haɗa ba",
-    "premiumTableFreeValue": "Kyauta",
-    "premiumTableWhileFree": "Yayin da app ɗin kyauta ne",
-    "premiumTableLifetime": "Rayuwa",
-    "premiumTableOnePayment": "Biyan kuɗi ɗaya na {amount}",
-    "premiumPaymentOneTime": "Biyan kuɗi ɗaya na {amount} kuma premium naku ne na rayuwa. Babu biyan kuɗi kuma babu abin da za a sabunta.",
-    "settingsSaveFailed": "An kasa ajiye wannan saitin. Gwada kuma.",
-    "settingsLockFailed": "An kasa kulle wannan taɗi. Gwada kuma.",
-    "settingsUnlockFailed": "An kasa buɗe wannan taɗi. Gwada kuma.",
-    "pinSetTitle": "Saita PIN don {chat}",
-    "pinConfirmTitle": "Tabbatar da PIN don {chat}",
-    "pinSetHelper": "Wannan PIN yana buɗewa {chat} kawai. Kowane taɗi yana da PIN nasa, wanda kuka zaɓa. Babu lamba ɗaya don ƙa'idar.",
-    "pinMismatch": "PIN ɗin bai daidaita ba. Ba a kunna kullewa ba.",
-    "biometricNotSetUp": "Ba a saita hoton yatsa ko buɗe fuska akan wannan na'urar.",
-    "biometricVerifyFailed": "An kasa tabbatar da cewa kai ne akan wannan na'urar.",
-    "lightningAddressCopied": "An kwafi adireshin Lightning. Manna shi a cikin walat don biya.",
-    "accountSuspended": "An dakatar da asusun",
-    "premiumLifetimeAccess": "Samun Mahimmanci na Rayuwa",
-    "premiumActivationStep1": "Biya {amount} daga {method} zuwa adireshin Lightning a sama.",
-    "premiumActivationStep2": "Ɗauki hoton tabbacin biyan kuɗi kuma aika shi a matsayin shaidar biyan kuɗi.",
-    "pinFourDigits": "Shigar da lambobi 4 daidai.",
-    "scanOwnCode": "Wannan shine lambar ku. Duba lambar CRYPT na wani don fara hira da su.",
-    "couldNotGenerateQrImage": "An kasa samar da hoton QR",
-    "conversationUpdateFailed": "An gaza sabunta taɗi Gwada kuma.",
-    "conversationCreationFailed": "Ƙirƙirar tattaunawa ta kasa. Gwada kuma.",
-    "accountSuspendedByAdmin": "Wani mai gudanarwa ya dakatar da wannan asusun.",
-    "conversationRequestFailedTitle": "Ba a iya haɗawa",
-    "conversationRequestFailedOwnUsernameMissing": "Asusunka ba shi da sunan mai amfani. Fita sannan ka sake shiga, sannan ka sake gwadawa.",
-    "conversationRequestFailedOwnIdentityMissing": "Maɓallin ɓoyewar naka ya ɓace. Fita sannan ka sake shiga, sannan ka sake gwadawa.",
-    "conversationRequestFailedIdMismatch": "Wannan lambar ba ta dace da wannan haɗin ba. Sake duba lambar daga shafin shaidarsu.",
-    "conversationRequestFailedSignaling": "Ba a iya isa uwar garken don karɓar wannan buƙatar ba. Duba haɗinka sannan ka sake gwadawa."
+  "@@locale": "ha",
+  "appName": "CRYPT",
+  "welcome": "Barka da Zuwa",
+  "login": "Shiga",
+  "signup": "Yi Rajista",
+  "settings": "Saituna",
+  "chats": "Tattaunawa",
+  "typeMessage": "Rubuta saƙo...",
+  "send": "Aika",
+  "p2p": "P2P",
+  "connecting": "Ana haɗawa...",
+  "connectingP2p": "Ana haɗawa da P2P...",
+  "p2pConnectionNotReady": "P2P bai shirya ba.",
+  "searchLanguage": "Nemi harshe...",
+  "language": "Harshe",
+  "forceEscapeSignOutTitle": "TILASTA FITAR GAGGawa?",
+  "forceEscapeSignOutContent": "GARƘADI: Yin hakan zai goge duk wani bayanai gaba ɗaya daga wannan na'ura.",
+  "cancel": "Soke",
+  "wipeDevice": "GOGE NA'URA",
+  "accountDestructionAlertTitle": "GARGADI GAME DA RUSHE ASUSU",
+  "accountDestructionWarning": "GARƘADI: Wannan mataki zai goge dukkan bayanan ku daga wannan na'ura. Lokacin da kuke da alaƙa da Intanet, hakan zai haifar da umarnin lalata kai na nesa. Kowane saƙo da aka aika daga keɓantaccen ID na Mai amfani za a goge shi na dindindin daga duk tunanin abokan hulɗa.",
+  "accountDestructionCriticalNotice": "MAHIMMI: Idan kun rubuta waɗannan lambobin tabbatarwa ba daidai ba, tsarin zai kulle. Don buɗe shi, dole ne ku samar da Babban Kalmar Sirri ta Asusun ku, ko amfani da hanyar fita ta gaggawa wacce ke share dukkan bayanan na'urar nan take.",
+  "verificationSecurityKey": "Mabuɗin Tsaron Tabbatarwa: {code}",
+  "@verificationSecurityKey": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "copyDigitsHint": "Kwafi lambobi 5 na sama",
+  "codeMismatchNotice": "Lambar Ba Ta Dace Ba! Shigar da Babban Kalmar Sirri don soke ko fuskanci Kullewa na Minti 10:",
+  "accountPasswordLabel": "Kalmar Sirri ta Asusun",
+  "deleteEverythingPermanently": "GOGE KOWANE ABU NA DINDINDIN",
+  "escapeAndPurgeDeviceData": "Fita & Share Bayanan Na'ura",
+  "addContact": "Ƙara Lambar Tuntuɓi",
+  "addContactConfirmation": "Shin kuna son ƙara wannan lambar tuntuɓar?",
+  "noMessagesYet": "Babu saƙonni tukunna",
+  "addNewContact": "Ƙara Sabuwar Lamba",
+  "usernameLabel": "Sunan mai amfani",
+  "nicknameOptionalLabel": "Inkiya (Na Zabi)",
+  "add": "Ƙara",
+  "usernameCannotBeEmpty": "Sunan mai amfani ba zai iya kasancewa tupu ba",
+  "contactAlreadyExists": "Lambar tuntuɓar '{name}' tana cikin littafin adireshi na ku riga.",
+  "@contactAlreadyExists": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userNotFoundOnRegistry": "Ba a sami mai amfani '{name}' a cikin rajistar hanyar sadarwa ba. Ba za a iya samar da asirin raba kaddara ba.",
+  "@userNotFoundOnRegistry": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "successfullyAddedContact": "An yi nasarar ƙara {name}!",
+  "@successfullyAddedContact": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contacts": "Lambobi",
+  "noContactsYet": "Babu lambobi tukunna",
+  "securityLockoutActive": "Kullewar Tsaro Tana Aiki",
+  "tooManyAttemptsFrozen": "Yawan gwaji mara kyau. An dakatar da ku na tsadin mintuna {minutes}.",
+  "@tooManyAttemptsFrozen": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "acknowledge": "Yarda",
+  "accessBlocked": "An Kulle Hanyar Shiga",
+  "accessSuspended": "An sami kuskuren tabbatarwa har sau 5. An dakatar da damar shiga na tsawon mintuna {minutes} masu zuwa.",
+  "@accessSuspended": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ok": "Lafiya",
+  "unlockSecureNode": "Buɗe Kullin Tsaro: {username}",
+  "@unlockSecureNode": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationMetricsRemaining": "Sauran ma'aunin tabbatarwa: Gwaji {count}.",
+  "@verificationMetricsRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "secureKeyPasscode": "Lambar Sirri ta Mabuɗin Tsaro",
+  "warningHardwareLockout": "GARƘADI: Rashin dacewar tsari na gaba zai haifar da kullewar tsaro ta kayan aiki.",
+  "abort": "Soke",
+  "authenticate": "Tabbatar da Shaidarka",
+  "searchPipelinesHint": "Bincika hanyoyin sadarwa amintattu da ke aiki...",
+  "zeroPipelinesDiscovered": "Babu wasu hanyoyin sadarwa masu dacewa da aka gano.",
+  "processingDecryption": "Ana sarrafa buɗe sirrin...",
+  "decrypting": "Ana buɗe sirrin...",
+  "decryptionError": "[Kuskuren Buɗe Sirrin]",
+  "cryptContainerSecure": "AKWANTIN CRYPT CIKIN TSARO YAKE",
+  "connectAnAccount": "Haɗa Asusun",
+  "username": "Sunan mai amfani",
+  "password": "Kalmar sirri",
+  "enterMasterSecurityPassword": "Shigar da babban kalmar sirri ta tsaro",
+  "pleaseFillAllFields": "Tafadhali cika dukkan wurare",
+  "wrongUsernameOrPassword": "Sunan mai amfani ko kalmar sirri ba daidai ba",
+  "loginError": "Kuskuren shiga: {error}",
+  "@loginError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dontHaveAnAccountSignUp": "Ba ku da asusu? Yi rajista",
+  "myIdentity": "Shaidata ta Keɓance",
+  "scanToAddMe": "Bincika QR code don ƙara ni",
+  "shareProfileLink": "Raba Haɗin Bayanan Labari",
+  "addMeOnCrypt": "Ƙara ni a CRYPT!\n\n{link}",
+  "@addMeOnCrypt": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "scanQr": "Duba QR",
+  "invalidCryptQrFormat": "Tsarin Lambar QR ta CRYPT ba daidai ba ne.",
+  "userScanned": "An bincika Mai amfani!",
+  "addingUser": "Ana ƙara {username}...",
+  "@addingUser": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultUser": "Mai amfani",
+  "createAccount": "Ƙirƙiri Asusun",
+  "keepPasswordSecureHint": "Kiyaye shi da kyau, ba za a iya canza kalmar sirri daga baya ba",
+  "pleaseFillInAllFields": "Tafadhali cika kowane sashe",
+  "usernameExceedsLimit": "Sunan mai amfani ba zai iya wuce haruffa 20 ba",
+  "invalidUsernameCharacters": "Sunan mai amfani zai iya ƙunsar haruffa, lambobi, layukan ƙasa, da dashi kawai",
+  "weakPasswordNotice": "Dole ne kalmar sirri ta kasance haruffa 8+, haɗa da lamba da babban harafi",
+  "unableToGenerateUniqueUsername": "Ba za a iya samar da sunan mai amfani na musamman ba.",
+  "accountCreated": "An Ƙirƙiri Asusun",
+  "yourUsernameIs": "Sunan mai amfani na ku shine:\n\n{username}",
+  "@yourUsernameIs": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "usernameTakenAssignedTag": "An riga an ɗauki sunan mai amfani '{chosen}'.\n\nSunan mai amfani na ku shine:\n\n{assigned}\n\nTafadhali tuna shi. Kuna buƙatarsa don shiga.",
+  "@usernameTakenAssignedTag": {
+    "placeholders": {
+      "chosen": {
+        "type": "String"
+      },
+      "assigned": {
+        "type": "String"
+      }
+    }
+  },
+  "continueText": "Ci gaba",
+  "failedToGenerateIdentity": "An kasa samar da amintacciyar shaida: {error}",
+  "@failedToGenerateIdentity": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeToCrypt": "Barka da zuwa CRYPT",
+  "signupDescription": "Shigar da sunan mai amfani da kalmar sirri don fara mabuɗan ɓonye sirrin ku na aboki-da-aboki (P2P).",
+  "chooseAUsername": "Zaɓi sunan mai amfani",
+  "usernameHelperText": "Kada ku yi amfani da ainihin sunanku. Idan an ɗauki sunan mai amfani, za mu ƙara ƙari na musamman ta atomatik.",
+  "masterAuthenticationRequired": "Ana Bukatar Babban Tabbatarwa",
+  "verify": "Tabbatar",
+  "darkThemeMode": "Yanayin Jigo Mai Duhu",
+  "secureConversations": "Tattaunawa Amintattu",
+  "noActiveConversations": "Ba a sami tattaunawa mai aiki ba. Fara tattaunawa tukunna don amfani da keɓaɓɓen kulle tsaro.",
+  "logout": "Fita",
+  "wipeDeviceAndEscape": "GOGE NA'URA & GUDU",
+  "falsePassword": "Kalmar Sirri ta Karya",
+  "accessSuspendedTimer": "An dakatar da damar shiga don kariya ta tsaro. Sake gwadawa bayan {time}.",
+  "@accessSuspendedTimer": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "selectSecureLockMethod": "Zaɓi Hanyar Kulle Amintacciya",
+  "selectSecureLockDescription": "Shin kuna son kulle wannan ɗakin tattaunawa ta amfani da Shaidar Yatsa ta na'ura ko daidaitaccen lambar PIN ta Tarakimu 4?",
+  "fourDigitPin": "PIN na Tarakimu 4",
+  "fingerprintUnlock": "Binciken Yatsa 🔓",
+  "supportSoloDeveloper": "Taimaka wa Mai Haɓaka Shirye-shirye Solo",
+  "maybeLater": "Wataƙila Daga Baya",
+  "submitProof": "Wasilisha Shaidar Tabbatarwa",
+  "couldNotOpenWallet": "An kasa buɗe walat ta atomatik. Tafadhali kwafi muryar lambar rubutu da ke ƙasa a maimakon haka.",
+  "proofSubmittedSnackbar": "An wasilisha shaidar! Bita ta hannu tana ɗaukar sa'o'i 24-48 (banda karshen mako). Kuna iya ci gaba da amfani da aikace-aikacen kamar yadda kuka saba!",
+  "termsAndConditions": "Sharuɗɗa & Sharuɗɗa",
+  "settingsTermsAndConditions": "Sharuɗɗa & Sharuɗɗa",
+  "termsIntro": "CRYPT aikace-aikacen farko ne don haɗa mutane kai tsaye don tattaunawa. Kai ne ke da alhakin amfani da aikace-aikacen yadda ya kamata da kuma kiyaye amincin bayanan asusun ku.",
+  "termsConnectivity": "CRYPT tana amfani da sabis na kan layi don taimakawa na'urori ganowa da kafa haɗin gwiwa. Kasancewa da halayen haɗin kai na iya canzawa yayin da aikace-aikacen ke haɓaka. Da fatan kar a dogara da CRYPT a matsayin hanyar sadarwar ku kawai.",
+  "termsAgreement": "Ta ci gaba, kun tabbatar da cewa kun karanta kuma kun yarda kuyi amfani da CRYPT a ƙarƙashin waɗannan sharuɗɗan.",
+  "agreeTerms": "Na yarda da Sharuɗɗa & Sharuɗɗa",
+  "agreeAndContinue": "Yarda da ci gaba",
+  "beforeYouStart": "Kafin Ka Fara",
+  "connected": "An haɗa",
+  "connectFirstThenChat": "Haɗa farko, sannan hira",
+  "betaIntro": "CRYPT sigar beta ce ta farko, don haka ƙwarewar na iya haɓakawa a sigar gaba.",
+  "walkieTalkieExplanation": "CRYPT tana aiki kamar walkie-talkie: duka mutane biyu suna buƙatar kasancewa akan layi kuma a buɗe CRYPT a lokaci guda don kafa haɗin.",
+  "howToUseCrypt": "Yadda ake amfani da CRYPT:\n1. Duba lambar CRYPT QR na wani.\n2. Duk mutanen biyu suna buƙatar CRYPT a buɗe kuma a kan layi.\n3. Jira yayin da CRYPT ke kafa haɗin P2P.\n4. Jira har sai an kafa haɗin.\n5. Da zarar an haɗa, za ku iya fara hira.",
+  "messageStorageExplanation": "An tsara saƙonninku don tafiya kai tsaye tsakanin na'urorin da aka haɗa. CRYPT ba ya adana saƙonnin taɗi a kan sabar mu. Sabar a halin yanzu tana taimakawa tare da haɗi da sigina, kuma ba a adana tarihin taɗi akan sabar. Idan ɗayan yana layi, ba za a iya kafa haɗin P2P na yanzu ba.",
+  "settingsAndSupportExplanation": "Ziyarci Saituna don keɓance ƙwarewar CRYPT ɗin ku. Ƙarin zaɓuɓɓukan gyare-gyare suna zuwa nan ba da jimawa ba.\n\nKuna son tallafawa CRYPT? Kuna iya nemo zaɓin gudummawa a cikin Saituna.",
+  "saving": "Ana ajiyewa...",
+  "continueToCrypt": "Ci gaba zuwa CRYPT",
+  "showSplashScreen": "Nuna allon fantsama",
+  "retry": "Sake gwadawa",
+  "connectionFailed": "Haɗin ya gaza",
+  "connectionFailedDetails": "Haɗin ya gaza. Duk na'urorin dole ne su kasance kan layi tare da buɗe CRYPT don haɗawa.",
+  "gallery": "Hoton zane",
+  "alignQrCode": "DORA CODE QR",
+  "scanFromGallery": "Duba daga kundin hotuna",
+  "couldNotScanImage": "An kasa duba hoto.",
+  "couldNotShareQrCode": "An kasa raba lambar QR: {error}",
+  "newContact": "Sabuwar lamba: {username}",
+  "publicEncryptionKeyMissing": "Maɓallin ɓoyewar jama'a ya ɓace.",
+  "contactEncryptionKeyMissing": "Maɓallin ɓoyayyen lamba ya ɓace.",
+  "localEncryptionKeyMissing": "Maɓallin ɓoye na gida ya ɓace.",
+  "noQrCodeFound": "Ba a sami lambar QR a wannan hoton ba.",
+  "shareQrCode": "Raba lambar QR",
+  "@couldNotShareQrCode": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@newContact": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "supportIntro": "Kai! 👋 Ni mai haɓakawa ne kawai wanda ke aiki tuƙuru akan CRYPT. Ba ni da kasafin kuɗi ko kuɗin kamfani. Na dogara gaba ɗaya ga gaskiyar ku da jin daɗin ku don ci gaba da haɓaka app ɗin kuma in ba da garantin BABU ADS HAR ABADA.",
+  "chooseSupportAmount": "Zaɓi Farashin ku (Maɗaukaki don tallafawa):",
+  "poorGang": "Ni talaka ne 🥀✌️",
+  "launchOfferMinimum": "Ƙaddamar da Mafi ƙarancin 🚀",
+  "buyMeCoffee": "Sayi Min Kofi ☕",
+  "superSupporter": "Babban mai tallafi 🔥",
+  "feature": "Siffar",
+  "freeTier": "Matakin Kyauta",
+  "premium": "Na musamman",
+  "chatLocks": "Makullan Taɗi",
+  "maxOneRoom": "Max 1 Daki",
+  "unlimited": "Babu iyaka",
+  "biometrics": "Kwayoyin halitta",
+  "disabled": "🚫 Nakasa",
+  "supportWithSats": "Tallafa da sats {amount} (Phoenix)",
+  "boltOffer": "⚡ tayin biyan BOLT12 • Matsa don kwafi",
+  "boltOfferCopied": "An kwafi tayin biyan kuɗi na BOLT12",
+  "tapToCopyBoltOffer": "Matsa don kwafe tayin biyan kuɗi na BOLT12",
+  "simpleInstructionsToUnlock": "📬 Sauƙaƙan Umarni don Buɗe:",
+  "unlockInstructions": "1. Biya ta amfani da Phoenix Wallet akan Android (ƙananan 7,500 don buɗewa - ƙarin ana godiya koyaushe).\n2. Ɗauki hoton allo na nasarar tabbatar da ciniki.\n3. Email that screenshot zuwa jounaidnadirmed@gmail.com kuma gaya mani sunan mai amfani na asusunka na musamman: '{username}' don sanin wanda ya biya.\n4. Rubuta wani abu a cikin akwatin da ke ƙasa don adana buƙatarku akan wannan na'urar:",
+  "supportRequestHint": "Buga sunan ku ko bayanin ciniki a nan...",
+  "@supportWithSats": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@unlockInstructions": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "loadingChats": "Ana loda taɗi...",
+  "noChatsYetTitle": "Babu hira tukuna",
+  "noChatsYetHint": "Taɗi yana farawa lokacin da kuka bincika lambar CRYPT QR na wani. Bude shafin shaidar ku don raba naku don su iya duba shi.",
+  "scanQrToStartChat": "Duba lambar QR",
+  "noChatsMatchSearch": "Babu taɗi da ya dace da bincikenku",
+  "noChatsMatchSearchHint": "Gwada wani suna daban, ko share binciken don ganin kowace taɗi.",
+  "requestSentTitle": "An aika buƙatar",
+  "requestSentBody": "Bukatar ku ta tafi {username}. Da fatan za a jira yayin da suke karba.",
+  "requestSentKeepOpen": "Hirar tana buɗewa da zarar sun karɓa. Ci gaba da buɗe CRYPT akan wannan na'urar don kada ku rasa ta.",
+  "requestSentGotIt": "Na samu",
+  "scanCouldNotReadCode": "Ba a iya karanta wannan lambar ba. Duba lambar CRYPT QR.",
+  "scanMissingTheirIdentity": "Wannan lambar ta rasa ainihin mutum. Duba lambar daga shafin shaidar su.",
+  "scanOwnIdentityMissing": "Maɓallin ɓoyewar ku ya ɓace. Fita kuma koma ciki, sannan a sake dubawa.",
+  "noLightningWalletFound": "Ba a sami walat ɗin Lightning ba. Shigar ɗaya, ko kwafi adireshin kuma liƙa a cikin walat.",
+  "settingsSectionAppearance": "Bayyanar",
+  "settingsSectionPrivacy": "Keɓantawa da tsaro",
+  "settingsSectionPremium": "Premium",
+  "settingsSectionHelp": "Taimako da doka",
+  "settingsSectionAdministration": "Gudanarwa",
+  "settingsSectionAccount": "Asusu",
+  "settingsProtectTitle": "Kare saituna tare da babban kalmar sirri",
+  "settingsProtectSubtitle": "Bukatar kalmar sirri don samun damar saituna",
+  "chatLockSetPinSubtitle": "Matsa don saita PIN naka don wannan taɗi",
+  "premiumTileTitle": "Samun Premium Lifetime",
+  "premiumActiveSubtitle": "Premium yana kunne don asusun ku",
+  "premiumPendingSubtitle": "Jiran admin don duba hoton ka",
+  "premiumHowItWorks": "Yadda premium ke aiki",
+  "reportProblemTitle": "Bayar da rahoto",
+  "reportProblemSubtitle": "Bugs, zagi ko spam",
+  "adminAccessTitle": "Shiga Admin",
+  "adminAccessSubtitle": "Shigar da lambar gudanarwa don buɗe panel",
+  "chatLockOwnCodeSubtitle": "{method} - lambar kansa, wannan hira kawai",
+  "premiumPayOnceSubtitle": "{amount} sau ɗaya tare da walat ɗin Lightning, sannan aika hoton allo",
+  "premiumPendingBody": "Hoton ka yana ciki. Manajan yana duba shi kuma yana kunna premium don asusunka a ciki {window}.",
+  "premiumHowItWorksBody": "1. Biya {amount} tare da {method}, ko {wallet}.\n2. Screenshot da tabbacin biyan kuɗi.\n3. Aika shi daga ƙaddamar da shaidar biyan kuɗi.\n4. Premium yana kunna kuma yana ci gaba da rayuwa.\n\nCRYPT mai haɓakawa ne ya gina shi, kuma wannan shine duka tayin: biya ɗaya, babu biyan kuɗi.",
+  "reportIntro": "Fada mana abinda ya faru. Idan kuna ba da rahoton wani mutum, ƙara sunan mai amfani don mu iya yin aiki akan asusun da ya dace.",
+  "reportSent": "An aika rahoton. Na gode.",
+  "reportSendFailed": "An kasa aika rahoton.",
+  "reportTypeLabel": "Nau'in rahoto",
+  "reportCategoryBug": "Bug",
+  "reportCategoryAbuse": "Zagi",
+  "reportCategorySpam": "Spam",
+  "reportCategoryOther": "Sauran",
+  "reportUsernameLabel": "Sunan mai amfani (na zaɓi)",
+  "reportUsernameHint": "misali wani_kuke_rahoto",
+  "reportDetailsLabel": "Me ya faru?",
+  "reportScreenshotsLabel": "Hotunan hotuna",
+  "reportAddScreenshot": "Ƙara hoton allo",
+  "reportSendButton": "Aika rahoto",
+  "reportPrivacyNote": "Ana duba rahotanni daga mai gudanarwa. Ana adana hotunan kariyar kwamfuta a asirce kuma ana iya gani ga masu daidaitawa kawai.",
+  "premiumOfferSummary": "{amount} sau daya, {lifetime}.",
+  "premiumOfferBody": "Babu biyan kuɗi kuma babu abin da za a sabunta. Biya da {method}, aika hoton sikirin tabbatarwa, kuma ana kunna kari a ciki {window}.",
+  "premiumSoloNote": "CRYPT mai haɓakawa solo ne ya gina shi. Premium shine abin da ke kiyaye shi kyauta kuma ana kiyaye shi sosai.",
+  "premiumStepPay": "Biya da walat ɗin ku",
+  "premiumLightningAddressLabel": "Adireshin Lightning",
+  "premiumOpenWallet": "Bude walat",
+  "premiumCopyAddress": "Kwafi adireshin",
+  "premiumWorksWith": "Yana aiki tare da Phoenix da kowane walat ɗin Lightning.",
+  "premiumStepScreenshot": "Aika hoton allo",
+  "premiumScreenshotHint": "Ɗauki hoton tabbacin biyan kuɗi a cikin walat ɗin Lightning kuma haɗa shi a ƙasa.",
+  "premiumAttachScreenshot": "Haɗa hoton allo",
+  "premiumReplaceScreenshot": "Sauya hoton allo",
+  "premiumStepAmount": "Tabbatar da adadin",
+  "premiumAmountLabel": "Adadin da kuka biya (USD)",
+  "premiumNoteLabel": "Bayanan kula (na zaɓi)",
+  "premiumSendProof": "Aiko hujjata",
+  "premiumAddressCopied": "An kwafi adireshin Lightning.",
+  "premiumAttachConfirmation": "Haɗa hoton sikirin tabbacin biyan kuɗin ku.",
+  "premiumSendProofFailed": "An kasa aika shaidar biyan kuɗi.",
+  "premiumAmountHelper": "Mafi ƙarancin {amount}.",
+  "premiumActivationNote": "Kunnawa yana ɗauka {window}.",
+  "premiumProofReceived": "An samu hujja. Ana kunna Premium a ciki {window}.",
+  "premiumTableFeature": "Siffar",
+  "premiumTableFree": "Kyauta",
+  "premiumTablePremium": "Premium",
+  "premiumTableEncrypted": "Rufaffen saƙon tsara-zuwa-tsara",
+  "premiumTableMessagesStay": "Saƙonni suna kan na'urorinku",
+  "premiumTableChatLocks": "An kulle taɗi tare da PIN naka",
+  "premiumTableFingerprint": "Buɗe da sawun yatsa ko fuska",
+  "premiumTablePrice": "Farashin",
+  "premiumTableAccess": "Shiga",
+  "premiumTableIncluded": "Kunshe",
+  "premiumTableOneChat": "1 hira",
+  "premiumTableUnlimited": "Unlimited",
+  "premiumTableNotIncluded": "Ba a haɗa ba",
+  "premiumTableFreeValue": "Kyauta",
+  "premiumTableWhileFree": "Yayin da app ɗin kyauta ne",
+  "premiumTableLifetime": "Rayuwa",
+  "premiumTableOnePayment": "Biyan kuɗi ɗaya na {amount}",
+  "premiumPaymentOneTime": "Biyan kuɗi ɗaya na {amount} kuma premium naku ne na rayuwa. Babu biyan kuɗi kuma babu abin da za a sabunta.",
+  "settingsSaveFailed": "An kasa ajiye wannan saitin. Gwada kuma.",
+  "settingsLockFailed": "An kasa kulle wannan taɗi. Gwada kuma.",
+  "settingsUnlockFailed": "An kasa buɗe wannan taɗi. Gwada kuma.",
+  "pinSetTitle": "Saita PIN don {chat}",
+  "pinConfirmTitle": "Tabbatar da PIN don {chat}",
+  "pinSetHelper": "Wannan PIN yana buɗewa {chat} kawai. Kowane taɗi yana da PIN nasa, wanda kuka zaɓa. Babu lamba ɗaya don ƙa'idar.",
+  "pinMismatch": "PIN ɗin bai daidaita ba. Ba a kunna kullewa ba.",
+  "biometricNotSetUp": "Ba a saita hoton yatsa ko buɗe fuska akan wannan na'urar.",
+  "biometricVerifyFailed": "An kasa tabbatar da cewa kai ne akan wannan na'urar.",
+  "lightningAddressCopied": "An kwafi adireshin Lightning. Manna shi a cikin walat don biya.",
+  "accountSuspended": "An dakatar da asusun",
+  "premiumLifetimeAccess": "Samun Mahimmanci na Rayuwa",
+  "premiumActivationStep1": "Biya {amount} daga {method} zuwa adireshin Lightning a sama.",
+  "premiumActivationStep2": "Ɗauki hoton tabbacin biyan kuɗi kuma aika shi a matsayin shaidar biyan kuɗi.",
+  "pinFourDigits": "Shigar da lambobi 4 daidai.",
+  "scanOwnCode": "Wannan shine lambar ku. Duba lambar CRYPT na wani don fara hira da su.",
+  "couldNotGenerateQrImage": "An kasa samar da hoton QR",
+  "conversationUpdateFailed": "An gaza sabunta taɗi Gwada kuma.",
+  "conversationCreationFailed": "Ƙirƙirar tattaunawa ta kasa. Gwada kuma.",
+  "accountSuspendedByAdmin": "Wani mai gudanarwa ya dakatar da wannan asusun.",
+  "conversationRequestFailedTitle": "Ba a iya haɗawa",
+  "conversationRequestFailedOwnUsernameMissing": "Asusunka ba shi da sunan mai amfani. Fita sannan ka sake shiga, sannan ka sake gwadawa.",
+  "conversationRequestFailedOwnIdentityMissing": "Maɓallin ɓoyewar naka ya ɓace. Fita sannan ka sake shiga, sannan ka sake gwadawa.",
+  "conversationRequestFailedIdMismatch": "Wannan lambar ba ta dace da wannan haɗin ba. Sake duba lambar daga shafin shaidarsu.",
+  "conversationRequestFailedSignaling": "Ba a iya isa uwar garken don karɓar wannan buƙatar ba. Duba haɗinka sannan ka sake gwadawa.",
+  "premiumYourLightningWallet": "walƙiyar walat ɗin ku",
+  "premiumActivationWindow": "24-48 hours (ban da karshen mako)",
+  "premiumLockLimitMessage": "Asusunku na kyauta ya riga ya kulle taɗi ɗaya. Premium yana kulle kowane taɗi da kuke da shi, kuma yana barin kowannensu ya buɗe da sawun yatsa ko fuska maimakon PIN.",
+  "premiumPayWithWallet": "Biya {amount} da walat ɗin ku",
+  "premiumTapToCopyAddress": "Matsa don kwafi adireshin walƙiya",
+  "fingerprintPremiumNote": "Buɗe hoton yatsa siffa ce mai ƙima. Ko ta yaya, lambar da kuka saita ta wannan taɗi ɗaya ce kawai.",
+  "thisChat": "wannan hira",
+  "directP2pEncrypted": "Kai tsaye P2P · rufaffen rufa-rufa daga karshen-zuwa-karshe",
+  "directP2pStoppedAtStep": "Kai tsaye P2P · tsaya a mataki {step}",
+  "directP2pStepOf": "Kai tsaye P2P · mataki {step} na {total}",
+  "handshakeStepIdentity": "Shaida",
+  "handshakeStepPeer": "Tsara",
+  "handshakeStepOffer": "Bayar",
+  "handshakeStepAnswer": "Amsa",
+  "handshakeStepIce": "ICE",
+  "handshakeStepSecure": "Amintacce",
+  "traceIdentityReady": "ainihi a shirye",
+  "tracePeerReady": "haɗin takwaro a shirye",
+  "traceChannelOpen": "BUDE CHANNEL DATA",
+  "traceOfferSent": "tayin aika zuwa {username}",
+  "traceHandshakeFailed": "musafaha ya kasa, sake ginawa",
+  "traceOfferReceived": "tayin da aka karɓa",
+  "traceAnswerSent": "amsa aiko",
+  "traceAnswerApplying": "amsa da aka samu ana amfani da ita",
+  "traceAnswerApplied": "An yi amfani da amsa",
+  "traceCandidateReceived": "dan takara ya karba",
+  "reportValidationTooShort": "Da fatan za a kwatanta matsalar aƙalla haruffa 10.",
+  "reportValidationTooLong": "Da fatan za a kiyaye bayanin ƙasa da haruffa 4000.",
+  "reportValidationInvalidUsername": "Sunan mai amfani ya ƙunshi haruffa waɗanda ba a yarda da su ba.",
+  "reportValidationTooManyScreenshots": "Kuna iya haɗawa a mafi yawan hotuna 4.",
+  "reportValidationEmpty": "Babu abin da za a bayar da rahoto.",
+  "proofValidationEmpty": "Babu abin da za a sallama.",
+  "proofValidationAmountMissing": "Shigar da adadin da kuka biya.",
+  "proofValidationAmountBelowMin": "Mafi ƙarancin biyan kuɗi shine $5 USD.",
+  "proofValidationAmountTooLarge": "Wannan adadin ya yi yawa.",
+  "proofValidationAmountInvalid": "Wannan adadin bashi da inganci.",
+  "proofValidationMethodMissing": "Zaɓi yadda kuka biya.",
+  "proofValidationReferenceMissing": "Shigar da bayanin ma'amala daga rasidin ku.",
+  "proofValidationReferenceTooLong": "Wannan zancen ya yi tsayi da yawa.",
+  "proofValidationNoteTooLong": "Da fatan za a kiyaye bayanin kula ƙasa da haruffa 500.",
+  "chatLockBiometricFailed": "An kulle wannan taɗi tare da buše yatsa ko buɗe fuska, kuma cak ɗin bai wuce ba. Kashe makullin a cikin Saituna idan kana buƙatar shiga ba tare da shi ba."
 }

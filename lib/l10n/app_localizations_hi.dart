@@ -971,4 +971,146 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'यह अनुरोध स्वीकार करने के लिए सर्वर तक नहीं पहुँचा जा सका। अपना कनेक्शन जाँचें और दोबारा प्रयास करें।';
+
+  @override
+  String get premiumYourLightningWallet => 'आपका लाइटनिंग वॉलेट';
+
+  @override
+  String get premiumActivationWindow => '24-48 घंटे (सप्ताहांत को छोड़कर)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'आपका मुफ़्त खाता पहले से ही एक चैट को लॉक कर देता है। प्रीमियम आपकी प्रत्येक चैट को लॉक कर देता है, और प्रत्येक चैट को पिन के बजाय आपके फ़िंगरप्रिंट या चेहरे से खोलने देता है।';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'अपने वॉलेट से $amount का भुगतान करें';
+  }
+
+  @override
+  String get premiumTapToCopyAddress =>
+      'लाइटनिंग एड्रेस को कॉपी करने के लिए टैप करें';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'फ़िंगरप्रिंट अनलॉक एक प्रीमियम सुविधा है। किसी भी तरह से, आपके द्वारा सेट किया गया कोड केवल इसी चैट से संबंधित है।';
+
+  @override
+  String get thisChat => 'यह चैट';
+
+  @override
+  String get directP2pEncrypted => 'डायरेक्ट पी2पी · एंड-टू-एंड एन्क्रिप्टेड';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'डायरेक्ट P2P · चरण $step पर रुक गया';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'प्रत्यक्ष P2P · $total का चरण $step';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'पहचान';
+
+  @override
+  String get handshakeStepPeer => 'सहकर्मी';
+
+  @override
+  String get handshakeStepOffer => 'प्रस्ताव';
+
+  @override
+  String get handshakeStepAnswer => 'उत्तर';
+
+  @override
+  String get handshakeStepIce => 'आईसीई';
+
+  @override
+  String get handshakeStepSecure => 'सुरक्षित';
+
+  @override
+  String get traceIdentityReady => 'पहचान तैयार';
+
+  @override
+  String get tracePeerReady => 'सहकर्मी कनेक्शन तैयार';
+
+  @override
+  String get traceChannelOpen => 'डेटा चैनल खुला';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'प्रस्ताव $username को भेजा गया';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'हाथ मिलाना विफल, पुनर्निर्माण';
+
+  @override
+  String get traceOfferReceived => 'प्रस्ताव प्राप्त हुआ';
+
+  @override
+  String get traceAnswerSent => 'उत्तर भेजा गया';
+
+  @override
+  String get traceAnswerApplying => 'उत्तर प्राप्त हुआ और लागू किया जा रहा है';
+
+  @override
+  String get traceAnswerApplied => 'उत्तर लागू';
+
+  @override
+  String get traceCandidateReceived => 'उम्मीदवार प्राप्त हुआ';
+
+  @override
+  String get reportValidationTooShort =>
+      'कृपया कम से कम 10 अक्षरों में समस्या का वर्णन करें।';
+
+  @override
+  String get reportValidationTooLong =>
+      'कृपया विवरण को 4000 अक्षरों से कम रखें।';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'उस उपयोक्तानाम में ऐसे अक्षर हैं जिनकी अनुमति नहीं है।';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'आप अधिकतम 4 स्क्रीनशॉट संलग्न कर सकते हैं.';
+
+  @override
+  String get reportValidationEmpty => 'रिपोर्ट करने के लिए कुछ भी नहीं.';
+
+  @override
+  String get proofValidationEmpty => 'प्रस्तुत करने के लिए कुछ भी नहीं.';
+
+  @override
+  String get proofValidationAmountMissing =>
+      'आपके द्वारा भुगतान की गई राशि दर्ज करें.';
+
+  @override
+  String get proofValidationAmountBelowMin => 'न्यूनतम भुगतान \$5 USD है।';
+
+  @override
+  String get proofValidationAmountTooLarge => 'वह रकम बहुत बड़ी है.';
+
+  @override
+  String get proofValidationAmountInvalid => 'वह राशि वैध संख्या नहीं है.';
+
+  @override
+  String get proofValidationMethodMissing => 'चुनें कि आपने भुगतान कैसे किया.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'अपनी रसीद से लेनदेन संदर्भ दर्ज करें।';
+
+  @override
+  String get proofValidationReferenceTooLong => 'वह संदर्भ बहुत लंबा है.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'कृपया नोट को 500 अक्षरों से कम रखें।';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'यह चैट आपके फ़िंगरप्रिंट या फ़ेस अनलॉक से लॉक है, और वह चेक पास नहीं हुआ। अगर आपको इसके बिना अंदर जाना है तो सेटिंग्स में जाकर लॉक बंद कर दें।';
 }

@@ -945,6 +945,12 @@ class _ThumbState extends State<_Thumb> {
   }
 
   Future<void> _load() async {
+    if (mounted) {
+      setState(() {
+        _failed = false;
+      });
+    }
+
     try {
       final url = await AdminService.instance.signedUrl(
         bucket: widget.bucket,
@@ -965,12 +971,74 @@ class _ThumbState extends State<_Thumb> {
     }
   }
 
+  void _openFullScreen() {
+    final String? url = _url;
+
+    if (url == null) return;
+
+    showDialog<void>(
+      context: context,
+      barrierColor: Colors.black87,
+      builder: (dialogContext) {
+        return Dialog(
+          backgroundColor: Colors.black,
+          insetPadding: const EdgeInsets.all(12),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              InteractiveViewer(
+                maxScale: 5,
+                child: Image.network(
+                  url,
+                  fit: BoxFit.contain,
+                  loadingBuilder: (context, child, progress) => progress == null
+                      ? child
+                      : const Padding(
+                          padding: EdgeInsets.all(40),
+                          child: CircularProgressIndicator(),
+                        ),
+                  errorBuilder: (_, _, _) => const Padding(
+                    padding: EdgeInsets.all(32),
+                    child: Text(
+                      'Could not load this image.',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 4,
+                right: 4,
+                child: IconButton(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  icon: const Icon(Icons.close, color: Colors.white),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_failed) {
-      return const SizedBox(
-        height: 40,
-        child: Text('Attachment unavailable'),
+      return SizedBox(
+        height: 80,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text(
+              'Attachment unavailable',
+              style: TextStyle(fontSize: 11),
+            ),
+            TextButton(
+              onPressed: _load,
+              child: const Text('Retry'),
+            ),
+          ],
+        ),
       );
     }
 
@@ -982,17 +1050,42 @@ class _ThumbState extends State<_Thumb> {
       );
     }
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(8),
-      child: Image.network(
-        _url!,
-        height: 80,
-        width: 80,
-        fit: BoxFit.cover,
-        errorBuilder: (_, _, _) => const SizedBox(
-          height: 80,
-          width: 80,
-          child: Icon(Icons.broken_image_outlined),
+    return GestureDetector(
+      onTap: _openFullScreen,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: Stack(
+          children: [
+            Image.network(
+              _url!,
+              height: 80,
+              width: 80,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => SizedBox(
+                height: 80,
+                width: 80,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.broken_image_outlined),
+                    TextButton(
+                      onPressed: _load,
+                      child: const Text('Retry'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const Positioned(
+              right: 4,
+              bottom: 4,
+              child: Icon(
+                Icons.zoom_in,
+                size: 18,
+                color: Colors.white,
+              ),
+            ),
+          ],
         ),
       ),
     );

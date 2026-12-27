@@ -30,7 +30,40 @@ class _SubmitPaymentProofPageState extends State<SubmitPaymentProofPage> {
 
   Uint8List? _proofImage;
 
+  final ImagePicker _picker = ImagePicker();
+
   bool _submitting = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _recoverLostImage();
+  }
+
+  /// Recovers a picked screenshot when Android killed the app while the
+  /// gallery was open. Without this the chosen proof image was lost.
+  Future<void> _recoverLostImage() async {
+    try {
+      final LostDataResponse response = await _picker.retrieveLostData();
+
+      if (response.isEmpty) return;
+
+      final XFile? file = response.file ??
+          (response.files != null && response.files!.isNotEmpty
+              ? response.files!.first
+              : null);
+
+      if (file == null) return;
+
+      final Uint8List bytes = await file.readAsBytes();
+
+      if (!mounted || bytes.isEmpty) return;
+
+      setState(() {
+        _proofImage = bytes;
+      });
+    } catch (_) {}
+  }
 
   @override
   void dispose() {
@@ -40,9 +73,7 @@ class _SubmitPaymentProofPageState extends State<SubmitPaymentProofPage> {
   }
 
   Future<void> _pickProof() async {
-    final ImagePicker picker = ImagePicker();
-
-    final XFile? picked = await picker.pickImage(
+    final XFile? picked = await _picker.pickImage(
       source: ImageSource.gallery,
       maxWidth: 1600,
       imageQuality: 85,
@@ -52,7 +83,7 @@ class _SubmitPaymentProofPageState extends State<SubmitPaymentProofPage> {
 
     final Uint8List bytes = await picked.readAsBytes();
 
-    if (!mounted) return;
+    if (!mounted || bytes.isEmpty) return;
 
     setState(() {
       _proofImage = bytes;
@@ -118,7 +149,7 @@ class _SubmitPaymentProofPageState extends State<SubmitPaymentProofPage> {
           behavior: SnackBarBehavior.floating,
           content: Text(
             AppLocalizations.of(context)!.premiumProofReceived(
-              PremiumOffer.activationWindow,
+              AppLocalizations.of(context)!.premiumActivationWindow,
             ),
           ),
         ),
@@ -174,7 +205,7 @@ class _SubmitPaymentProofPageState extends State<SubmitPaymentProofPage> {
               Text(
                 loc.premiumOfferSummary(
                   PremiumOffer.minimumAmountLabel,
-                  PremiumOffer.lifetimeLabel,
+                  loc.premiumLifetimeAccess,
                 ),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
@@ -185,8 +216,8 @@ class _SubmitPaymentProofPageState extends State<SubmitPaymentProofPage> {
 
               Text(
                 loc.premiumOfferBody(
-                  PremiumOffer.paymentMethodLabel,
-                  PremiumOffer.activationWindow,
+                  loc.premiumYourLightningWallet,
+                  loc.premiumActivationWindow,
                 ),
                 style: theme.textTheme.bodyMedium,
               ),
@@ -368,7 +399,9 @@ class _SubmitPaymentProofPageState extends State<SubmitPaymentProofPage> {
                         note: _noteController.text,
                       );
 
-                  return error?.message;
+                  return error == null
+                      ? null
+                      : _proofErrorText(loc, error);
                 },
               ),
 
@@ -404,7 +437,7 @@ class _SubmitPaymentProofPageState extends State<SubmitPaymentProofPage> {
 
               Text(
                 loc.premiumActivationNote(
-                  PremiumOffer.activationWindow,
+                  loc.premiumActivationWindow,
                 ),
                 style: theme.textTheme.bodySmall,
                 textAlign: TextAlign.center,
@@ -414,6 +447,32 @@ class _SubmitPaymentProofPageState extends State<SubmitPaymentProofPage> {
         ),
       ),
     );
+  }
+}
+
+String _proofErrorText(
+  AppLocalizations loc,
+  PaymentProofValidationError error,
+) {
+  switch (error) {
+    case PaymentProofValidationError.empty:
+      return loc.proofValidationEmpty;
+    case PaymentProofValidationError.amountNotPositive:
+      return loc.proofValidationAmountMissing;
+    case PaymentProofValidationError.amountTooSmall:
+      return loc.proofValidationAmountBelowMin;
+    case PaymentProofValidationError.amountTooLarge:
+      return loc.proofValidationAmountTooLarge;
+    case PaymentProofValidationError.amountNotFinite:
+      return loc.proofValidationAmountInvalid;
+    case PaymentProofValidationError.missingMethod:
+      return loc.proofValidationMethodMissing;
+    case PaymentProofValidationError.missingReference:
+      return loc.proofValidationReferenceMissing;
+    case PaymentProofValidationError.referenceTooLong:
+      return loc.proofValidationReferenceTooLong;
+    case PaymentProofValidationError.noteTooLong:
+      return loc.proofValidationNoteTooLong;
   }
 }
 

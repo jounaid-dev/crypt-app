@@ -624,7 +624,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsSectionPrivacy => 'Confidentialité et sécurité';
 
   @override
-  String get settingsSectionPremium => 'Premium';
+  String get settingsSectionPremium => 'Prime';
 
   @override
   String get settingsSectionHelp => 'Aide et juridique';
@@ -808,7 +808,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String premiumAmountHelper(String amount) {
-    return 'Minimum $amount.';
+    return '$amount minimum.';
   }
 
   @override
@@ -828,7 +828,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get premiumTableFree => 'Gratuit';
 
   @override
-  String get premiumTablePremium => 'Premium';
+  String get premiumTablePremium => 'Prime';
 
   @override
   String get premiumTableEncrypted => 'Messagerie peer-to-peer cryptée';
@@ -980,4 +980,151 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'Impossible de joindre le serveur pour accepter cette demande. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get premiumYourLightningWallet => 'votre portefeuille Lightning';
+
+  @override
+  String get premiumActivationWindow => '24-48 heures (hors week-end)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'Votre compte gratuit verrouille déjà une discussion. Premium verrouille toutes les discussions que vous avez et permet à chacune de s\'ouvrir avec votre empreinte digitale ou votre visage au lieu d\'un code PIN.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'Payez $amount avec votre portefeuille';
+  }
+
+  @override
+  String get premiumTapToCopyAddress =>
+      'Appuyez pour copier l\'adresse Lightning';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'Le déverrouillage par empreinte digitale est une fonctionnalité premium. Quoi qu’il en soit, le code que vous définissez appartient uniquement à ce chat.';
+
+  @override
+  String get thisChat => 'cette discussion';
+
+  @override
+  String get directP2pEncrypted => 'P2P direct · crypté de bout en bout';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'P2P direct · arrêté à l\'étape $step';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'P2P direct · étape $step de $total';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'Identité';
+
+  @override
+  String get handshakeStepPeer => 'Pair';
+
+  @override
+  String get handshakeStepOffer => 'Offre';
+
+  @override
+  String get handshakeStepAnswer => 'Réponse';
+
+  @override
+  String get handshakeStepIce => 'GLACE';
+
+  @override
+  String get handshakeStepSecure => 'Sécurisé';
+
+  @override
+  String get traceIdentityReady => 'identité prête';
+
+  @override
+  String get tracePeerReady => 'connexion homologue prête';
+
+  @override
+  String get traceChannelOpen => 'CANAL DE DONNÉES OUVERT';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'offre envoyée à $username';
+  }
+
+  @override
+  String get traceHandshakeFailed =>
+      'échec de la poignée de main, reconstruction';
+
+  @override
+  String get traceOfferReceived => 'offre reçue';
+
+  @override
+  String get traceAnswerSent => 'réponse envoyée';
+
+  @override
+  String get traceAnswerApplying => 'réponse reçue et en cours d\'application';
+
+  @override
+  String get traceAnswerApplied => 'réponse appliquée';
+
+  @override
+  String get traceCandidateReceived => 'candidat reçu';
+
+  @override
+  String get reportValidationTooShort =>
+      'Veuillez décrire le problème en au moins 10 caractères.';
+
+  @override
+  String get reportValidationTooLong =>
+      'Veuillez conserver la description sous 4 000 caractères.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'Ce nom d\'utilisateur contient des caractères non autorisés.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'Vous pouvez joindre au maximum 4 captures d’écran.';
+
+  @override
+  String get reportValidationEmpty => 'Rien à signaler.';
+
+  @override
+  String get proofValidationEmpty => 'Rien à soumettre.';
+
+  @override
+  String get proofValidationAmountMissing =>
+      'Entrez le montant que vous avez payé.';
+
+  @override
+  String get proofValidationAmountBelowMin =>
+      'Le paiement minimum est de 5 \$ USD.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'Ce montant est trop important.';
+
+  @override
+  String get proofValidationAmountInvalid =>
+      'Ce montant n\'est pas un nombre valide.';
+
+  @override
+  String get proofValidationMethodMissing =>
+      'Choisissez comment vous avez payé.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'Saisissez la référence de la transaction figurant sur votre reçu.';
+
+  @override
+  String get proofValidationReferenceTooLong =>
+      'Cette référence est trop longue.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'Veuillez conserver la note sous 500 caractères.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'Cette discussion est verrouillée avec votre empreinte digitale ou votre déverrouillage facial, et cette vérification n\'a pas réussi. Désactivez le verrouillage dans Paramètres si vous devez entrer sans celui-ci.';
 }

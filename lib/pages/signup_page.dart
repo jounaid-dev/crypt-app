@@ -111,10 +111,16 @@ class _SignupPageState extends State<SignupPage> {
         bool found = false;
         final random = Random();
 
+        // The suffix is appended after the 20-character username limit, so
+        // trim the base first to keep the final username within the limit.
+        final String base = chosenUsername.length > 15
+            ? chosenUsername.substring(0, 15)
+            : chosenUsername;
+
         for (int i = 0; i < 100; i++) {
           final tag = (random.nextInt(9000) + 1000).toString();
 
-          final candidate = "${chosenUsername}_$tag";
+          final candidate = "${base}_$tag";
 
           final candidateExists = await _cloudIdentityService.usernameExists(
             candidate,

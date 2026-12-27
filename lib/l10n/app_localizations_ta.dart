@@ -983,4 +983,150 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'இந்தக் கோரிக்கையை ஏற்க சேவையகத்தை அணுக முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get premiumYourLightningWallet => 'உங்கள் மின்னல் பணப்பை';
+
+  @override
+  String get premiumActivationWindow =>
+      '24-48 மணிநேரம் (வார இறுதி நாட்கள் தவிர)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'உங்கள் இலவச கணக்கு ஏற்கனவே ஒரு அரட்டையை பூட்டியுள்ளது. பிரீமியம் நீங்கள் வைத்திருக்கும் ஒவ்வொரு அரட்டையையும் பூட்டுகிறது, மேலும் ஒவ்வொன்றையும் பின்னுக்குப் பதிலாக உங்கள் கைரேகை அல்லது முகத்துடன் திறக்க அனுமதிக்கிறது.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'உங்கள் பணப்பையுடன் $amount செலுத்தவும்';
+  }
+
+  @override
+  String get premiumTapToCopyAddress => 'மின்னல் முகவரியை நகலெடுக்க தட்டவும்';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'கைரேகை அன்லாக் ஒரு பிரீமியம் அம்சமாகும். எப்படியிருந்தாலும், நீங்கள் அமைத்த குறியீடு இந்த ஒரு அரட்டைக்கு மட்டுமே சொந்தமானது.';
+
+  @override
+  String get thisChat => 'இந்த அரட்டை';
+
+  @override
+  String get directP2pEncrypted =>
+      'நேரடி P2P · எண்ட்-டு-எண்ட் என்க்ரிப்ட் செய்யப்பட்டது';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'நேரடி P2P · $step படியில் நிறுத்தப்பட்டது';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'நேரடி P2P · $total இன் படி $step';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'அடையாளம்';
+
+  @override
+  String get handshakeStepPeer => 'இணையர்';
+
+  @override
+  String get handshakeStepOffer => 'சலுகை';
+
+  @override
+  String get handshakeStepAnswer => 'பதில்';
+
+  @override
+  String get handshakeStepIce => 'ICE';
+
+  @override
+  String get handshakeStepSecure => 'பாதுகாப்பானது';
+
+  @override
+  String get traceIdentityReady => 'அடையாளம் தயார்';
+
+  @override
+  String get tracePeerReady => 'சக இணைப்பு தயாராக உள்ளது';
+
+  @override
+  String get traceChannelOpen => 'டேட்டா சேனல் திறக்கப்பட்டுள்ளது';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'சலுகை $username க்கு அனுப்பப்பட்டது';
+  }
+
+  @override
+  String get traceHandshakeFailed =>
+      'கைகுலுக்கல் தோல்வியடைந்தது, மறுகட்டமைப்பு';
+
+  @override
+  String get traceOfferReceived => 'சலுகை பெறப்பட்டது';
+
+  @override
+  String get traceAnswerSent => 'பதில் அனுப்பப்பட்டது';
+
+  @override
+  String get traceAnswerApplying =>
+      'பதில் பெறப்பட்டு விண்ணப்பம் செய்யப்படுகிறது';
+
+  @override
+  String get traceAnswerApplied => 'பதில் பயன்படுத்தப்பட்டது';
+
+  @override
+  String get traceCandidateReceived => 'வேட்பாளர் பெற்றார்';
+
+  @override
+  String get reportValidationTooShort =>
+      'சிக்கலை குறைந்தது 10 எழுத்துகளில் விவரிக்கவும்.';
+
+  @override
+  String get reportValidationTooLong =>
+      'விளக்கத்தை 4000 எழுத்துகளுக்கு கீழ் வைத்திருங்கள்.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'அந்த பயனர்பெயரில் அனுமதிக்கப்படாத எழுத்துக்கள் உள்ளன.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'நீங்கள் அதிகபட்சம் 4 ஸ்கிரீன் ஷாட்களை இணைக்கலாம்.';
+
+  @override
+  String get reportValidationEmpty => 'புகாரளிக்க எதுவும் இல்லை.';
+
+  @override
+  String get proofValidationEmpty => 'சமர்ப்பிக்க எதுவும் இல்லை.';
+
+  @override
+  String get proofValidationAmountMissing =>
+      'நீங்கள் செலுத்திய தொகையை உள்ளிடவும்.';
+
+  @override
+  String get proofValidationAmountBelowMin => 'குறைந்தபட்ச கட்டணம் \$5 USD.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'அந்தத் தொகை மிகப் பெரியது.';
+
+  @override
+  String get proofValidationAmountInvalid => 'அந்தத் தொகை சரியான எண் அல்ல.';
+
+  @override
+  String get proofValidationMethodMissing =>
+      'நீங்கள் எவ்வாறு பணம் செலுத்துகிறீர்கள் என்பதைத் தேர்வுசெய்யவும்.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'உங்கள் ரசீதில் இருந்து பரிவர்த்தனை குறிப்பை உள்ளிடவும்.';
+
+  @override
+  String get proofValidationReferenceTooLong => 'அந்தக் குறிப்பு மிக நீளமானது.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'குறிப்பை 500 எழுத்துகளுக்கு கீழ் வைத்துக்கொள்ளவும்.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'இந்த அரட்டை உங்கள் கைரேகை அல்லது முகத்தைத் திறத்தல் மூலம் பூட்டப்பட்டுள்ளது, மேலும் அந்தச் சரிபார்ப்பு நிறைவேறவில்லை. பூட்டு இல்லாமல் உள்ளே செல்ல வேண்டுமானால், அமைப்புகளில் பூட்டை அணைக்கவும்.';
 }

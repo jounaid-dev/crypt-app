@@ -968,4 +968,147 @@ class AppLocalizationsHa extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'Ba a iya isa uwar garken don karɓar wannan buƙatar ba. Duba haɗinka sannan ka sake gwadawa.';
+
+  @override
+  String get premiumYourLightningWallet => 'walƙiyar walat ɗin ku';
+
+  @override
+  String get premiumActivationWindow => '24-48 hours (ban da karshen mako)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'Asusunku na kyauta ya riga ya kulle taɗi ɗaya. Premium yana kulle kowane taɗi da kuke da shi, kuma yana barin kowannensu ya buɗe da sawun yatsa ko fuska maimakon PIN.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'Biya $amount da walat ɗin ku';
+  }
+
+  @override
+  String get premiumTapToCopyAddress => 'Matsa don kwafi adireshin walƙiya';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'Buɗe hoton yatsa siffa ce mai ƙima. Ko ta yaya, lambar da kuka saita ta wannan taɗi ɗaya ce kawai.';
+
+  @override
+  String get thisChat => 'wannan hira';
+
+  @override
+  String get directP2pEncrypted =>
+      'Kai tsaye P2P · rufaffen rufa-rufa daga karshen-zuwa-karshe';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'Kai tsaye P2P · tsaya a mataki $step';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'Kai tsaye P2P · mataki $step na $total';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'Shaida';
+
+  @override
+  String get handshakeStepPeer => 'Tsara';
+
+  @override
+  String get handshakeStepOffer => 'Bayar';
+
+  @override
+  String get handshakeStepAnswer => 'Amsa';
+
+  @override
+  String get handshakeStepIce => 'ICE';
+
+  @override
+  String get handshakeStepSecure => 'Amintacce';
+
+  @override
+  String get traceIdentityReady => 'ainihi a shirye';
+
+  @override
+  String get tracePeerReady => 'haɗin takwaro a shirye';
+
+  @override
+  String get traceChannelOpen => 'BUDE CHANNEL DATA';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'tayin aika zuwa $username';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'musafaha ya kasa, sake ginawa';
+
+  @override
+  String get traceOfferReceived => 'tayin da aka karɓa';
+
+  @override
+  String get traceAnswerSent => 'amsa aiko';
+
+  @override
+  String get traceAnswerApplying => 'amsa da aka samu ana amfani da ita';
+
+  @override
+  String get traceAnswerApplied => 'An yi amfani da amsa';
+
+  @override
+  String get traceCandidateReceived => 'dan takara ya karba';
+
+  @override
+  String get reportValidationTooShort =>
+      'Da fatan za a kwatanta matsalar aƙalla haruffa 10.';
+
+  @override
+  String get reportValidationTooLong =>
+      'Da fatan za a kiyaye bayanin ƙasa da haruffa 4000.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'Sunan mai amfani ya ƙunshi haruffa waɗanda ba a yarda da su ba.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'Kuna iya haɗawa a mafi yawan hotuna 4.';
+
+  @override
+  String get reportValidationEmpty => 'Babu abin da za a bayar da rahoto.';
+
+  @override
+  String get proofValidationEmpty => 'Babu abin da za a sallama.';
+
+  @override
+  String get proofValidationAmountMissing => 'Shigar da adadin da kuka biya.';
+
+  @override
+  String get proofValidationAmountBelowMin =>
+      'Mafi ƙarancin biyan kuɗi shine \$5 USD.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'Wannan adadin ya yi yawa.';
+
+  @override
+  String get proofValidationAmountInvalid => 'Wannan adadin bashi da inganci.';
+
+  @override
+  String get proofValidationMethodMissing => 'Zaɓi yadda kuka biya.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'Shigar da bayanin ma\'amala daga rasidin ku.';
+
+  @override
+  String get proofValidationReferenceTooLong =>
+      'Wannan zancen ya yi tsayi da yawa.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'Da fatan za a kiyaye bayanin kula ƙasa da haruffa 500.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'An kulle wannan taɗi tare da buše yatsa ko buɗe fuska, kuma cak ɗin bai wuce ba. Kashe makullin a cikin Saituna idan kana buƙatar shiga ba tare da shi ba.';
 }

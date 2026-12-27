@@ -1,416 +1,457 @@
 {
-    "@@locale": "uk",
-    "welcome": "Ласкаво просимо",
-    "login": "Увійти",
-    "signup": "Реєстрація",
-    "settings": "Налаштування",
-    "chats": "Чати",
-    "typeMessage": "Введіть повідомлення...",
-    "send": "Надіслати",
-    "p2p": "P2P",
-    "connecting": "Підключення...",
-    "connectingP2p": "Підключення до P2P...",
-    "p2pConnectionNotReady": "Pідключення P2P не готове.",
-    "searchLanguage": "Пошук мови...",
-    "language": "Мова",
-    "forceEscapeSignOutTitle": "ПРИМУСОВИЙ АВАРІЙНИЙ ВИХІД?",
-    "forceEscapeSignOutContent": "ПОПЕРЕДЖЕННЯ: Усі дані на пристрої буде стерто.",
-    "cancel": "Скасувати",
-    "wipeDevice": "Очистити пристрій",
-    "accountDestructionAlertTitle": "ВИДАЛЕННЯ АКАУНТА",
-    "accountDestructionWarning": "ПОПЕРЕДЖЕННЯ: Дані пристрою та віддалені повідомлення буде стерто.",
-    "accountDestructionCriticalNotice": "КРИТИЧНО: Неправильні коди заблокують систему. Використайте пароль акаунта або аварійний вихід.",
-    "verificationSecurityKey": "Ключ безпеки: {code}",
-    "@verificationSecurityKey": {
-        "placeholders": {
-            "code": {
-                "type": "String"
-            }
-        }
-    },
-    "copyDigitsHint": "Скопіюйте 5 цифр вище",
-    "codeMismatchNotice": "Код не збігається. Введіть головний пароль або зачекайте 10 хвилин.",
-    "accountPasswordLabel": "Пароль акаунта",
-    "deleteEverythingPermanently": "ВИДАЛИТИ ВСЕ НАЗАВЖДИ",
-    "escapeAndPurgeDeviceData": "Вийти та очистити дані",
-    "addContact": "Додати контакт",
-    "addContactConfirmation": "Додати цей контакт?",
-    "noMessagesYet": "Повідомлень поки немає",
-    "addNewContact": "Новий контакт",
-    "usernameLabel": "Ім'я користувача",
-    "nicknameOptionalLabel": "Псевдонім (необов'язково)",
-    "add": "Додати",
-    "usernameCannotBeEmpty": "Ім'я користувача обов'язкове",
-    "contactAlreadyExists": "Контакт «{name}» уже існує.",
-    "@contactAlreadyExists": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "userNotFoundOnRegistry": "Користувача «{name}» не знайдено. Спільний секрет недоступний.",
-    "@userNotFoundOnRegistry": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "successfullyAddedContact": "Контакт {name} додано!",
-    "@successfullyAddedContact": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "contacts": "Контакти",
-    "noContactsYet": "Контактів поки немає",
-    "securityLockoutActive": "Блокування безпеки",
-    "tooManyAttemptsFrozen": "Забагато спроб. Доступ заблоковано на {minutes} хвилин.",
-    "@tooManyAttemptsFrozen": {
-        "placeholders": {
-            "minutes": {
-                "type": "int"
-            }
-        }
-    },
-    "acknowledge": "Зрозуміло",
-    "accessBlocked": "Доступ заблоковано",
-    "accessSuspended": "5 невдалих спроб. Доступ призупинено на {minutes} хвилин.",
-    "@accessSuspended": {
-        "placeholders": {
-            "minutes": {
-                "type": "int"
-            }
-        }
-    },
-    "ok": "ОК",
-    "unlockSecureNode": "Розблокувати: {username}",
-    "@unlockSecureNode": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "verificationMetricsRemaining": "Залишилося спроб: {count}",
-    "@verificationMetricsRemaining": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "secureKeyPasscode": "Код безпеки",
-    "warningHardwareLockout": "Увага: наступна помилка спричинить блокування безпеки.",
-    "abort": "Скасувати",
-    "authenticate": "Автентифікація",
-    "searchPipelinesHint": "Пошук захищених з'єднань...",
-    "zeroPipelinesDiscovered": "З'єднань не знайдено.",
-    "processingDecryption": "Розшифрування...",
-    "decrypting": "Розшифрування...",
-    "decryptionError": "[Помилка розшифрування]",
-    "cryptContainerSecure": "ЗАХИЩЕНИЙ КОНТЕЙНЕР CRYPT",
-    "connectAnAccount": "Підключити акаунт",
-    "username": "Ім'я користувача",
-    "password": "Пароль",
-    "enterMasterSecurityPassword": "Введіть головний пароль",
-    "pleaseFillAllFields": "Заповніть усі поля",
-    "wrongUsernameOrPassword": "Неправильне ім'я користувача або пароль",
-    "loginError": "Помилка входу: {error}",
-    "@loginError": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "dontHaveAnAccountSignUp": "Немає акаунта? Зареєструватися",
-    "myIdentity": "Моя особа",
-    "scanToAddMe": "Скануйте, щоб додати мене",
-    "shareProfileLink": "Поділитися профілем",
-    "addMeOnCrypt": "Додайте мене в CRYPT!\n\n{link}",
-    "@addMeOnCrypt": {
-        "placeholders": {
-            "link": {
-                "type": "String"
-            }
-        }
-    },
-    "scanQr": "Сканувати QR",
-    "invalidCryptQrFormat": "Недійсний QR-код CRYPT.",
-    "userScanned": "Користувача відскановано!",
-    "addingUser": "Додавання {username}...",
-    "@addingUser": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "defaultUser": "Користувач",
-    "createAccount": "Створити акаунт",
-    "keepPasswordSecureHint": "Зберігайте його в безпеці. Пароль не можна змінити.",
-    "pleaseFillInAllFields": "Заповніть усі поля",
-    "usernameExceedsLimit": "Ім'я користувача: максимум 20 символів",
-    "invalidUsernameCharacters": "Використовуйте лише літери, цифри, _ або -.",
-    "weakPasswordNotice": "Використовуйте 8+ символів, одну цифру та одну велику літеру.",
-    "unableToGenerateUniqueUsername": "Не вдалося створити унікальне ім'я користувача.",
-    "accountCreated": "Акаунт створено",
-    "yourUsernameIs": "Ваше ім'я користувача:\n\n{username}",
-    "@yourUsernameIs": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "usernameTakenAssignedTag": "Ім'я користувача «{chosen}» уже зайняте.\n\nВаше ім'я користувача:\n\n{assigned}\n\nЗапам'ятайте його для входу.",
-    "@usernameTakenAssignedTag": {
-        "placeholders": {
-            "chosen": {
-                "type": "String"
-            },
-            "assigned": {
-                "type": "String"
-            }
-        }
-    },
-    "continueText": "Продовжити",
-    "failedToGenerateIdentity": "Не вдалося створити особу: {error}",
-    "@failedToGenerateIdentity": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "welcomeToCrypt": "Ласкаво просимо до CRYPT",
-    "signupDescription": "Створіть ім'я користувача та пароль для створення ключів P2P.",
-    "chooseAUsername": "Виберіть ім'я користувача",
-    "usernameHelperText": "Не використовуйте справжнє ім'я. Якщо ім'я зайняте, буде додано унікальний суфікс.",
-    "masterAuthenticationRequired": "Потрібна головна автентифікація",
-    "verify": "Перевірити",
-    "darkThemeMode": "Темний режим",
-    "secureConversations": "Захищені розмови",
-    "noActiveConversations": "Активних розмов не знайдено. Почніть розмову, щоб увімкнути блокування.",
-    "logout": "Вийти",
-    "wipeDeviceAndEscape": "ОЧИСТИТИ ПРИСТРІЙ",
-    "falsePassword": "Неправильний пароль",
-    "accessSuspendedTimer": "Доступ призупинено. Спробуйте ще раз через {time}.",
-    "@accessSuspendedTimer": {
-        "placeholders": {
-            "time": {
-                "type": "String"
-            }
-        }
-    },
-    "selectSecureLockMethod": "Вибрати спосіб блокування",
-    "selectSecureLockDescription": "Заблокувати за допомогою відбитка пальця або 4-значного PIN-коду?",
-    "fourDigitPin": "4-значний PIN",
-    "fingerprintUnlock": "Відбиток пальця 🔓",
-    "supportSoloDeveloper": "Підтримати розробника",
-    "maybeLater": "Можливо, пізніше",
-    "submitProof": "Надіслати підтвердження",
-    "couldNotOpenWallet": "Не вдалося відкрити гаманець. Скопіюйте код нижче.",
-    "proofSubmittedSnackbar": "Підтвердження надіслано. Ручна перевірка: 24–48 годин (крім вихідних).",
-    "@couldNotShareQrCode": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "@newContact": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "appName": "CRYPT",
-    "termsAndConditions": "Умови використання",
-    "settingsTermsAndConditions": "Умови використання",
-    "termsIntro": "CRYPT — це застосунок на ранній стадії для прямого спілкування людей. Ви відповідаєте за належне використання застосунку та безпеку даних свого облікового запису.",
-    "termsConnectivity": "CRYPT використовує онлайн-сервіси, щоб пристрої могли знаходити один одного та встановлювати з'єднання. Доступність і поведінка з'єднання можуть змінюватися в міру розвитку застосунку. Не покладайтеся на CRYPT як на єдиний засіб зв'язку.",
-    "termsAgreement": "Продовжуючи, ви підтверджуєте, що прочитали ці умови та погоджуєтеся користуватися CRYPT відповідно до них.",
-    "agreeTerms": "Я погоджуюся з умовами використання",
-    "agreeAndContinue": "Погодитися та продовжити",
-    "beforeYouStart": "Перед початком",
-    "connected": "З'єднано",
-    "connectFirstThenChat": "Спочатку з'єднайтеся, потім спілкуйтеся",
-    "betaIntro": "CRYPT — це рання бета-версія, тому робота застосунку може покращуватися в майбутніх версіях.",
-    "walkieTalkieExplanation": "CRYPT працює як рація: обидві людини мають бути онлайн і одночасно відкрити CRYPT, щоб встановити з'єднання.",
-    "howToUseCrypt": "Як користуватися CRYPT:\n1. Відскануйте CRYPT QR-код іншої людини.\n2. Обидва користувачі мають відкрити CRYPT і бути онлайн.\n3. Зачекайте, поки CRYPT встановить P2P-з'єднання.\n4. Дочекайтеся зникнення стану «Підключення...» і встановлення з'єднання.\n5. Після з'єднання можна почати спілкування.",
-    "messageStorageExplanation": "Ваші повідомлення мають передаватися безпосередньо між з'єднаними пристроями. CRYPT не зберігає чати на наших серверах. Сервер наразі допомагає зі з'єднанням і сигналізацією, але історія чатів на ньому не зберігається. Якщо інша людина офлайн, поточне P2P-з'єднання встановити неможливо.",
-    "settingsAndSupportExplanation": "Відкрийте налаштування, щоб налаштувати CRYPT. Незабаром з'явиться більше параметрів.\n\nХочете підтримати CRYPT? Опцію пожертви можна знайти в налаштуваннях.",
-    "saving": "Збереження...",
-    "continueToCrypt": "Продовжити до CRYPT",
-    "showSplashScreen": "Показувати заставку",
-    "retry": "Повторити",
-    "connectionFailed": "Не вдалося з'єднатися",
-    "connectionFailedDetails": "Не вдалося з'єднатися. Для з'єднання обидва пристрої мають бути онлайн із відкритим CRYPT.",
-    "gallery": "Галерея",
-    "alignQrCode": "ВИРІВНЯЙТЕ QR-КОД",
-    "scanFromGallery": "СКАНУВАТИ З ГАЛЕРЕЇ",
-    "couldNotScanImage": "Не вдалося просканувати зображення.",
-    "couldNotShareQrCode": "Не вдалося поділитися QR-кодом: {error}",
-    "newContact": "Новий контакт: {username}",
-    "publicEncryptionKeyMissing": "Відсутній ваш відкритий ключ шифрування.",
-    "contactEncryptionKeyMissing": "Відсутній ключ шифрування контакту.",
-    "localEncryptionKeyMissing": "Відсутній локальний ключ шифрування.",
-    "noQrCodeFound": "У цьому зображенні не знайдено QR-коду.",
-    "shareQrCode": "Поділитися QR-кодом",
-    "supportIntro": "привіт! 👋 Я окремий розробник, наполегливо працюю над CRYPT. У мене немає ні бюджету, ні корпоративного фінансування. Я повністю покладаюся на вашу чесність і співчуття, щоб продовжувати вдосконалювати додаток і гарантувати БЕЗ РЕКЛАМИ НАЗАВЖДИ.",
-    "chooseSupportAmount": "Виберіть свою ціну (проведіть пальцем, щоб підтримати):",
-    "poorGang": "Я бідна група 🥀✌️",
-    "launchOfferMinimum": "Мінімальна пропозиція запуску 🚀",
-    "buyMeCoffee": "Купи мені каву ☕",
-    "superSupporter": "Супер прихильник🔥",
-    "feature": "Особливість",
-    "freeTier": "Вільний рівень",
-    "premium": "Преміум",
-    "chatLocks": "Блокування чату",
-    "maxOneRoom": "Макс 1 кімната",
-    "unlimited": "Необмежений",
-    "biometrics": "Біометрія",
-    "disabled": "🚫 Вимкнено",
-    "supportWithSats": "Підтримка з {amount} сат (Фенікс)",
-    "boltOffer": "⚡ Платіжна пропозиція BOLT12 • Натисніть, щоб скопіювати",
-    "boltOfferCopied": "Пропозицію оплати BOLT12 скопійовано",
-    "tapToCopyBoltOffer": "Торкніться, щоб скопіювати платіжну пропозицію BOLT12",
-    "simpleInstructionsToUnlock": "📬 Прості інструкції для розблокування:",
-    "unlockInstructions": "1. Сплачуйте за допомогою Phoenix Wallet на Android (мінімум 7500 для розблокування — більше завжди цінується).\n2. Зробіть знімок екрана підтвердження успішної транзакції.\n3. Надішліть цей знімок екрана електронною поштою на jounaidnadirmed@gmail.com і повідомте мені своє унікальне ім’я користувача облікового запису: '{username}', щоб я знав, хто заплатив.\n4. Введіть що-небудь у поле нижче, щоб зберегти ваш запит на цьому пристрої:",
-    "supportRequestHint": "Введіть своє ім'я або інформацію про трансакцію тут...",
-    "@supportWithSats": {
-        "placeholders": {
-            "amount": {
-                "type": "String"
-            }
-        }
-    },
-    "@unlockInstructions": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "loadingChats": "Завантаження чатів...",
-    "noChatsYetTitle": "Чатів ще немає",
-    "noChatsYetHint": "Чат починається, коли ви скануєте QR-код CRYPT іншої особи. Відкрийте сторінку своєї особи, щоб поділитися своєю, щоб вони могли її сканувати.",
-    "scanQrToStartChat": "Відскануйте QR-код",
-    "noChatsMatchSearch": "Немає чатів, що відповідають вашому запиту",
-    "noChatsMatchSearchHint": "Спробуйте інше ім’я або очистіть пошук, щоб побачити кожен чат.",
-    "requestSentTitle": "Запит надіслано",
-    "requestSentBody": "Ваш запит надійшов до {username}. Будь ласка, зачекайте, поки вони це приймуть.",
-    "requestSentKeepOpen": "Чат відкривається, щойно вони приймуть. Тримайте CRYPT відкритим на цьому пристрої, щоб не пропустити його.",
-    "requestSentGotIt": "зрозумів",
-    "scanCouldNotReadCode": "Цей код не вдалося прочитати. Відскануйте QR-код CRYPT.",
-    "scanMissingTheirIdentity": "У цьому коді не вказано особу особи. Відскануйте код зі сторінки ідентифікації.",
-    "scanOwnIdentityMissing": "Ваш власний ключ шифрування відсутній. Вийдіть і знову ввійдіть, а потім повторіть сканування.",
-    "noLightningWalletFound": "Гаманця Lightning не знайдено. Встановіть його або скопіюйте адресу та вставте її в гаманець.",
-    "settingsSectionAppearance": "Зовнішній вигляд",
-    "settingsSectionPrivacy": "Конфіденційність і безпека",
-    "settingsSectionPremium": "Преміум",
-    "settingsSectionHelp": "Допомога та юридична",
-    "settingsSectionAdministration": "Адміністрація",
-    "settingsSectionAccount": "Обліковий запис",
-    "settingsProtectTitle": "Захистіть налаштування головним паролем",
-    "settingsProtectSubtitle": "Вимагати пароль для доступу до налаштувань",
-    "chatLockSetPinSubtitle": "Натисніть, щоб установити власний PIN-код для цього чату",
-    "premiumTileTitle": "Отримайте довічний Преміум",
-    "premiumActiveSubtitle": "Преміум увімкнено для вашого облікового запису",
-    "premiumPendingSubtitle": "Чекаємо, поки адміністратор перегляне ваш знімок екрана",
-    "premiumHowItWorks": "Як працює преміум",
-    "reportProblemTitle": "Повідомте про проблему",
-    "reportProblemSubtitle": "Помилки, зловживання або спам",
-    "adminAccessTitle": "Доступ адміністратора",
-    "adminAccessSubtitle": "Введіть код адміністратора, щоб відкрити панель",
-    "chatLockOwnCodeSubtitle": "{method} — власний код, тільки цей чат",
-    "premiumPayOnceSubtitle": "{amount} один раз за допомогою вашого гаманця Lightning, а потім надішліть знімок екрана",
-    "premiumPendingBody": "Ваш знімок екрана є. Адміністратор перевіряє його та вмикає преміум для вашого облікового запису {window}.",
-    "premiumHowItWorksBody": "1. Оплатити {amount} з {method}, або {wallet}.\n2. Скріншот підтвердження платежу.\n3. Надішліть його з Надіслати підтвердження платежу.\n4. Преміум включається і залишається на все життя.\n\nCRYPT створений приватним розробником, і це вся пропозиція: один платіж, без підписки.",
-    "reportIntro": "Розкажіть нам, що сталося. Якщо ви повідомляєте про іншу особу, додайте її ім’я користувача, щоб ми могли діяти з потрібним обліковим записом.",
-    "reportSent": "Звіт надіслано. дякую",
-    "reportSendFailed": "Не вдалося надіслати звіт.",
-    "reportTypeLabel": "Тип звіту",
-    "reportCategoryBug": "помилка",
-    "reportCategoryAbuse": "Зловживання",
-    "reportCategorySpam": "Спам",
-    "reportCategoryOther": "інше",
-    "reportUsernameLabel": "Їх ім'я користувача (необов'язково)",
-    "reportUsernameHint": "напр. хтось_ви_бажаєте_повідомити",
-    "reportDetailsLabel": "що сталося",
-    "reportScreenshotsLabel": "Скріншоти",
-    "reportAddScreenshot": "Додайте скріншот",
-    "reportSendButton": "Відправити звіт",
-    "reportPrivacyNote": "Звіти розглядаються адміністратором. Скріншоти зберігаються приватно та доступні лише модераторам.",
-    "premiumOfferSummary": "{amount} раз, {lifetime}.",
-    "premiumOfferBody": "Немає підписки та нічого для поновлення. Платити з {method}, надішліть знімок екрана підтвердження, і преміум увімкнеться в межах {window}.",
-    "premiumSoloNote": "CRYPT створений приватним розробником. Преміум – це те, що забезпечує без реклами та активне обслуговування.",
-    "premiumStepPay": "Платіть своїм гаманцем",
-    "premiumLightningAddressLabel": "Блискавична адреса",
-    "premiumOpenWallet": "Відкрити гаманець",
-    "premiumCopyAddress": "Скопіюйте адресу",
-    "premiumWorksWith": "Працює з Phoenix та будь-яким іншим гаманцем Lightning.",
-    "premiumStepScreenshot": "Надішліть свій скріншот",
-    "premiumScreenshotHint": "Зробіть знімок екрана підтвердження платежу у своєму гаманці Lightning і прикріпіть його нижче.",
-    "premiumAttachScreenshot": "Прикріпити скріншот",
-    "premiumReplaceScreenshot": "Замінити скріншот",
-    "premiumStepAmount": "Підтвердьте суму",
-    "premiumAmountLabel": "Сума, яку ви заплатили (USD)",
-    "premiumNoteLabel": "Примітка (необов'язково)",
-    "premiumSendProof": "Надішліть мій доказ",
-    "premiumAddressCopied": "Адресу Lightning скопійовано.",
-    "premiumAttachConfirmation": "Додайте знімок екрана підтвердження платежу.",
-    "premiumSendProofFailed": "Не вдалося надіслати підтвердження платежу.",
-    "premiumAmountHelper": "Мінімум {amount}.",
-    "premiumActivationNote": "Активація бере {window}.",
-    "premiumProofReceived": "Доказ отримано. Преміум увімкнено в межах {window}.",
-    "premiumTableFeature": "Особливість",
-    "premiumTableFree": "безкоштовно",
-    "premiumTablePremium": "Преміум",
-    "premiumTableEncrypted": "Зашифрований одноранговий обмін повідомленнями",
-    "premiumTableMessagesStay": "Повідомлення залишаються на ваших пристроях",
-    "premiumTableChatLocks": "Чати, заблоковані вашим власним PIN-кодом",
-    "premiumTableFingerprint": "Розблокуйте за допомогою відбитка пальця або обличчя",
-    "premiumTablePrice": "Ціна",
-    "premiumTableAccess": "Доступ",
-    "premiumTableIncluded": "В комплекті",
-    "premiumTableOneChat": "1 чат",
-    "premiumTableUnlimited": "Необмежений",
-    "premiumTableNotIncluded": "Не включено",
-    "premiumTableFreeValue": "безкоштовно",
-    "premiumTableWhileFree": "Поки додаток безкоштовний",
-    "premiumTableLifetime": "Довічно",
-    "premiumTableOnePayment": "Один платіж {amount}",
-    "premiumPaymentOneTime": "Один платіж {amount} а преміум – ваш на все життя. Немає підписки і нема чого поновлювати.",
-    "settingsSaveFailed": "Не вдалося зберегти це налаштування. Спробуйте знову.",
-    "settingsLockFailed": "Не вдалося заблокувати цей чат. Спробуйте знову.",
-    "settingsUnlockFailed": "Не вдалося розблокувати цей чат. Спробуйте знову.",
-    "pinSetTitle": "Встановіть PIN-код для {chat}",
-    "pinConfirmTitle": "Підтвердьте PIN-код для {chat}",
-    "pinSetHelper": "Відкриється цей PIN-код {chat} тільки. Кожен чат має власний PIN-код, який обираєте ви. Єдиного коду для програми немає.",
-    "pinMismatch": "PIN-коди не збігаються. Блокування не ввімкнено.",
-    "biometricNotSetUp": "На цьому пристрої не налаштовано розблокування відбитком пальця чи обличчям.",
-    "biometricVerifyFailed": "Не вдалося підтвердити, що це ви на цьому пристрої.",
-    "lightningAddressCopied": "Адресу Lightning скопійовано. Вставте його в гаманець, щоб заплатити.",
-    "accountSuspended": "Обліковий запис призупинено",
-    "premiumLifetimeAccess": "Довічний преміум-доступ",
-    "premiumActivationStep1": "платити {amount} від {method} на адресу Lightning вище.",
-    "premiumActivationStep2": "Зробіть знімок екрана підтвердження платежу та надішліть його як підтвердження платежу.",
-    "pinFourDigits": "Введіть рівно 4 цифри.",
-    "scanOwnCode": "Це ваш власний код. Відскануйте чужий код CRYPT, щоб почати з ним чат.",
-    "couldNotGenerateQrImage": "Не вдалося створити QR-зображення",
-    "conversationUpdateFailed": "Не вдалося оновити розмову. Спробуйте знову.",
-    "conversationCreationFailed": "Не вдалося створити розмову. Спробуйте знову.",
-    "accountSuspendedByAdmin": "Цей обліковий запис призупинено адміністратором.",
-    "conversationRequestFailedTitle": "Не вдалося підключитися",
-    "conversationRequestFailedOwnUsernameMissing": "У вашому обліковому записі немає імені користувача. Вийдіть і знову увійдіть, потім повторіть спробу.",
-    "conversationRequestFailedOwnIdentityMissing": "Відсутній ваш власний ключ шифрування. Вийдіть і знову увійдіть, потім повторіть спробу.",
-    "conversationRequestFailedIdMismatch": "Цей код не відповідає цьому з'єднанню. Відскануйте код ще раз зі сторінки ідентичності співрозмовника.",
-    "conversationRequestFailedSignaling": "Не вдалося зв'язатися із сервером, щоб прийняти цей запит. Перевірте з'єднання й повторіть спробу."
+  "@@locale": "uk",
+  "welcome": "Ласкаво просимо",
+  "login": "Увійти",
+  "signup": "Реєстрація",
+  "settings": "Налаштування",
+  "chats": "Чати",
+  "typeMessage": "Введіть повідомлення...",
+  "send": "Надіслати",
+  "p2p": "P2P",
+  "connecting": "Підключення...",
+  "connectingP2p": "Підключення до P2P...",
+  "p2pConnectionNotReady": "Pідключення P2P не готове.",
+  "searchLanguage": "Пошук мови...",
+  "language": "Мова",
+  "forceEscapeSignOutTitle": "ПРИМУСОВИЙ АВАРІЙНИЙ ВИХІД?",
+  "forceEscapeSignOutContent": "ПОПЕРЕДЖЕННЯ: Усі дані на пристрої буде стерто.",
+  "cancel": "Скасувати",
+  "wipeDevice": "Очистити пристрій",
+  "accountDestructionAlertTitle": "ВИДАЛЕННЯ АКАУНТА",
+  "accountDestructionWarning": "ПОПЕРЕДЖЕННЯ: Дані пристрою та віддалені повідомлення буде стерто.",
+  "accountDestructionCriticalNotice": "КРИТИЧНО: Неправильні коди заблокують систему. Використайте пароль акаунта або аварійний вихід.",
+  "verificationSecurityKey": "Ключ безпеки: {code}",
+  "@verificationSecurityKey": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "copyDigitsHint": "Скопіюйте 5 цифр вище",
+  "codeMismatchNotice": "Код не збігається. Введіть головний пароль або зачекайте 10 хвилин.",
+  "accountPasswordLabel": "Пароль акаунта",
+  "deleteEverythingPermanently": "ВИДАЛИТИ ВСЕ НАЗАВЖДИ",
+  "escapeAndPurgeDeviceData": "Вийти та очистити дані",
+  "addContact": "Додати контакт",
+  "addContactConfirmation": "Додати цей контакт?",
+  "noMessagesYet": "Повідомлень поки немає",
+  "addNewContact": "Новий контакт",
+  "usernameLabel": "Ім'я користувача",
+  "nicknameOptionalLabel": "Псевдонім (необов'язково)",
+  "add": "Додати",
+  "usernameCannotBeEmpty": "Ім'я користувача обов'язкове",
+  "contactAlreadyExists": "Контакт «{name}» уже існує.",
+  "@contactAlreadyExists": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userNotFoundOnRegistry": "Користувача «{name}» не знайдено. Спільний секрет недоступний.",
+  "@userNotFoundOnRegistry": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "successfullyAddedContact": "Контакт {name} додано!",
+  "@successfullyAddedContact": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contacts": "Контакти",
+  "noContactsYet": "Контактів поки немає",
+  "securityLockoutActive": "Блокування безпеки",
+  "tooManyAttemptsFrozen": "Забагато спроб. Доступ заблоковано на {minutes} хвилин.",
+  "@tooManyAttemptsFrozen": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "acknowledge": "Зрозуміло",
+  "accessBlocked": "Доступ заблоковано",
+  "accessSuspended": "5 невдалих спроб. Доступ призупинено на {minutes} хвилин.",
+  "@accessSuspended": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ok": "ОК",
+  "unlockSecureNode": "Розблокувати: {username}",
+  "@unlockSecureNode": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationMetricsRemaining": "Залишилося спроб: {count}",
+  "@verificationMetricsRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "secureKeyPasscode": "Код безпеки",
+  "warningHardwareLockout": "Увага: наступна помилка спричинить блокування безпеки.",
+  "abort": "Скасувати",
+  "authenticate": "Автентифікація",
+  "searchPipelinesHint": "Пошук захищених з'єднань...",
+  "zeroPipelinesDiscovered": "З'єднань не знайдено.",
+  "processingDecryption": "Розшифрування...",
+  "decrypting": "Розшифрування...",
+  "decryptionError": "[Помилка розшифрування]",
+  "cryptContainerSecure": "ЗАХИЩЕНИЙ КОНТЕЙНЕР CRYPT",
+  "connectAnAccount": "Підключити акаунт",
+  "username": "Ім'я користувача",
+  "password": "Пароль",
+  "enterMasterSecurityPassword": "Введіть головний пароль",
+  "pleaseFillAllFields": "Заповніть усі поля",
+  "wrongUsernameOrPassword": "Неправильне ім'я користувача або пароль",
+  "loginError": "Помилка входу: {error}",
+  "@loginError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dontHaveAnAccountSignUp": "Немає акаунта? Зареєструватися",
+  "myIdentity": "Моя особа",
+  "scanToAddMe": "Скануйте, щоб додати мене",
+  "shareProfileLink": "Поділитися профілем",
+  "addMeOnCrypt": "Додайте мене в CRYPT!\n\n{link}",
+  "@addMeOnCrypt": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "scanQr": "Сканувати QR",
+  "invalidCryptQrFormat": "Недійсний QR-код CRYPT.",
+  "userScanned": "Користувача відскановано!",
+  "addingUser": "Додавання {username}...",
+  "@addingUser": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultUser": "Користувач",
+  "createAccount": "Створити акаунт",
+  "keepPasswordSecureHint": "Зберігайте його в безпеці. Пароль не можна змінити.",
+  "pleaseFillInAllFields": "Заповніть усі поля",
+  "usernameExceedsLimit": "Ім'я користувача: максимум 20 символів",
+  "invalidUsernameCharacters": "Використовуйте лише літери, цифри, _ або -.",
+  "weakPasswordNotice": "Використовуйте 8+ символів, одну цифру та одну велику літеру.",
+  "unableToGenerateUniqueUsername": "Не вдалося створити унікальне ім'я користувача.",
+  "accountCreated": "Акаунт створено",
+  "yourUsernameIs": "Ваше ім'я користувача:\n\n{username}",
+  "@yourUsernameIs": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "usernameTakenAssignedTag": "Ім'я користувача «{chosen}» уже зайняте.\n\nВаше ім'я користувача:\n\n{assigned}\n\nЗапам'ятайте його для входу.",
+  "@usernameTakenAssignedTag": {
+    "placeholders": {
+      "chosen": {
+        "type": "String"
+      },
+      "assigned": {
+        "type": "String"
+      }
+    }
+  },
+  "continueText": "Продовжити",
+  "failedToGenerateIdentity": "Не вдалося створити особу: {error}",
+  "@failedToGenerateIdentity": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeToCrypt": "Ласкаво просимо до CRYPT",
+  "signupDescription": "Створіть ім'я користувача та пароль для створення ключів P2P.",
+  "chooseAUsername": "Виберіть ім'я користувача",
+  "usernameHelperText": "Не використовуйте справжнє ім'я. Якщо ім'я зайняте, буде додано унікальний суфікс.",
+  "masterAuthenticationRequired": "Потрібна головна автентифікація",
+  "verify": "Перевірити",
+  "darkThemeMode": "Темний режим",
+  "secureConversations": "Захищені розмови",
+  "noActiveConversations": "Активних розмов не знайдено. Почніть розмову, щоб увімкнути блокування.",
+  "logout": "Вийти",
+  "wipeDeviceAndEscape": "ОЧИСТИТИ ПРИСТРІЙ",
+  "falsePassword": "Неправильний пароль",
+  "accessSuspendedTimer": "Доступ призупинено. Спробуйте ще раз через {time}.",
+  "@accessSuspendedTimer": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "selectSecureLockMethod": "Вибрати спосіб блокування",
+  "selectSecureLockDescription": "Заблокувати за допомогою відбитка пальця або 4-значного PIN-коду?",
+  "fourDigitPin": "4-значний PIN",
+  "fingerprintUnlock": "Відбиток пальця 🔓",
+  "supportSoloDeveloper": "Підтримати розробника",
+  "maybeLater": "Можливо, пізніше",
+  "submitProof": "Надіслати підтвердження",
+  "couldNotOpenWallet": "Не вдалося відкрити гаманець. Скопіюйте код нижче.",
+  "proofSubmittedSnackbar": "Підтвердження надіслано. Ручна перевірка: 24–48 годин (крім вихідних).",
+  "@couldNotShareQrCode": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@newContact": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "appName": "CRYPT",
+  "termsAndConditions": "Умови використання",
+  "settingsTermsAndConditions": "Умови використання",
+  "termsIntro": "CRYPT — це застосунок на ранній стадії для прямого спілкування людей. Ви відповідаєте за належне використання застосунку та безпеку даних свого облікового запису.",
+  "termsConnectivity": "CRYPT використовує онлайн-сервіси, щоб пристрої могли знаходити один одного та встановлювати з'єднання. Доступність і поведінка з'єднання можуть змінюватися в міру розвитку застосунку. Не покладайтеся на CRYPT як на єдиний засіб зв'язку.",
+  "termsAgreement": "Продовжуючи, ви підтверджуєте, що прочитали ці умови та погоджуєтеся користуватися CRYPT відповідно до них.",
+  "agreeTerms": "Я погоджуюся з умовами використання",
+  "agreeAndContinue": "Погодитися та продовжити",
+  "beforeYouStart": "Перед початком",
+  "connected": "З'єднано",
+  "connectFirstThenChat": "Спочатку з'єднайтеся, потім спілкуйтеся",
+  "betaIntro": "CRYPT — це рання бета-версія, тому робота застосунку може покращуватися в майбутніх версіях.",
+  "walkieTalkieExplanation": "CRYPT працює як рація: обидві людини мають бути онлайн і одночасно відкрити CRYPT, щоб встановити з'єднання.",
+  "howToUseCrypt": "Як користуватися CRYPT:\n1. Відскануйте CRYPT QR-код іншої людини.\n2. Обидва користувачі мають відкрити CRYPT і бути онлайн.\n3. Зачекайте, поки CRYPT встановить P2P-з'єднання.\n4. Дочекайтеся зникнення стану «Підключення...» і встановлення з'єднання.\n5. Після з'єднання можна почати спілкування.",
+  "messageStorageExplanation": "Ваші повідомлення мають передаватися безпосередньо між з'єднаними пристроями. CRYPT не зберігає чати на наших серверах. Сервер наразі допомагає зі з'єднанням і сигналізацією, але історія чатів на ньому не зберігається. Якщо інша людина офлайн, поточне P2P-з'єднання встановити неможливо.",
+  "settingsAndSupportExplanation": "Відкрийте налаштування, щоб налаштувати CRYPT. Незабаром з'явиться більше параметрів.\n\nХочете підтримати CRYPT? Опцію пожертви можна знайти в налаштуваннях.",
+  "saving": "Збереження...",
+  "continueToCrypt": "Продовжити до CRYPT",
+  "showSplashScreen": "Показувати заставку",
+  "retry": "Повторити",
+  "connectionFailed": "Не вдалося з'єднатися",
+  "connectionFailedDetails": "Не вдалося з'єднатися. Для з'єднання обидва пристрої мають бути онлайн із відкритим CRYPT.",
+  "gallery": "Галерея",
+  "alignQrCode": "ВИРІВНЯЙТЕ QR-КОД",
+  "scanFromGallery": "СКАНУВАТИ З ГАЛЕРЕЇ",
+  "couldNotScanImage": "Не вдалося просканувати зображення.",
+  "couldNotShareQrCode": "Не вдалося поділитися QR-кодом: {error}",
+  "newContact": "Новий контакт: {username}",
+  "publicEncryptionKeyMissing": "Відсутній ваш відкритий ключ шифрування.",
+  "contactEncryptionKeyMissing": "Відсутній ключ шифрування контакту.",
+  "localEncryptionKeyMissing": "Відсутній локальний ключ шифрування.",
+  "noQrCodeFound": "У цьому зображенні не знайдено QR-коду.",
+  "shareQrCode": "Поділитися QR-кодом",
+  "supportIntro": "привіт! 👋 Я окремий розробник, наполегливо працюю над CRYPT. У мене немає ні бюджету, ні корпоративного фінансування. Я повністю покладаюся на вашу чесність і співчуття, щоб продовжувати вдосконалювати додаток і гарантувати БЕЗ РЕКЛАМИ НАЗАВЖДИ.",
+  "chooseSupportAmount": "Виберіть свою ціну (проведіть пальцем, щоб підтримати):",
+  "poorGang": "Я бідна група 🥀✌️",
+  "launchOfferMinimum": "Мінімальна пропозиція запуску 🚀",
+  "buyMeCoffee": "Купи мені каву ☕",
+  "superSupporter": "Супер прихильник🔥",
+  "feature": "Особливість",
+  "freeTier": "Вільний рівень",
+  "premium": "Преміум",
+  "chatLocks": "Блокування чату",
+  "maxOneRoom": "Макс 1 кімната",
+  "unlimited": "Необмежений",
+  "biometrics": "Біометрія",
+  "disabled": "🚫 Вимкнено",
+  "supportWithSats": "Підтримка з {amount} сат (Фенікс)",
+  "boltOffer": "⚡ Платіжна пропозиція BOLT12 • Натисніть, щоб скопіювати",
+  "boltOfferCopied": "Пропозицію оплати BOLT12 скопійовано",
+  "tapToCopyBoltOffer": "Торкніться, щоб скопіювати платіжну пропозицію BOLT12",
+  "simpleInstructionsToUnlock": "📬 Прості інструкції для розблокування:",
+  "unlockInstructions": "1. Сплачуйте за допомогою Phoenix Wallet на Android (мінімум 7500 для розблокування — більше завжди цінується).\n2. Зробіть знімок екрана підтвердження успішної транзакції.\n3. Надішліть цей знімок екрана електронною поштою на jounaidnadirmed@gmail.com і повідомте мені своє унікальне ім’я користувача облікового запису: '{username}', щоб я знав, хто заплатив.\n4. Введіть що-небудь у поле нижче, щоб зберегти ваш запит на цьому пристрої:",
+  "supportRequestHint": "Введіть своє ім'я або інформацію про трансакцію тут...",
+  "@supportWithSats": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@unlockInstructions": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "loadingChats": "Завантаження чатів...",
+  "noChatsYetTitle": "Чатів ще немає",
+  "noChatsYetHint": "Чат починається, коли ви скануєте QR-код CRYPT іншої особи. Відкрийте сторінку своєї особи, щоб поділитися своєю, щоб вони могли її сканувати.",
+  "scanQrToStartChat": "Відскануйте QR-код",
+  "noChatsMatchSearch": "Немає чатів, що відповідають вашому запиту",
+  "noChatsMatchSearchHint": "Спробуйте інше ім’я або очистіть пошук, щоб побачити кожен чат.",
+  "requestSentTitle": "Запит надіслано",
+  "requestSentBody": "Ваш запит надійшов до {username}. Будь ласка, зачекайте, поки вони це приймуть.",
+  "requestSentKeepOpen": "Чат відкривається, щойно вони приймуть. Тримайте CRYPT відкритим на цьому пристрої, щоб не пропустити його.",
+  "requestSentGotIt": "зрозумів",
+  "scanCouldNotReadCode": "Цей код не вдалося прочитати. Відскануйте QR-код CRYPT.",
+  "scanMissingTheirIdentity": "У цьому коді не вказано особу особи. Відскануйте код зі сторінки ідентифікації.",
+  "scanOwnIdentityMissing": "Ваш власний ключ шифрування відсутній. Вийдіть і знову ввійдіть, а потім повторіть сканування.",
+  "noLightningWalletFound": "Гаманця Lightning не знайдено. Встановіть його або скопіюйте адресу та вставте її в гаманець.",
+  "settingsSectionAppearance": "Зовнішній вигляд",
+  "settingsSectionPrivacy": "Конфіденційність і безпека",
+  "settingsSectionPremium": "Преміум",
+  "settingsSectionHelp": "Допомога та юридична",
+  "settingsSectionAdministration": "Адміністрація",
+  "settingsSectionAccount": "Обліковий запис",
+  "settingsProtectTitle": "Захистіть налаштування головним паролем",
+  "settingsProtectSubtitle": "Вимагати пароль для доступу до налаштувань",
+  "chatLockSetPinSubtitle": "Натисніть, щоб установити власний PIN-код для цього чату",
+  "premiumTileTitle": "Отримайте довічний Преміум",
+  "premiumActiveSubtitle": "Преміум увімкнено для вашого облікового запису",
+  "premiumPendingSubtitle": "Чекаємо, поки адміністратор перегляне ваш знімок екрана",
+  "premiumHowItWorks": "Як працює преміум",
+  "reportProblemTitle": "Повідомте про проблему",
+  "reportProblemSubtitle": "Помилки, зловживання або спам",
+  "adminAccessTitle": "Доступ адміністратора",
+  "adminAccessSubtitle": "Введіть код адміністратора, щоб відкрити панель",
+  "chatLockOwnCodeSubtitle": "{method} — власний код, тільки цей чат",
+  "premiumPayOnceSubtitle": "{amount} один раз за допомогою вашого гаманця Lightning, а потім надішліть знімок екрана",
+  "premiumPendingBody": "Ваш знімок екрана є. Адміністратор перевіряє його та вмикає преміум для вашого облікового запису {window}.",
+  "premiumHowItWorksBody": "1. Оплатити {amount} з {method}, або {wallet}.\n2. Скріншот підтвердження платежу.\n3. Надішліть його з Надіслати підтвердження платежу.\n4. Преміум включається і залишається на все життя.\n\nCRYPT створений приватним розробником, і це вся пропозиція: один платіж, без підписки.",
+  "reportIntro": "Розкажіть нам, що сталося. Якщо ви повідомляєте про іншу особу, додайте її ім’я користувача, щоб ми могли діяти з потрібним обліковим записом.",
+  "reportSent": "Звіт надіслано. дякую",
+  "reportSendFailed": "Не вдалося надіслати звіт.",
+  "reportTypeLabel": "Тип звіту",
+  "reportCategoryBug": "помилка",
+  "reportCategoryAbuse": "Зловживання",
+  "reportCategorySpam": "Спам",
+  "reportCategoryOther": "інше",
+  "reportUsernameLabel": "Їх ім'я користувача (необов'язково)",
+  "reportUsernameHint": "напр. хтось_ви_бажаєте_повідомити",
+  "reportDetailsLabel": "що сталося",
+  "reportScreenshotsLabel": "Скріншоти",
+  "reportAddScreenshot": "Додайте скріншот",
+  "reportSendButton": "Відправити звіт",
+  "reportPrivacyNote": "Звіти розглядаються адміністратором. Скріншоти зберігаються приватно та доступні лише модераторам.",
+  "premiumOfferSummary": "{amount} раз, {lifetime}.",
+  "premiumOfferBody": "Немає підписки та нічого для поновлення. Платити з {method}, надішліть знімок екрана підтвердження, і преміум увімкнеться в межах {window}.",
+  "premiumSoloNote": "CRYPT створений приватним розробником. Преміум – це те, що забезпечує без реклами та активне обслуговування.",
+  "premiumStepPay": "Платіть своїм гаманцем",
+  "premiumLightningAddressLabel": "Блискавична адреса",
+  "premiumOpenWallet": "Відкрити гаманець",
+  "premiumCopyAddress": "Скопіюйте адресу",
+  "premiumWorksWith": "Працює з Phoenix та будь-яким іншим гаманцем Lightning.",
+  "premiumStepScreenshot": "Надішліть свій скріншот",
+  "premiumScreenshotHint": "Зробіть знімок екрана підтвердження платежу у своєму гаманці Lightning і прикріпіть його нижче.",
+  "premiumAttachScreenshot": "Прикріпити скріншот",
+  "premiumReplaceScreenshot": "Замінити скріншот",
+  "premiumStepAmount": "Підтвердьте суму",
+  "premiumAmountLabel": "Сума, яку ви заплатили (USD)",
+  "premiumNoteLabel": "Примітка (необов'язково)",
+  "premiumSendProof": "Надішліть мій доказ",
+  "premiumAddressCopied": "Адресу Lightning скопійовано.",
+  "premiumAttachConfirmation": "Додайте знімок екрана підтвердження платежу.",
+  "premiumSendProofFailed": "Не вдалося надіслати підтвердження платежу.",
+  "premiumAmountHelper": "Мінімум {amount}.",
+  "premiumActivationNote": "Активація бере {window}.",
+  "premiumProofReceived": "Доказ отримано. Преміум увімкнено в межах {window}.",
+  "premiumTableFeature": "Особливість",
+  "premiumTableFree": "безкоштовно",
+  "premiumTablePremium": "Преміум",
+  "premiumTableEncrypted": "Зашифрований одноранговий обмін повідомленнями",
+  "premiumTableMessagesStay": "Повідомлення залишаються на ваших пристроях",
+  "premiumTableChatLocks": "Чати, заблоковані вашим власним PIN-кодом",
+  "premiumTableFingerprint": "Розблокуйте за допомогою відбитка пальця або обличчя",
+  "premiumTablePrice": "Ціна",
+  "premiumTableAccess": "Доступ",
+  "premiumTableIncluded": "В комплекті",
+  "premiumTableOneChat": "1 чат",
+  "premiumTableUnlimited": "Необмежений",
+  "premiumTableNotIncluded": "Не включено",
+  "premiumTableFreeValue": "безкоштовно",
+  "premiumTableWhileFree": "Поки додаток безкоштовний",
+  "premiumTableLifetime": "Довічно",
+  "premiumTableOnePayment": "Один платіж {amount}",
+  "premiumPaymentOneTime": "Один платіж {amount} а преміум – ваш на все життя. Немає підписки і нема чого поновлювати.",
+  "settingsSaveFailed": "Не вдалося зберегти це налаштування. Спробуйте знову.",
+  "settingsLockFailed": "Не вдалося заблокувати цей чат. Спробуйте знову.",
+  "settingsUnlockFailed": "Не вдалося розблокувати цей чат. Спробуйте знову.",
+  "pinSetTitle": "Встановіть PIN-код для {chat}",
+  "pinConfirmTitle": "Підтвердьте PIN-код для {chat}",
+  "pinSetHelper": "Відкриється цей PIN-код {chat} тільки. Кожен чат має власний PIN-код, який обираєте ви. Єдиного коду для програми немає.",
+  "pinMismatch": "PIN-коди не збігаються. Блокування не ввімкнено.",
+  "biometricNotSetUp": "На цьому пристрої не налаштовано розблокування відбитком пальця чи обличчям.",
+  "biometricVerifyFailed": "Не вдалося підтвердити, що це ви на цьому пристрої.",
+  "lightningAddressCopied": "Адресу Lightning скопійовано. Вставте його в гаманець, щоб заплатити.",
+  "accountSuspended": "Обліковий запис призупинено",
+  "premiumLifetimeAccess": "Довічний преміум-доступ",
+  "premiumActivationStep1": "платити {amount} від {method} на адресу Lightning вище.",
+  "premiumActivationStep2": "Зробіть знімок екрана підтвердження платежу та надішліть його як підтвердження платежу.",
+  "pinFourDigits": "Введіть рівно 4 цифри.",
+  "scanOwnCode": "Це ваш власний код. Відскануйте чужий код CRYPT, щоб почати з ним чат.",
+  "couldNotGenerateQrImage": "Не вдалося створити QR-зображення",
+  "conversationUpdateFailed": "Не вдалося оновити розмову. Спробуйте знову.",
+  "conversationCreationFailed": "Не вдалося створити розмову. Спробуйте знову.",
+  "accountSuspendedByAdmin": "Цей обліковий запис призупинено адміністратором.",
+  "conversationRequestFailedTitle": "Не вдалося підключитися",
+  "conversationRequestFailedOwnUsernameMissing": "У вашому обліковому записі немає імені користувача. Вийдіть і знову увійдіть, потім повторіть спробу.",
+  "conversationRequestFailedOwnIdentityMissing": "Відсутній ваш власний ключ шифрування. Вийдіть і знову увійдіть, потім повторіть спробу.",
+  "conversationRequestFailedIdMismatch": "Цей код не відповідає цьому з'єднанню. Відскануйте код ще раз зі сторінки ідентичності співрозмовника.",
+  "conversationRequestFailedSignaling": "Не вдалося зв'язатися із сервером, щоб прийняти цей запит. Перевірте з'єднання й повторіть спробу.",
+  "premiumYourLightningWallet": "ваш гаманець Lightning",
+  "premiumActivationWindow": "24-48 годин (крім вихідних)",
+  "premiumLockLimitMessage": "Ваш безкоштовний обліковий запис уже блокує один чат. Premium блокує кожен ваш чат і дозволяє відкривати кожен із них за допомогою відбитка пальця чи обличчя замість PIN-коду.",
+  "premiumPayWithWallet": "Сплатіть {amount} за допомогою гаманця",
+  "premiumTapToCopyAddress": "Торкніться, щоб скопіювати адресу Lightning",
+  "fingerprintPremiumNote": "Розблокування відбитком пальця є преміальною функцією. У будь-якому випадку встановлений вами код належить лише цьому одному чату.",
+  "thisChat": "цей чат",
+  "directP2pEncrypted": "Прямий P2P · наскрізне шифрування",
+  "directP2pStoppedAtStep": "Прямий P2P · зупинено на кроці {step}",
+  "directP2pStepOf": "Прямий P2P · крок {step} з {total}",
+  "handshakeStepIdentity": "Ідентичність",
+  "handshakeStepPeer": "Одноліток",
+  "handshakeStepOffer": "Пропозиція",
+  "handshakeStepAnswer": "Відповідь",
+  "handshakeStepIce": "ICE",
+  "handshakeStepSecure": "Безпечний",
+  "traceIdentityReady": "ідентичність готова",
+  "tracePeerReady": "однорангове підключення готове",
+  "traceChannelOpen": "КАНАЛ ДАНИХ ВІДКРИТО",
+  "traceOfferSent": "пропозиція надіслана на {username}",
+  "traceHandshakeFailed": "рукостискання не вдалося, відновлення",
+  "traceOfferReceived": "отримана пропозиція",
+  "traceAnswerSent": "відповідь надіслана",
+  "traceAnswerApplying": "відповідь отримана та застосовується",
+  "traceAnswerApplied": "відповідь застосована",
+  "traceCandidateReceived": "отримав кандидат",
+  "reportValidationTooShort": "Будь ласка, опишіть проблему щонайменше 10 символами.",
+  "reportValidationTooLong": "Опис не повинен перевищувати 4000 символів.",
+  "reportValidationInvalidUsername": "Це ім’я користувача містить заборонені символи.",
+  "reportValidationTooManyScreenshots": "Ви можете прикріпити не більше 4 скріншотів.",
+  "reportValidationEmpty": "Нема про що повідомляти.",
+  "proofValidationEmpty": "Нічого для подання.",
+  "proofValidationAmountMissing": "Введіть суму, яку ви заплатили.",
+  "proofValidationAmountBelowMin": "Мінімальний платіж становить 5 доларів США.",
+  "proofValidationAmountTooLarge": "Ця сума занадто велика.",
+  "proofValidationAmountInvalid": "Ця сума не є дійсним числом.",
+  "proofValidationMethodMissing": "Виберіть спосіб оплати.",
+  "proofValidationReferenceMissing": "Введіть посилання на транзакцію з квитанції.",
+  "proofValidationReferenceTooLong": "Це посилання занадто довге.",
+  "proofValidationNoteTooLong": "Будь ласка, тримайте примітку менше 500 символів.",
+  "chatLockBiometricFailed": "Цей чат заблоковано за допомогою розблокування відбитком пальця або обличчям, і ця перевірка не пройшла. Вимкніть блокування в налаштуваннях, якщо вам потрібно увійти без нього."
 }

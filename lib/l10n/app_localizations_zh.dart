@@ -923,4 +923,137 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get conversationRequestFailedSignaling => '无法连接服务器以接受此请求。请检查网络连接后重试。';
+
+  @override
+  String get premiumYourLightningWallet => '你的闪电钱包';
+
+  @override
+  String get premiumActivationWindow => '24-48小时（周末除外）';
+
+  @override
+  String get premiumLockLimitMessage =>
+      '您的免费帐户已锁定一次聊天。 Premium 会锁定您的每一次聊天，并让您使用指纹或脸部而不是 PIN 码打开每一次聊天。';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return '用钱包支付 $amount';
+  }
+
+  @override
+  String get premiumTapToCopyAddress => '点击复制闪电地址';
+
+  @override
+  String get fingerprintPremiumNote => '指纹解锁是一项高级功能。无论哪种方式，您设置的代码仅属于此一次聊天。';
+
+  @override
+  String get thisChat => '这次聊天';
+
+  @override
+  String get directP2pEncrypted => '直接P2P·端到端加密';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return '直接 P2P · 停在步骤 $step';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return '直接P2P·$total的步骤$step';
+  }
+
+  @override
+  String get handshakeStepIdentity => '身份';
+
+  @override
+  String get handshakeStepPeer => '同行';
+
+  @override
+  String get handshakeStepOffer => '优惠';
+
+  @override
+  String get handshakeStepAnswer => '回答';
+
+  @override
+  String get handshakeStepIce => 'ICE';
+
+  @override
+  String get handshakeStepSecure => '安全';
+
+  @override
+  String get traceIdentityReady => '身份准备就绪';
+
+  @override
+  String get tracePeerReady => '对等连接准备就绪';
+
+  @override
+  String get traceChannelOpen => '数据通道打开';
+
+  @override
+  String traceOfferSent(String username) {
+    return '报价已发送至 $username';
+  }
+
+  @override
+  String get traceHandshakeFailed => '握手失败，正在重建';
+
+  @override
+  String get traceOfferReceived => '收到报价';
+
+  @override
+  String get traceAnswerSent => '答复已发送';
+
+  @override
+  String get traceAnswerApplying => '已收到答复并正在应用';
+
+  @override
+  String get traceAnswerApplied => '答案已应用';
+
+  @override
+  String get traceCandidateReceived => '候选人收到';
+
+  @override
+  String get reportValidationTooShort => '请用至少 10 个字符描述问题。';
+
+  @override
+  String get reportValidationTooLong => '请将描述控制在 4000 个字符以内。';
+
+  @override
+  String get reportValidationInvalidUsername => '该用户名包含不允许的字符。';
+
+  @override
+  String get reportValidationTooManyScreenshots => '您最多可以附加 4 张屏幕截图。';
+
+  @override
+  String get reportValidationEmpty => '没什么可报告的。';
+
+  @override
+  String get proofValidationEmpty => '没有什么要提交的。';
+
+  @override
+  String get proofValidationAmountMissing => '输入您支付的金额。';
+
+  @override
+  String get proofValidationAmountBelowMin => '最低付款额为 5 美元。';
+
+  @override
+  String get proofValidationAmountTooLarge => '这个数额太大了。';
+
+  @override
+  String get proofValidationAmountInvalid => '该金额不是有效数字。';
+
+  @override
+  String get proofValidationMethodMissing => '选择您的付款方式。';
+
+  @override
+  String get proofValidationReferenceMissing => '输入收据中的交易参考。';
+
+  @override
+  String get proofValidationReferenceTooLong => '该参考文献太长了。';
+
+  @override
+  String get proofValidationNoteTooLong => '请将备注控制在 500 个字符以内。';
+
+  @override
+  String get chatLockBiometricFailed =>
+      '此聊天已使用您的指纹或面部解锁锁定，但检查未通过。如果您需要在没有锁的情况下进入，请在“设置”中关闭锁。';
 }

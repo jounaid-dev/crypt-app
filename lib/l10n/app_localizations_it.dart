@@ -621,7 +621,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsSectionPrivacy => 'Privacy e sicurezza';
 
   @override
-  String get settingsSectionPremium => 'Premium';
+  String get settingsSectionPremium => 'Premio';
 
   @override
   String get settingsSectionHelp => 'Aiuto e legale';
@@ -825,7 +825,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get premiumTableFree => 'Gratuito';
 
   @override
-  String get premiumTablePremium => 'Premium';
+  String get premiumTablePremium => 'Premio';
 
   @override
   String get premiumTableEncrypted =>
@@ -975,4 +975,150 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'Impossibile raggiungere il server per accettare questa richiesta. Controlla la connessione e riprova.';
+
+  @override
+  String get premiumYourLightningWallet => 'il tuo portafoglio Lightning';
+
+  @override
+  String get premiumActivationWindow => '24-48 ore (esclusi i fine settimana)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'Il tuo account gratuito blocca già una chat. Premium blocca tutte le chat che hai e consente a ciascuna di aprirsi con l\'impronta digitale o il volto invece che con un PIN.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'Paga $amount con il tuo portafoglio';
+  }
+
+  @override
+  String get premiumTapToCopyAddress =>
+      'Tocca per copiare l\'indirizzo Lightning';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'Lo sblocco tramite impronta digitale è una funzionalità premium. In ogni caso, il codice che imposti appartiene solo a questa chat.';
+
+  @override
+  String get thisChat => 'questa chiacchierata';
+
+  @override
+  String get directP2pEncrypted => 'P2P diretto · crittografato end-to-end';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'P2P diretto · interrotto al passaggio $step';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'P2P diretto · passaggio $step di $total';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'Identità';
+
+  @override
+  String get handshakeStepPeer => 'Pari';
+
+  @override
+  String get handshakeStepOffer => 'Offerta';
+
+  @override
+  String get handshakeStepAnswer => 'Rispondi';
+
+  @override
+  String get handshakeStepIce => 'GHIACCIO';
+
+  @override
+  String get handshakeStepSecure => 'Sicuro';
+
+  @override
+  String get traceIdentityReady => 'identità pronta';
+
+  @override
+  String get tracePeerReady => 'connessione peer pronta';
+
+  @override
+  String get traceChannelOpen => 'CANALE DATI APERTO';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'offerta inviata a $username';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'stretta di mano fallita, ricostruzione';
+
+  @override
+  String get traceOfferReceived => 'offerta ricevuta';
+
+  @override
+  String get traceAnswerSent => 'risposta inviata';
+
+  @override
+  String get traceAnswerApplying =>
+      'risposta ricevuta e in corso di applicazione';
+
+  @override
+  String get traceAnswerApplied => 'risposta applicata';
+
+  @override
+  String get traceCandidateReceived => 'candidato ricevuto';
+
+  @override
+  String get reportValidationTooShort =>
+      'Descrivi il problema in almeno 10 caratteri.';
+
+  @override
+  String get reportValidationTooLong =>
+      'Si prega di mantenere la descrizione sotto i 4000 caratteri.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'Quel nome utente contiene caratteri non consentiti.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'Puoi allegare al massimo 4 screenshot.';
+
+  @override
+  String get reportValidationEmpty => 'Niente da segnalare.';
+
+  @override
+  String get proofValidationEmpty => 'Niente da presentare.';
+
+  @override
+  String get proofValidationAmountMissing =>
+      'Inserisci l\'importo che hai pagato.';
+
+  @override
+  String get proofValidationAmountBelowMin =>
+      'Il pagamento minimo è di \$ 5 USD.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'Tale importo è troppo grande.';
+
+  @override
+  String get proofValidationAmountInvalid =>
+      'Tale importo non è un numero valido.';
+
+  @override
+  String get proofValidationMethodMissing => 'Scegli come hai pagato.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'Inserisci il riferimento della transazione dalla ricevuta.';
+
+  @override
+  String get proofValidationReferenceTooLong =>
+      'Questo riferimento è troppo lungo.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'Si prega di mantenere la nota sotto i 500 caratteri.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'Questa chat è bloccata con l\'impronta digitale o con lo sblocco facciale e il controllo non è stato superato. Disattiva il blocco nelle Impostazioni se devi entrare senza di esso.';
 }

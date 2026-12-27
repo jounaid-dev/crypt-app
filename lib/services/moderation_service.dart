@@ -51,31 +51,36 @@ class ModerationService {
 
     final reported = reportedUsername?.trim();
 
-    final paths = <String>[];
+    final paths = await Future.wait(
+      screenshots.map(
+        (bytes) => _upload(
+          bucket: screenshotBucket,
+          owner: me,
+          bytes: bytes,
+        ),
+      ),
+    );
 
-    for (final bytes in screenshots) {
-      paths.add(await _upload(
-        bucket: screenshotBucket,
-        owner: me,
-        bytes: bytes,
-        extension: 'png',
-      ));
+    try {
+      final response = await _supabase
+          .from('reports')
+          .insert({
+            'reporter_username': me,
+            'reported_username':
+                (reported == null || reported.isEmpty) ? null : reported,
+            'category': category.name,
+            'details': details.trim(),
+            'screenshots': paths,
+          })
+          .select()
+          .single();
+
+      return Report.fromJson(response);
+    } catch (_) {
+      // Do not leave orphaned screenshots behind when the report insert fails.
+      await _removeUploads(screenshotBucket, paths);
+      rethrow;
     }
-
-    final response = await _supabase
-        .from('reports')
-        .insert({
-          'reporter_username': me,
-          'reported_username':
-              (reported == null || reported.isEmpty) ? null : reported,
-          'category': category.name,
-          'details': details.trim(),
-          'screenshots': paths,
-        })
-        .select()
-        .single();
-
-    return Report.fromJson(response);
   }
 
   /// Submits proof of a premium payment for manual review.
@@ -114,23 +119,27 @@ class ModerationService {
       bucket: paymentProofBucket,
       owner: me,
       bytes: proofImage,
-      extension: 'png',
     );
 
-    final response = await _supabase
-        .from('payment_proofs')
-        .insert({
-          'username': me,
-          'amount': amount,
-          'method': method.trim(),
-          'reference': reference.trim(),
-          'note': note?.trim(),
-          'proof_path': path,
-        })
-        .select()
-        .single();
+    try {
+      final response = await _supabase
+          .from('payment_proofs')
+          .insert({
+            'username': me,
+            'amount': amount,
+            'method': method.trim(),
+            'reference': reference.trim(),
+            'note': note?.trim(),
+            'proof_path': path,
+          })
+          .select()
+          .single();
 
-    return PaymentProof.fromJson(response);
+      return PaymentProof.fromJson(response);
+    } catch (_) {
+      await _removeUploads(paymentProofBucket, <String>[path]);
+      rethrow;
+    }
   }
 
   /// Uploads bytes into a private bucket under `<owner>/`.
@@ -138,20 +147,74 @@ class ModerationService {
     required String bucket,
     required String owner,
     required Uint8List bytes,
-    required String extension,
   }) async {
-    final path = '$owner/${_uuid.v4()}.$extension';
+    final ({String extension, String contentType}) type = _detectImageType(bytes);
+
+    final path = '$owner/${_uuid.v4()}.${type.extension}';
 
     await _supabase.storage.from(bucket).uploadBinary(
           path,
           bytes,
-          fileOptions: const FileOptions(
+          fileOptions: FileOptions(
             upsert: false,
-            contentType: 'image/png',
+            contentType: type.contentType,
           ),
         );
 
     return path;
+  }
+
+  /// Detects the real image type from its first bytes.
+  ///
+  /// image_picker returns JPEG or PNG depending on the device, and the old code
+  /// labelled every file as PNG. That mismatch made some viewers refuse the
+  /// file even though the bytes were fine.
+  ({String extension, String contentType}) _detectImageType(Uint8List bytes) {
+    if (bytes.length >= 8 &&
+        bytes[0] == 0x89 &&
+        bytes[1] == 0x50 &&
+        bytes[2] == 0x4E &&
+        bytes[3] == 0x47) {
+      return (extension: 'png', contentType: 'image/png');
+    }
+
+    if (bytes.length >= 3 &&
+        bytes[0] == 0xFF &&
+        bytes[1] == 0xD8 &&
+        bytes[2] == 0xFF) {
+      return (extension: 'jpg', contentType: 'image/jpeg');
+    }
+
+    if (bytes.length >= 6 &&
+        bytes[0] == 0x47 &&
+        bytes[1] == 0x49 &&
+        bytes[2] == 0x46) {
+      return (extension: 'gif', contentType: 'image/gif');
+    }
+
+    if (bytes.length >= 12 &&
+        bytes[0] == 0x52 &&
+        bytes[1] == 0x49 &&
+        bytes[2] == 0x46 &&
+        bytes[3] == 0x46 &&
+        bytes[8] == 0x57 &&
+        bytes[9] == 0x45 &&
+        bytes[10] == 0x42 &&
+        bytes[11] == 0x50) {
+      return (extension: 'webp', contentType: 'image/webp');
+    }
+
+    return (extension: 'png', contentType: 'image/png');
+  }
+
+  Future<void> _removeUploads(String bucket, List<String> paths) async {
+    if (paths.isEmpty) return;
+
+    try {
+      await _supabase.storage.from(bucket).remove(paths);
+    } catch (_) {
+      // Best effort cleanup only.
+    }
   }
 }
 

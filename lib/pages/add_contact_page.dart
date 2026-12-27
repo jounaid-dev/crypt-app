@@ -19,13 +19,14 @@ class AddContactPage extends StatelessWidget {
   });
 
   Future<void> addContact(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
     final accountService = AccountService();
     final myPublicEncryptionKey =
     await accountService.getPublicEncryptionKey();
 
     // 1. Guard Check first before performing any operations or ID generation
     if (myPublicEncryptionKey == null || myPublicEncryptionKey.isEmpty) {
-      throw Exception("My public encryption key is missing.");
+      throw Exception(l10n.publicEncryptionKeyMissing);
     }
 
     // 2. Generate symmetric ID
@@ -93,7 +94,16 @@ class AddContactPage extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: FilledButton(
-                onPressed: () => addContact(context),
+                onPressed: () async {
+                  try {
+                    await addContact(context);
+                  } catch (e) {
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(e.toString())),
+                    );
+                  }
+                },
                 child: Text(l10n.addContact),
               ),
             ),

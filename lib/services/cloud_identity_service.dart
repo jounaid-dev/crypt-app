@@ -10,7 +10,6 @@ class CloudIdentityService {
     required String publicSigningKey,
     required String encryptedIdentity,
     required String passwordSalt,
-    required String passwordHash,
   }) async {
     if (username.trim().isEmpty) {
       throw Exception("Username is required.");
@@ -20,8 +19,7 @@ class CloudIdentityService {
         publicKey.isEmpty ||
         publicSigningKey.isEmpty ||
         encryptedIdentity.isEmpty ||
-        passwordSalt.isEmpty ||
-        passwordHash.isEmpty) {
+        passwordSalt.isEmpty) {
       throw Exception("Incomplete identity backup.");
     }
 
@@ -50,7 +48,6 @@ class CloudIdentityService {
         'public_signing_key': publicSigningKey,
         'encrypted_identity': encryptedIdentity,
         'password_salt': passwordSalt,
-        'password_hash': passwordHash,
         'auth_user_id': authUserId,
       },
       onConflict: 'auth_user_id',
@@ -66,13 +63,15 @@ class CloudIdentityService {
       return false;
     }
 
-    final result = await _supabase
-        .from('users')
-        .select('username')
-        .eq('username', cleanUsername)
-        .maybeSingle();
+    // Runs as a SECURITY DEFINER RPC because direct reads of public.users are
+    // limited to the signed-in user's own row. It compares case-insensitively,
+    // because Supabase Auth lowercases the synthetic email address.
+    final result = await _supabase.rpc(
+      'username_exists',
+      params: {'check_username': cleanUsername},
+    );
 
-    return result != null;
+    return result == true;
   }
 
   /// Reads another account's public identity so this device can restore it.
@@ -90,13 +89,16 @@ class CloudIdentityService {
       return null;
     }
 
-    final response = await _supabase
-        .from('user_public_identity')
-        .select()
-        .eq('username', cleanUsername)
-        .maybeSingle();
+    // Only the signed-in owner can read their encrypted identity backup. The
+    // RPC filters on auth.uid(), so no username parameter is needed and no
+    // other account's data can be requested.
+    final response = await _supabase.rpc('get_my_identity');
 
-    return response;
+    if (response is List && response.isNotEmpty) {
+      return Map<String, dynamic>.from(response.first as Map);
+    }
+
+    return null;
   }
 
   Future<void> deleteUser(
@@ -108,9 +110,15 @@ class CloudIdentityService {
       throw Exception("Username is required.");
     }
 
+    final String? authUserId = _supabase.auth.currentUser?.id;
+
+    if (authUserId == null) {
+      throw Exception("Not signed in.");
+    }
+
     await _supabase
         .from('users')
         .delete()
-        .eq('username', cleanUsername);
+        .eq('auth_user_id', authUserId);
   }
 }

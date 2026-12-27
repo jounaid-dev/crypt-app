@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/payment_proof.dart';
@@ -15,6 +17,10 @@ class AdminService {
   static final AdminService instance = AdminService._();
 
   final SupabaseClient _supabase = Supabase.instance.client;
+
+  /// Same project as main.dart. Kept here so a relative signed path can be
+  /// turned into the absolute URL Image.network needs.
+  static const String _projectUrl = 'https://zbfpuduadskgyjryxazo.supabase.co';
 
   /// True when the server says this account is an admin.
   Future<bool> isAdmin() async {
@@ -243,7 +249,37 @@ class AdminService {
       },
     );
 
-    return response.toString();
+    var value = response?.toString().trim() ?? '';
+
+    // Older database versions returned the whole JSON object as text.
+    if (value.startsWith('{')) {
+      try {
+        final decoded = jsonDecode(value);
+        if (decoded is Map) {
+          value = (decoded['signedURL'] ?? decoded['signedUrl'] ?? '')
+              .toString()
+              .trim();
+        }
+      } catch (_) {}
+    }
+
+    if (value.isEmpty) {
+      throw StateError('No signed URL was returned.');
+    }
+
+    if (value.startsWith('http://') || value.startsWith('https://')) {
+      return value;
+    }
+
+    if (!value.startsWith('/')) {
+      value = '/$value';
+    }
+
+    if (value.startsWith('/storage/v1/')) {
+      return '$_projectUrl$value';
+    }
+
+    return '$_projectUrl/storage/v1$value';
   }
 }
 

@@ -977,4 +977,147 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'Imeshindwa kufikia seva ili kukubali ombi hili. Angalia muunganisho wako na ujaribu tena.';
+
+  @override
+  String get premiumYourLightningWallet => 'mkoba wako wa Umeme';
+
+  @override
+  String get premiumActivationWindow => 'Saa 24-48 (bila kujumuisha wikendi)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'Akaunti yako isiyolipishwa tayari imefunga gumzo moja. Premium hufunga kila gumzo ulilo nalo, na huruhusu kila gumzo lifunguke kwa alama ya kidole au uso badala ya PIN.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'Lipa $amount na pochi yako';
+  }
+
+  @override
+  String get premiumTapToCopyAddress => 'Gusa ili kunakili anwani ya Umeme';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'Kufungua kwa alama za vidole ni kipengele kinacholipiwa. Vyovyote vile, msimbo ulioweka ni wa gumzo hili moja pekee.';
+
+  @override
+  String get thisChat => 'gumzo hili';
+
+  @override
+  String get directP2pEncrypted =>
+      'P2P ya moja kwa moja · imesimbwa kwa njia fiche kutoka mwanzo hadi mwisho';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'Direct P2P · ilisimama kwa hatua $step';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'P2P ya moja kwa moja · hatua ya $step ya $total';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'Utambulisho';
+
+  @override
+  String get handshakeStepPeer => 'Rika';
+
+  @override
+  String get handshakeStepOffer => 'Toa';
+
+  @override
+  String get handshakeStepAnswer => 'Jibu';
+
+  @override
+  String get handshakeStepIce => 'BARAFU';
+
+  @override
+  String get handshakeStepSecure => 'Salama';
+
+  @override
+  String get traceIdentityReady => 'utambulisho tayari';
+
+  @override
+  String get tracePeerReady => 'muunganisho wa rika tayari';
+
+  @override
+  String get traceChannelOpen => 'CHANNEL YA DATA FUNGUA';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'ofa imetumwa kwa $username';
+  }
+
+  @override
+  String get traceHandshakeFailed =>
+      'kushikana mikono kumeshindwa, kujenga upya';
+
+  @override
+  String get traceOfferReceived => 'toleo lililopokelewa';
+
+  @override
+  String get traceAnswerSent => 'jibu limetumwa';
+
+  @override
+  String get traceAnswerApplying => 'jibu limepokelewa na kutumiwa';
+
+  @override
+  String get traceAnswerApplied => 'jibu limetumika';
+
+  @override
+  String get traceCandidateReceived => 'mgombea kupokelewa';
+
+  @override
+  String get reportValidationTooShort =>
+      'Tafadhali eleza tatizo kwa angalau vibambo 10.';
+
+  @override
+  String get reportValidationTooLong =>
+      'Tafadhali weka maelezo chini ya vibambo 4000.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'Jina hilo la mtumiaji lina herufi ambazo haziruhusiwi.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'Unaweza kuambatisha angalau picha 4 za skrini.';
+
+  @override
+  String get reportValidationEmpty => 'Hakuna cha kuripoti.';
+
+  @override
+  String get proofValidationEmpty => 'Hakuna cha kuwasilisha.';
+
+  @override
+  String get proofValidationAmountMissing => 'Weka kiasi ulicholipa.';
+
+  @override
+  String get proofValidationAmountBelowMin =>
+      'Kiwango cha chini cha malipo ni \$5 USD.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'Kiasi hicho ni kikubwa mno.';
+
+  @override
+  String get proofValidationAmountInvalid => 'Kiasi hicho si nambari halali.';
+
+  @override
+  String get proofValidationMethodMissing => 'Chagua jinsi ulivyolipa.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'Weka rejeleo la muamala kutoka kwa risiti yako.';
+
+  @override
+  String get proofValidationReferenceTooLong => 'Rejeleo hilo ni refu sana.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'Tafadhali weka dokezo chini ya herufi 500.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'Gumzo hili limefungwa kwa alama ya kidole chako au kufungua kwa uso, na hundi hiyo haikupita. Zima kufuli katika Mipangilio ikiwa unahitaji kuingia bila hiyo.';
 }

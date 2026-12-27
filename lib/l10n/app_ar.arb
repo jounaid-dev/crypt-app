@@ -1,416 +1,457 @@
 {
-    "@@locale": "ar",
-    "appName": "CRYPT",
-    "welcome": "مرحبًا",
-    "login": "تسجيل الدخول",
-    "signup": "إنشاء حساب",
-    "settings": "الإعدادات",
-    "chats": "المحادثات",
-    "typeMessage": "اكتب رسالة...",
-    "send": "إرسال",
-    "p2p": "P2P",
-    "connecting": "جارٍ الاتصال...",
-    "connectingP2p": "جارٍ الاتصال بـ P2P...",
-    "p2pConnectionNotReady": "اتصال P2P غير جاهز.",
-    "searchLanguage": "البحث عن لغة...",
-    "language": "اللغة",
-    "forceEscapeSignOutTitle": "فرض تسجيل الخروج؟",
-    "forceEscapeSignOutContent": "تحذير: سيتم مسح جميع بيانات الجهاز.",
-    "cancel": "إلغاء",
-    "wipeDevice": "مسح الجهاز",
-    "accountDestructionAlertTitle": "حذف الحساب",
-    "accountDestructionWarning": "تحذير: سيتم مسح بيانات الجهاز والرسائل البعيدة.",
-    "accountDestructionCriticalNotice": "حرج: ستؤدي الرموز الخاطئة إلى قفل النظام. استخدم كلمة مرور الحساب أو الخروج الطارئ.",
-    "verificationSecurityKey": "مفتاح الأمان: {code}",
-    "@verificationSecurityKey": {
-        "placeholders": {
-            "code": {
-                "type": "String"
-            }
-        }
-    },
-    "copyDigitsHint": "انسخ الأرقام الخمسة",
-    "codeMismatchNotice": "الرمز غير متطابق. أدخل كلمة المرور الرئيسية أو انتظر 10 دقائق.",
-    "accountPasswordLabel": "كلمة مرور الحساب",
-    "deleteEverythingPermanently": "حذف كل شيء نهائيًا",
-    "escapeAndPurgeDeviceData": "الخروج ومسح البيانات",
-    "addContact": "إضافة جهة اتصال",
-    "addContactConfirmation": "إضافة جهة الاتصال هذه؟",
-    "noMessagesYet": "لا توجد رسائل بعد",
-    "addNewContact": "جهة اتصال جديدة",
-    "usernameLabel": "اسم المستخدم",
-    "nicknameOptionalLabel": "اسم مستعار (اختياري)",
-    "add": "إضافة",
-    "usernameCannotBeEmpty": "اسم المستخدم مطلوب",
-    "contactAlreadyExists": "جهة الاتصال '{name}' موجودة بالفعل.",
-    "@contactAlreadyExists": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "userNotFoundOnRegistry": "المستخدم '{name}' غير موجود. السر المشترك غير متاح.",
-    "@userNotFoundOnRegistry": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "successfullyAddedContact": "تمت إضافة {name}!",
-    "@successfullyAddedContact": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "contacts": "جهات الاتصال",
-    "noContactsYet": "لا توجد جهات اتصال بعد",
-    "securityLockoutActive": "قفل الأمان",
-    "tooManyAttemptsFrozen": "محاولات كثيرة جدًا. تم القفل لمدة {minutes} دقيقة.",
-    "@tooManyAttemptsFrozen": {
-        "placeholders": {
-            "minutes": {
-                "type": "int"
-            }
-        }
-    },
-    "acknowledge": "فهمت",
-    "accessBlocked": "الوصول محظور",
-    "accessSuspended": "5 محاولات فاشلة. تم تعليق الوصول لمدة {minutes} دقيقة.",
-    "@accessSuspended": {
-        "placeholders": {
-            "minutes": {
-                "type": "int"
-            }
-        }
-    },
-    "ok": "موافق",
-    "unlockSecureNode": "فتح القفل: {username}",
-    "@unlockSecureNode": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "verificationMetricsRemaining": "المحاولات المتبقية: {count}",
-    "@verificationMetricsRemaining": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "secureKeyPasscode": "رمز الأمان",
-    "warningHardwareLockout": "تحذير: سيؤدي الفشل التالي إلى قفل الأمان.",
-    "abort": "إلغاء",
-    "authenticate": "مصادقة",
-    "searchPipelinesHint": "البحث عن اتصالات آمنة...",
-    "zeroPipelinesDiscovered": "لم يتم العثور على اتصالات.",
-    "processingDecryption": "جارٍ فك التشفير...",
-    "decrypting": "جارٍ فك التشفير...",
-    "decryptionError": "[خطأ في فك التشفير]",
-    "cryptContainerSecure": "حاوية CRYPT آمنة",
-    "connectAnAccount": "ربط حساب",
-    "username": "اسم المستخدم",
-    "password": "كلمة المرور",
-    "enterMasterSecurityPassword": "أدخل كلمة المرور الرئيسية",
-    "pleaseFillAllFields": "املأ جميع الحقول",
-    "wrongUsernameOrPassword": "اسم المستخدم أو كلمة المرور غير صحيحة",
-    "loginError": "خطأ في تسجيل الدخول: {error}",
-    "@loginError": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "dontHaveAnAccountSignUp": "ليس لديك حساب؟ سجّل الآن",
-    "myIdentity": "هويتي",
-    "scanToAddMe": "امسح لإضافتي",
-    "shareProfileLink": "مشاركة الملف الشخصي",
-    "addMeOnCrypt": "أضفني على CRYPT!\n\n{link}",
-    "@addMeOnCrypt": {
-        "placeholders": {
-            "link": {
-                "type": "String"
-            }
-        }
-    },
-    "scanQr": "مسح QR",
-    "invalidCryptQrFormat": "رمز QR الخاص بـ CRYPT غير صالح.",
-    "userScanned": "تم مسح المستخدم!",
-    "addingUser": "جارٍ إضافة {username}...",
-    "@addingUser": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "defaultUser": "مستخدم",
-    "createAccount": "إنشاء حساب",
-    "keepPasswordSecureHint": "احتفظ به بأمان. لا يمكن تغيير كلمة المرور.",
-    "pleaseFillInAllFields": "املأ جميع الحقول",
-    "usernameExceedsLimit": "الحد الأقصى لاسم المستخدم: 20 حرفًا",
-    "invalidUsernameCharacters": "استخدم الأحرف والأرقام و _ أو - فقط.",
-    "weakPasswordNotice": "استخدم 8 أحرف أو أكثر، ورقمًا واحدًا وحرفًا كبيرًا واحدًا.",
-    "unableToGenerateUniqueUsername": "تعذر إنشاء اسم مستخدم فريد.",
-    "accountCreated": "تم إنشاء الحساب",
-    "yourUsernameIs": "اسم المستخدم الخاص بك:\n\n{username}",
-    "@yourUsernameIs": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "usernameTakenAssignedTag": "اسم المستخدم '{chosen}' مستخدم بالفعل.\n\nاسم المستخدم الخاص بك:\n\n{assigned}\n\nاحتفظ به لتسجيل الدخول.",
-    "@usernameTakenAssignedTag": {
-        "placeholders": {
-            "chosen": {
-                "type": "String"
-            },
-            "assigned": {
-                "type": "String"
-            }
-        }
-    },
-    "continueText": "متابعة",
-    "failedToGenerateIdentity": "فشل إنشاء الهوية: {error}",
-    "@failedToGenerateIdentity": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "welcomeToCrypt": "مرحبًا بك في CRYPT",
-    "signupDescription": "أنشئ اسم مستخدم وكلمة مرور لإنشاء مفاتيح P2P.",
-    "chooseAUsername": "اختر اسم مستخدم",
-    "usernameHelperText": "لا تستخدم اسمك الحقيقي. ستتم إضافة لاحقة إذا كان الاسم مستخدمًا.",
-    "masterAuthenticationRequired": "المصادقة الرئيسية",
-    "verify": "تحقق",
-    "darkThemeMode": "الوضع الداكن",
-    "secureConversations": "محادثات آمنة",
-    "noActiveConversations": "لا توجد محادثات نشطة. ابدأ محادثة لتفعيل الأقفال.",
-    "logout": "تسجيل الخروج",
-    "wipeDeviceAndEscape": "مسح الجهاز",
-    "falsePassword": "كلمة مرور خاطئة",
-    "accessSuspendedTimer": "تم تعليق الوصول. حاول مرة أخرى خلال {time}.",
-    "@accessSuspendedTimer": {
-        "placeholders": {
-            "time": {
-                "type": "String"
-            }
-        }
-    },
-    "selectSecureLockMethod": "اختيار طريقة القفل",
-    "selectSecureLockDescription": "القفل باستخدام بصمة الإصبع أو PIN من 4 أرقام؟",
-    "fourDigitPin": "PIN من 4 أرقام",
-    "fingerprintUnlock": "بصمة الإصبع 🔓",
-    "supportSoloDeveloper": "دعم المطور",
-    "maybeLater": "ربما لاحقًا",
-    "submitProof": "إرسال الإثبات",
-    "couldNotOpenWallet": "تعذر فتح المحفظة. انسخ الرمز أدناه.",
-    "proofSubmittedSnackbar": "تم إرسال الإثبات. المراجعة اليدوية: 24–48 ساعة (باستثناء عطلات نهاية الأسبوع).",
-    "termsAndConditions": "الشروط والأحكام",
-    "settingsTermsAndConditions": "الشروط والأحكام",
-    "termsIntro": "CRYPT هو تطبيق في مرحلة مبكرة لربط الأشخاص مباشرةً لإجراء المحادثات. أنت مسؤول عن استخدام التطبيق بشكل مناسب والحفاظ على بيانات اعتماد حسابك آمنة.",
-    "termsConnectivity": "يستخدم CRYPT الخدمات عبر الإنترنت لمساعدة الأجهزة على اكتشاف الاتصالات وإنشاءها. قد يتغير سلوك التوفر والاتصال مع تطور التطبيق. من فضلك لا تعتمد على CRYPT كوسيلة الاتصال الوحيدة لديك.",
-    "termsAgreement": "من خلال المتابعة، فإنك تؤكد أنك قرأت ووافقت على استخدام CRYPT بموجب هذه الشروط.",
-    "agreeTerms": "أوافق على الشروط والأحكام",
-    "agreeAndContinue": "وافق واستمر",
-    "beforeYouStart": "قبل أن تبدأ",
-    "connected": "متصل",
-    "connectFirstThenChat": "الاتصال أولا، ثم الدردشة",
-    "betaIntro": "CRYPT هو إصدار تجريبي مبكر، لذا قد تتحسن التجربة في الإصدارات المستقبلية.",
-    "walkieTalkieExplanation": "يعمل CRYPT مثل جهاز اتصال لاسلكي: يحتاج كلا الشخصين إلى الاتصال بالإنترنت وفتح CRYPT في نفس الوقت لتأسيس الاتصال.",
-    "howToUseCrypt": "كيفية استخدام كريبت:\n1. قم بمسح رمز CRYPT QR الخاص بالشخص الآخر.\n2. يحتاج كلا الشخصين إلى CRYPT مفتوحًا ومتصلًا بالإنترنت.\n3. انتظر حتى يقوم CRYPT بإنشاء اتصال P2P.\n4. انتظر حتى تختفي حالة \"الاتصال...\" ويتم إنشاء الاتصال.\n5. بمجرد الاتصال، يمكنك البدء في الدردشة.",
-    "messageStorageExplanation": "تم تصميم رسائلك للانتقال مباشرة بين الأجهزة المتصلة. لا يقوم CRYPT بتخزين رسائل الدردشة الخاصة بك على خوادمنا. يساعد الخادم حاليًا في الاتصال وإرسال الإشارات، ولا يتم تخزين سجل الدردشة على الخادم. إذا كان الشخص الآخر غير متصل بالإنترنت، فلا يمكن إنشاء اتصال P2P الحالي.",
-    "settingsAndSupportExplanation": "قم بزيارة الإعدادات لتخصيص تجربة CRYPT الخاصة بك. المزيد من خيارات التخصيص تأتي في وقت قريب.\n\nهل تريد دعم CRYPT؟ يمكنك العثور على خيار التبرع في الإعدادات.",
-    "saving": "توفير...",
-    "continueToCrypt": "المتابعة إلى التشفير",
-    "showSplashScreen": "إظهار شاشة البداية",
-    "retry": "أعد المحاولة",
-    "connectionFailed": "فشل الاتصال",
-    "connectionFailedDetails": "فشل الاتصال. يجب أن يكون كلا الجهازين متصلين بالإنترنت مع فتح CRYPT للاتصال.",
-    "gallery": "معرض",
-    "alignQrCode": "محاذاة رمز الاستجابة السريعة",
-    "scanFromGallery": "مسح من المعرض",
-    "couldNotScanImage": "تعذر مسح الصورة ضوئيًا.",
-    "couldNotShareQrCode": "تعذرت مشاركة رمز الاستجابة السريعة: {error}",
-    "newContact": "جهة اتصال جديدة: {username}",
-    "publicEncryptionKeyMissing": "مفتاح التشفير العام الخاص بك مفقود.",
-    "contactEncryptionKeyMissing": "مفتاح تشفير جهة الاتصال مفقود.",
-    "localEncryptionKeyMissing": "مفتاح التشفير المحلي مفقود.",
-    "noQrCodeFound": "لم يتم العثور على رمز QR في هذه الصورة.",
-    "shareQrCode": "مشاركة رمز الاستجابة السريعة",
-    "@couldNotShareQrCode": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "@newContact": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "supportIntro": "مرحبًا! أنا مطور مستقل أعمل بجد على CRYPT. لا أملك ميزانية أو تمويلًا مؤسسيًا، وأعتمد على صدقك وتعاطفك لتحسين التطبيق وضمان عدم وجود إعلانات أبدًا.",
-    "chooseSupportAmount": "اختر مبلغ الدعم:",
-    "poorGang": "أنا من مجموعة الفقراء 🥀✌️",
-    "launchOfferMinimum": "الحد الأدنى لعرض الإطلاق 🚀",
-    "buyMeCoffee": "اشترِ لي قهوة ☕",
-    "superSupporter": "داعِم مميز 🔥",
-    "feature": "الميزة",
-    "freeTier": "الخطة المجانية",
-    "premium": "مميزة",
-    "chatLocks": "أقفال الدردشة",
-    "maxOneRoom": "غرفة واحدة كحد أقصى",
-    "unlimited": "غير محدود",
-    "biometrics": "القياسات الحيوية",
-    "disabled": "معطل 🚫",
-    "supportWithSats": "ادعم بـ {amount} ساتوشي (Phoenix)",
-    "boltOffer": "عرض دفع BOLT12 ⚡ • اضغط للنسخ",
-    "boltOfferCopied": "تم نسخ عرض الدفع BOLT12",
-    "tapToCopyBoltOffer": "اضغط لنسخ عرض الدفع BOLT12",
-    "simpleInstructionsToUnlock": "تعليمات بسيطة لفتح القفل 📬:",
-    "unlockInstructions": "1. ادفع باستخدام Phoenix على أندرويد (الحد الأدنى 7,500).\n2. التقط صورة لتأكيد المعاملة الناجحة.\n3. أرسل الصورة إلى jounaidnadirmed@gmail.com واذكر اسم المستخدم '{username}'.\n4. اكتب أي شيء أدناه لحفظ طلبك على هذا الجهاز:",
-    "supportRequestHint": "اكتب اسمك أو معلومات المعاملة هنا...",
-    "@supportWithSats": {
-        "placeholders": {
-            "amount": {
-                "type": "String"
-            }
-        }
-    },
-    "@unlockInstructions": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "loadingChats": "جارٍ تحميل الدردشات...",
-    "noChatsYetTitle": "لا توجد محادثات بعد",
-    "noChatsYetHint": "تبدأ الدردشة عندما تقوم بمسح رمز CRYPT QR الخاص بالشخص الآخر. افتح صفحة هويتك لمشاركة هويتك حتى يتمكنوا من مسحها ضوئيًا.",
-    "scanQrToStartChat": "مسح رمز الاستجابة السريعة",
-    "noChatsMatchSearch": "لا توجد محادثات تطابق بحثك",
-    "noChatsMatchSearchHint": "جرب اسمًا مختلفًا، أو امسح البحث لرؤية كل محادثة.",
-    "requestSentTitle": "تم إرسال الطلب",
-    "requestSentBody": "طلبك ذهب إلى {username}. يرجى الانتظار حتى يقبلوها.",
-    "requestSentKeepOpen": "تفتح الدردشة بمجرد قبولها. أبقِ CRYPT مفتوحًا على هذا الجهاز حتى لا تفوتك.",
-    "requestSentGotIt": "حصلت عليه",
-    "scanCouldNotReadCode": "لا يمكن قراءة هذا الرمز. مسح رمز الاستجابة السريعة CRYPT.",
-    "scanMissingTheirIdentity": "هذا الرمز يفتقد هوية الشخص. قم بمسح الرمز ضوئيًا من صفحة هويته.",
-    "scanOwnIdentityMissing": "مفتاح التشفير الخاص بك مفقود. قم بتسجيل الخروج ثم تسجيل الدخول مرة أخرى، ثم قم بالمسح الضوئي مرة أخرى.",
-    "noLightningWalletFound": "لم يتم العثور على محفظة Lightning. قم بتثبيت واحد، أو انسخ العنوان والصقه في المحفظة.",
-    "settingsSectionAppearance": "المظهر",
-    "settingsSectionPrivacy": "الخصوصية والأمان",
-    "settingsSectionPremium": "Premium",
-    "settingsSectionHelp": "المساعدة والقانونية",
-    "settingsSectionAdministration": "الإدارة",
-    "settingsSectionAccount": "الحساب",
-    "settingsProtectTitle": "حماية الإعدادات بكلمة مرور رئيسية",
-    "settingsProtectSubtitle": "تتطلب كلمة المرور للوصول إلى الإعدادات",
-    "chatLockSetPinSubtitle": "انقر لتعيين رقم التعريف الشخصي (PIN) الخاص بك لهذه الدردشة",
-    "premiumTileTitle": "احصل على Premium مدى الحياة",
-    "premiumActiveSubtitle": "Premium قيد التشغيل لحسابك",
-    "premiumPendingSubtitle": "في انتظار قيام المشرف بمراجعة لقطة الشاشة الخاصة بك",
-    "premiumHowItWorks": "كيف يعمل Premium",
-    "reportProblemTitle": "الإبلاغ عن مشكلة",
-    "reportProblemSubtitle": "الأخطاء أو إساءة الاستخدام أو البريد العشوائي",
-    "adminAccessTitle": "وصول المشرف",
-    "adminAccessSubtitle": "أدخل رمز المشرف الخاص بك لفتح اللوحة",
-    "chatLockOwnCodeSubtitle": "{method} — الكود الخاص، هذه الدردشة فقط",
-    "premiumPayOnceSubtitle": "{amount} مرة واحدة باستخدام محفظة Lightning الخاصة بك، ثم أرسل لقطة شاشة",
-    "premiumPendingBody": "لقطة الشاشة الخاصة بك موجودة. يقوم المسؤول بفحصها وتشغيل الإصدار المميز لحسابك بداخلها {window}.",
-    "premiumHowItWorksBody": "1. الدفع {amount} مع {method}، أو {wallet}.\n2. قم بالتقاط صورة لتأكيد الدفع.\n3. أرسله من إرسال إثبات الدفع.\n4. يتم تفعيل الاشتراك المميز ويظل كذلك مدى الحياة.\n\nتم إنشاء CRYPT بواسطة مطور منفرد، وهذا هو العرض بأكمله: دفعة واحدة، بدون اشتراك.",
-    "reportIntro": "أخبرنا بما حدث. إذا كنت تقوم بالإبلاغ عن شخص آخر، فأضف اسم المستخدم الخاص به حتى نتمكن من التصرف بناءً على الحساب الصحيح.",
-    "reportSent": "تم إرسال التقرير. شكرًا لك.",
-    "reportSendFailed": "لا يمكن إرسال التقرير.",
-    "reportTypeLabel": "نوع التقرير",
-    "reportCategoryBug": "علة",
-    "reportCategoryAbuse": "إساءة",
-    "reportCategorySpam": "البريد العشوائي",
-    "reportCategoryOther": "أخرى",
-    "reportUsernameLabel": "اسم المستخدم الخاص بهم (اختياري)",
-    "reportUsernameHint": "على سبيل المثال شخص_تريد_الإبلاغ عنه",
-    "reportDetailsLabel": "ماذا حدث؟",
-    "reportScreenshotsLabel": "لقطات الشاشة",
-    "reportAddScreenshot": "إضافة لقطة شاشة",
-    "reportSendButton": "إرسال التقرير",
-    "reportPrivacyNote": "تتم مراجعة التقارير من قبل المسؤول. يتم تخزين لقطات الشاشة بشكل خاص وتكون مرئية فقط للمشرفين.",
-    "premiumOfferSummary": "{amount} مرة واحدة، {lifetime}.",
-    "premiumOfferBody": "لا يوجد اشتراك ولا شيء للتجديد. ادفع مع {method}، وأرسل لقطة شاشة للتأكيد، ويتم تشغيل الإصدار المميز من الداخل {window}.",
-    "premiumSoloNote": "تم إنشاء CRYPT بواسطة مطور منفرد. Premium هو ما يبقيه خاليًا من الإعلانات ويتم صيانته بشكل نشط.",
-    "premiumStepPay": "ادفع باستخدام محفظتك",
-    "premiumLightningAddressLabel": "عنوان Lightning",
-    "premiumOpenWallet": "افتح المحفظة",
-    "premiumCopyAddress": "انسخ العنوان",
-    "premiumWorksWith": "تعمل مع Phoenix وأي محفظة Lightning أخرى.",
-    "premiumStepScreenshot": "أرسل لقطة الشاشة الخاصة بك",
-    "premiumScreenshotHint": "التقط لقطة شاشة لتأكيد الدفع في محفظة Lightning الخاصة بك وأرفقها أدناه.",
-    "premiumAttachScreenshot": "إرفاق لقطة الشاشة",
-    "premiumReplaceScreenshot": "استبدال لقطة الشاشة",
-    "premiumStepAmount": "تأكيد المبلغ",
-    "premiumAmountLabel": "المبلغ الذي دفعته (بالدولار الأمريكي)",
-    "premiumNoteLabel": "ملاحظة (اختياري)",
-    "premiumSendProof": "أرسل إثباتي",
-    "premiumAddressCopied": "تم نسخ عنوان Lightning.",
-    "premiumAttachConfirmation": "أرفق لقطة شاشة لتأكيد الدفع الخاص بك.",
-    "premiumSendProofFailed": "لا يمكن إرسال إثبات الدفع.",
-    "premiumAmountHelper": "الحد الأدنى {amount}.",
-    "premiumActivationNote": "يستغرق التنشيط {window}.",
-    "premiumProofReceived": "تم استلام الدليل. يتم تشغيل Premium في الداخل {window}.",
-    "premiumTableFeature": "ميزة",
-    "premiumTableFree": "مجاني",
-    "premiumTablePremium": "Premium",
-    "premiumTableEncrypted": "رسائل مشفرة من نظير إلى نظير",
-    "premiumTableMessagesStay": "تبقى الرسائل على أجهزتك",
-    "premiumTableChatLocks": "الدردشات مقفلة برقم التعريف الشخصي (PIN) الخاص بك",
-    "premiumTableFingerprint": "فتح القفل ببصمة الإصبع أو الوجه",
-    "premiumTablePrice": "السعر",
-    "premiumTableAccess": "الوصول",
-    "premiumTableIncluded": "متضمنة",
-    "premiumTableOneChat": "1 دردشة",
-    "premiumTableUnlimited": "غير محدود",
-    "premiumTableNotIncluded": "غير متضمنة",
-    "premiumTableFreeValue": "مجاني",
-    "premiumTableWhileFree": "بينما التطبيق مجاني",
-    "premiumTableLifetime": "مدى الحياة",
-    "premiumTableOnePayment": "دفعة واحدة من {amount}",
-    "premiumPaymentOneTime": "دفعة واحدة من {amount} وPremium لك مدى الحياة. لا يوجد اشتراك ولا يوجد شيء للتجديد.",
-    "settingsSaveFailed": "تعذر حفظ هذا الإعداد. حاول ثانية.",
-    "settingsLockFailed": "لا يمكن قفل هذه الدردشة. حاول ثانية.",
-    "settingsUnlockFailed": "لا يمكن فتح هذه الدردشة. حاول ثانية.",
-    "pinSetTitle": "قم بتعيين رقم تعريف شخصي لـ {chat}",
-    "pinConfirmTitle": "قم بتأكيد رقم التعريف الشخصي لـ {chat}",
-    "pinSetHelper": "يتم فتح رقم التعريف الشخصي هذا {chat} فقط. تحتوي كل محادثة على رقم التعريف الشخصي (PIN) الخاص بها الذي تختاره أنت. لا يوجد كود واحد للتطبيق.",
-    "pinMismatch": "أرقام التعريف الشخصية غير متطابقة. القفل غير ممكّن.",
-    "biometricNotSetUp": "لم يتم إعداد بصمة الإصبع أو فتح القفل بالوجه على هذا الجهاز.",
-    "biometricVerifyFailed": "تعذر التحقق من هويتك على هذا الجهاز.",
-    "lightningAddressCopied": "تم نسخ عنوان Lightning. الصقه في المحفظة للدفع.",
-    "accountSuspended": "تم تعليق الحساب",
-    "premiumLifetimeAccess": "الوصول المميز مدى الحياة",
-    "premiumActivationStep1": "يدفع {amount} من {method} إلى عنوان Lightning أعلاه.",
-    "premiumActivationStep2": "التقط لقطة شاشة لتأكيد الدفع وأرسلها كإثبات للدفع.",
-    "pinFourDigits": "أدخل 4 أرقام بالضبط.",
-    "scanOwnCode": "هذا هو الرمز الخاص بك. امسح رمز CRYPT الخاص بشخص آخر لبدء محادثة معه.",
-    "couldNotGenerateQrImage": "لا يمكن إنشاء صورة QR",
-    "conversationUpdateFailed": "فشل تحديث المحادثة. حاول ثانية.",
-    "conversationCreationFailed": "فشل إنشاء المحادثة. حاول ثانية.",
-    "accountSuspendedByAdmin": "لقد تم تعليق هذا الحساب من قبل المسؤول.",
-    "conversationRequestFailedTitle": "تعذّر الاتصال",
-    "conversationRequestFailedOwnUsernameMissing": "حسابك لا يحتوي على اسم مستخدم. سجّل الخروج ثم الدخول مرة أخرى، ثم حاول مجددًا.",
-    "conversationRequestFailedOwnIdentityMissing": "مفتاح التشفير الخاص بك مفقود. سجّل الخروج ثم الدخول مرة أخرى، ثم حاول مجددًا.",
-    "conversationRequestFailedIdMismatch": "هذا الرمز لا يطابق هذه المحادثة. امسح الرمز من صفحة هوية الطرف الآخر مرة أخرى.",
-    "conversationRequestFailedSignaling": "تعذّر الوصول إلى الخادم لقبول هذا الطلب. تحقّق من اتصالك وحاول مجددًا."
+  "@@locale": "ar",
+  "appName": "CRYPT",
+  "welcome": "مرحبًا",
+  "login": "تسجيل الدخول",
+  "signup": "إنشاء حساب",
+  "settings": "الإعدادات",
+  "chats": "المحادثات",
+  "typeMessage": "اكتب رسالة...",
+  "send": "إرسال",
+  "p2p": "P2P",
+  "connecting": "جارٍ الاتصال...",
+  "connectingP2p": "جارٍ الاتصال بـ P2P...",
+  "p2pConnectionNotReady": "اتصال P2P غير جاهز.",
+  "searchLanguage": "البحث عن لغة...",
+  "language": "اللغة",
+  "forceEscapeSignOutTitle": "فرض تسجيل الخروج؟",
+  "forceEscapeSignOutContent": "تحذير: سيتم مسح جميع بيانات الجهاز.",
+  "cancel": "إلغاء",
+  "wipeDevice": "مسح الجهاز",
+  "accountDestructionAlertTitle": "حذف الحساب",
+  "accountDestructionWarning": "تحذير: سيتم مسح بيانات الجهاز والرسائل البعيدة.",
+  "accountDestructionCriticalNotice": "حرج: ستؤدي الرموز الخاطئة إلى قفل النظام. استخدم كلمة مرور الحساب أو الخروج الطارئ.",
+  "verificationSecurityKey": "مفتاح الأمان: {code}",
+  "@verificationSecurityKey": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "copyDigitsHint": "انسخ الأرقام الخمسة",
+  "codeMismatchNotice": "الرمز غير متطابق. أدخل كلمة المرور الرئيسية أو انتظر 10 دقائق.",
+  "accountPasswordLabel": "كلمة مرور الحساب",
+  "deleteEverythingPermanently": "حذف كل شيء نهائيًا",
+  "escapeAndPurgeDeviceData": "الخروج ومسح البيانات",
+  "addContact": "إضافة جهة اتصال",
+  "addContactConfirmation": "إضافة جهة الاتصال هذه؟",
+  "noMessagesYet": "لا توجد رسائل بعد",
+  "addNewContact": "جهة اتصال جديدة",
+  "usernameLabel": "اسم المستخدم",
+  "nicknameOptionalLabel": "اسم مستعار (اختياري)",
+  "add": "إضافة",
+  "usernameCannotBeEmpty": "اسم المستخدم مطلوب",
+  "contactAlreadyExists": "جهة الاتصال '{name}' موجودة بالفعل.",
+  "@contactAlreadyExists": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userNotFoundOnRegistry": "المستخدم '{name}' غير موجود. السر المشترك غير متاح.",
+  "@userNotFoundOnRegistry": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "successfullyAddedContact": "تمت إضافة {name}!",
+  "@successfullyAddedContact": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contacts": "جهات الاتصال",
+  "noContactsYet": "لا توجد جهات اتصال بعد",
+  "securityLockoutActive": "قفل الأمان",
+  "tooManyAttemptsFrozen": "محاولات كثيرة جدًا. تم القفل لمدة {minutes} دقيقة.",
+  "@tooManyAttemptsFrozen": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "acknowledge": "فهمت",
+  "accessBlocked": "الوصول محظور",
+  "accessSuspended": "5 محاولات فاشلة. تم تعليق الوصول لمدة {minutes} دقيقة.",
+  "@accessSuspended": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ok": "موافق",
+  "unlockSecureNode": "فتح القفل: {username}",
+  "@unlockSecureNode": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationMetricsRemaining": "المحاولات المتبقية: {count}",
+  "@verificationMetricsRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "secureKeyPasscode": "رمز الأمان",
+  "warningHardwareLockout": "تحذير: سيؤدي الفشل التالي إلى قفل الأمان.",
+  "abort": "إلغاء",
+  "authenticate": "مصادقة",
+  "searchPipelinesHint": "البحث عن اتصالات آمنة...",
+  "zeroPipelinesDiscovered": "لم يتم العثور على اتصالات.",
+  "processingDecryption": "جارٍ فك التشفير...",
+  "decrypting": "جارٍ فك التشفير...",
+  "decryptionError": "[خطأ في فك التشفير]",
+  "cryptContainerSecure": "حاوية CRYPT آمنة",
+  "connectAnAccount": "ربط حساب",
+  "username": "اسم المستخدم",
+  "password": "كلمة المرور",
+  "enterMasterSecurityPassword": "أدخل كلمة المرور الرئيسية",
+  "pleaseFillAllFields": "املأ جميع الحقول",
+  "wrongUsernameOrPassword": "اسم المستخدم أو كلمة المرور غير صحيحة",
+  "loginError": "خطأ في تسجيل الدخول: {error}",
+  "@loginError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dontHaveAnAccountSignUp": "ليس لديك حساب؟ سجّل الآن",
+  "myIdentity": "هويتي",
+  "scanToAddMe": "امسح لإضافتي",
+  "shareProfileLink": "مشاركة الملف الشخصي",
+  "addMeOnCrypt": "أضفني على CRYPT!\n\n{link}",
+  "@addMeOnCrypt": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "scanQr": "مسح QR",
+  "invalidCryptQrFormat": "رمز QR الخاص بـ CRYPT غير صالح.",
+  "userScanned": "تم مسح المستخدم!",
+  "addingUser": "جارٍ إضافة {username}...",
+  "@addingUser": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultUser": "مستخدم",
+  "createAccount": "إنشاء حساب",
+  "keepPasswordSecureHint": "احتفظ به بأمان. لا يمكن تغيير كلمة المرور.",
+  "pleaseFillInAllFields": "املأ جميع الحقول",
+  "usernameExceedsLimit": "الحد الأقصى لاسم المستخدم: 20 حرفًا",
+  "invalidUsernameCharacters": "استخدم الأحرف والأرقام و _ أو - فقط.",
+  "weakPasswordNotice": "استخدم 8 أحرف أو أكثر، ورقمًا واحدًا وحرفًا كبيرًا واحدًا.",
+  "unableToGenerateUniqueUsername": "تعذر إنشاء اسم مستخدم فريد.",
+  "accountCreated": "تم إنشاء الحساب",
+  "yourUsernameIs": "اسم المستخدم الخاص بك:\n\n{username}",
+  "@yourUsernameIs": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "usernameTakenAssignedTag": "اسم المستخدم '{chosen}' مستخدم بالفعل.\n\nاسم المستخدم الخاص بك:\n\n{assigned}\n\nاحتفظ به لتسجيل الدخول.",
+  "@usernameTakenAssignedTag": {
+    "placeholders": {
+      "chosen": {
+        "type": "String"
+      },
+      "assigned": {
+        "type": "String"
+      }
+    }
+  },
+  "continueText": "متابعة",
+  "failedToGenerateIdentity": "فشل إنشاء الهوية: {error}",
+  "@failedToGenerateIdentity": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeToCrypt": "مرحبًا بك في CRYPT",
+  "signupDescription": "أنشئ اسم مستخدم وكلمة مرور لإنشاء مفاتيح P2P.",
+  "chooseAUsername": "اختر اسم مستخدم",
+  "usernameHelperText": "لا تستخدم اسمك الحقيقي. ستتم إضافة لاحقة إذا كان الاسم مستخدمًا.",
+  "masterAuthenticationRequired": "المصادقة الرئيسية",
+  "verify": "تحقق",
+  "darkThemeMode": "الوضع الداكن",
+  "secureConversations": "محادثات آمنة",
+  "noActiveConversations": "لا توجد محادثات نشطة. ابدأ محادثة لتفعيل الأقفال.",
+  "logout": "تسجيل الخروج",
+  "wipeDeviceAndEscape": "مسح الجهاز",
+  "falsePassword": "كلمة مرور خاطئة",
+  "accessSuspendedTimer": "تم تعليق الوصول. حاول مرة أخرى خلال {time}.",
+  "@accessSuspendedTimer": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "selectSecureLockMethod": "اختيار طريقة القفل",
+  "selectSecureLockDescription": "القفل باستخدام بصمة الإصبع أو PIN من 4 أرقام؟",
+  "fourDigitPin": "PIN من 4 أرقام",
+  "fingerprintUnlock": "بصمة الإصبع 🔓",
+  "supportSoloDeveloper": "دعم المطور",
+  "maybeLater": "ربما لاحقًا",
+  "submitProof": "إرسال الإثبات",
+  "couldNotOpenWallet": "تعذر فتح المحفظة. انسخ الرمز أدناه.",
+  "proofSubmittedSnackbar": "تم إرسال الإثبات. المراجعة اليدوية: 24–48 ساعة (باستثناء عطلات نهاية الأسبوع).",
+  "termsAndConditions": "الشروط والأحكام",
+  "settingsTermsAndConditions": "الشروط والأحكام",
+  "termsIntro": "CRYPT هو تطبيق في مرحلة مبكرة لربط الأشخاص مباشرةً لإجراء المحادثات. أنت مسؤول عن استخدام التطبيق بشكل مناسب والحفاظ على بيانات اعتماد حسابك آمنة.",
+  "termsConnectivity": "يستخدم CRYPT الخدمات عبر الإنترنت لمساعدة الأجهزة على اكتشاف الاتصالات وإنشاءها. قد يتغير سلوك التوفر والاتصال مع تطور التطبيق. من فضلك لا تعتمد على CRYPT كوسيلة الاتصال الوحيدة لديك.",
+  "termsAgreement": "من خلال المتابعة، فإنك تؤكد أنك قرأت ووافقت على استخدام CRYPT بموجب هذه الشروط.",
+  "agreeTerms": "أوافق على الشروط والأحكام",
+  "agreeAndContinue": "وافق واستمر",
+  "beforeYouStart": "قبل أن تبدأ",
+  "connected": "متصل",
+  "connectFirstThenChat": "الاتصال أولا، ثم الدردشة",
+  "betaIntro": "CRYPT هو إصدار تجريبي مبكر، لذا قد تتحسن التجربة في الإصدارات المستقبلية.",
+  "walkieTalkieExplanation": "يعمل CRYPT مثل جهاز اتصال لاسلكي: يحتاج كلا الشخصين إلى الاتصال بالإنترنت وفتح CRYPT في نفس الوقت لتأسيس الاتصال.",
+  "howToUseCrypt": "كيفية استخدام كريبت:\n1. قم بمسح رمز CRYPT QR الخاص بالشخص الآخر.\n2. يحتاج كلا الشخصين إلى CRYPT مفتوحًا ومتصلًا بالإنترنت.\n3. انتظر حتى يقوم CRYPT بإنشاء اتصال P2P.\n4. انتظر حتى تختفي حالة \"الاتصال...\" ويتم إنشاء الاتصال.\n5. بمجرد الاتصال، يمكنك البدء في الدردشة.",
+  "messageStorageExplanation": "تم تصميم رسائلك للانتقال مباشرة بين الأجهزة المتصلة. لا يقوم CRYPT بتخزين رسائل الدردشة الخاصة بك على خوادمنا. يساعد الخادم حاليًا في الاتصال وإرسال الإشارات، ولا يتم تخزين سجل الدردشة على الخادم. إذا كان الشخص الآخر غير متصل بالإنترنت، فلا يمكن إنشاء اتصال P2P الحالي.",
+  "settingsAndSupportExplanation": "قم بزيارة الإعدادات لتخصيص تجربة CRYPT الخاصة بك. المزيد من خيارات التخصيص تأتي في وقت قريب.\n\nهل تريد دعم CRYPT؟ يمكنك العثور على خيار التبرع في الإعدادات.",
+  "saving": "توفير...",
+  "continueToCrypt": "المتابعة إلى التشفير",
+  "showSplashScreen": "إظهار شاشة البداية",
+  "retry": "أعد المحاولة",
+  "connectionFailed": "فشل الاتصال",
+  "connectionFailedDetails": "فشل الاتصال. يجب أن يكون كلا الجهازين متصلين بالإنترنت مع فتح CRYPT للاتصال.",
+  "gallery": "معرض",
+  "alignQrCode": "محاذاة رمز الاستجابة السريعة",
+  "scanFromGallery": "مسح من المعرض",
+  "couldNotScanImage": "تعذر مسح الصورة ضوئيًا.",
+  "couldNotShareQrCode": "تعذرت مشاركة رمز الاستجابة السريعة: {error}",
+  "newContact": "جهة اتصال جديدة: {username}",
+  "publicEncryptionKeyMissing": "مفتاح التشفير العام الخاص بك مفقود.",
+  "contactEncryptionKeyMissing": "مفتاح تشفير جهة الاتصال مفقود.",
+  "localEncryptionKeyMissing": "مفتاح التشفير المحلي مفقود.",
+  "noQrCodeFound": "لم يتم العثور على رمز QR في هذه الصورة.",
+  "shareQrCode": "مشاركة رمز الاستجابة السريعة",
+  "@couldNotShareQrCode": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@newContact": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "supportIntro": "مرحبًا! أنا مطور مستقل أعمل بجد على CRYPT. لا أملك ميزانية أو تمويلًا مؤسسيًا، وأعتمد على صدقك وتعاطفك لتحسين التطبيق وضمان عدم وجود إعلانات أبدًا.",
+  "chooseSupportAmount": "اختر مبلغ الدعم:",
+  "poorGang": "أنا من مجموعة الفقراء 🥀✌️",
+  "launchOfferMinimum": "الحد الأدنى لعرض الإطلاق 🚀",
+  "buyMeCoffee": "اشترِ لي قهوة ☕",
+  "superSupporter": "داعِم مميز 🔥",
+  "feature": "الميزة",
+  "freeTier": "الخطة المجانية",
+  "premium": "مميزة",
+  "chatLocks": "أقفال الدردشة",
+  "maxOneRoom": "غرفة واحدة كحد أقصى",
+  "unlimited": "غير محدود",
+  "biometrics": "القياسات الحيوية",
+  "disabled": "معطل 🚫",
+  "supportWithSats": "ادعم بـ {amount} ساتوشي (Phoenix)",
+  "boltOffer": "عرض دفع BOLT12 ⚡ • اضغط للنسخ",
+  "boltOfferCopied": "تم نسخ عرض الدفع BOLT12",
+  "tapToCopyBoltOffer": "اضغط لنسخ عرض الدفع BOLT12",
+  "simpleInstructionsToUnlock": "تعليمات بسيطة لفتح القفل 📬:",
+  "unlockInstructions": "1. ادفع باستخدام Phoenix على أندرويد (الحد الأدنى 7,500).\n2. التقط صورة لتأكيد المعاملة الناجحة.\n3. أرسل الصورة إلى jounaidnadirmed@gmail.com واذكر اسم المستخدم '{username}'.\n4. اكتب أي شيء أدناه لحفظ طلبك على هذا الجهاز:",
+  "supportRequestHint": "اكتب اسمك أو معلومات المعاملة هنا...",
+  "@supportWithSats": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@unlockInstructions": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "loadingChats": "جارٍ تحميل الدردشات...",
+  "noChatsYetTitle": "لا توجد محادثات بعد",
+  "noChatsYetHint": "تبدأ الدردشة عندما تقوم بمسح رمز CRYPT QR الخاص بالشخص الآخر. افتح صفحة هويتك لمشاركة هويتك حتى يتمكنوا من مسحها ضوئيًا.",
+  "scanQrToStartChat": "مسح رمز الاستجابة السريعة",
+  "noChatsMatchSearch": "لا توجد محادثات تطابق بحثك",
+  "noChatsMatchSearchHint": "جرب اسمًا مختلفًا، أو امسح البحث لرؤية كل محادثة.",
+  "requestSentTitle": "تم إرسال الطلب",
+  "requestSentBody": "طلبك ذهب إلى {username}. يرجى الانتظار حتى يقبلوها.",
+  "requestSentKeepOpen": "تفتح الدردشة بمجرد قبولها. أبقِ CRYPT مفتوحًا على هذا الجهاز حتى لا تفوتك.",
+  "requestSentGotIt": "حصلت عليه",
+  "scanCouldNotReadCode": "لا يمكن قراءة هذا الرمز. مسح رمز الاستجابة السريعة CRYPT.",
+  "scanMissingTheirIdentity": "هذا الرمز يفتقد هوية الشخص. قم بمسح الرمز ضوئيًا من صفحة هويته.",
+  "scanOwnIdentityMissing": "مفتاح التشفير الخاص بك مفقود. قم بتسجيل الخروج ثم تسجيل الدخول مرة أخرى، ثم قم بالمسح الضوئي مرة أخرى.",
+  "noLightningWalletFound": "لم يتم العثور على محفظة Lightning. قم بتثبيت واحد، أو انسخ العنوان والصقه في المحفظة.",
+  "settingsSectionAppearance": "المظهر",
+  "settingsSectionPrivacy": "الخصوصية والأمان",
+  "settingsSectionPremium": "غالي",
+  "settingsSectionHelp": "المساعدة والقانونية",
+  "settingsSectionAdministration": "الإدارة",
+  "settingsSectionAccount": "الحساب",
+  "settingsProtectTitle": "حماية الإعدادات بكلمة مرور رئيسية",
+  "settingsProtectSubtitle": "تتطلب كلمة المرور للوصول إلى الإعدادات",
+  "chatLockSetPinSubtitle": "انقر لتعيين رقم التعريف الشخصي (PIN) الخاص بك لهذه الدردشة",
+  "premiumTileTitle": "احصل على Premium مدى الحياة",
+  "premiumActiveSubtitle": "Premium قيد التشغيل لحسابك",
+  "premiumPendingSubtitle": "في انتظار قيام المشرف بمراجعة لقطة الشاشة الخاصة بك",
+  "premiumHowItWorks": "كيف يعمل Premium",
+  "reportProblemTitle": "الإبلاغ عن مشكلة",
+  "reportProblemSubtitle": "الأخطاء أو إساءة الاستخدام أو البريد العشوائي",
+  "adminAccessTitle": "وصول المشرف",
+  "adminAccessSubtitle": "أدخل رمز المشرف الخاص بك لفتح اللوحة",
+  "chatLockOwnCodeSubtitle": "{method} — الكود الخاص، هذه الدردشة فقط",
+  "premiumPayOnceSubtitle": "{amount} مرة واحدة باستخدام محفظة Lightning الخاصة بك، ثم أرسل لقطة شاشة",
+  "premiumPendingBody": "لقطة الشاشة الخاصة بك موجودة. يقوم المسؤول بفحصها وتشغيل الإصدار المميز لحسابك بداخلها {window}.",
+  "premiumHowItWorksBody": "1. الدفع {amount} مع {method}، أو {wallet}.\n2. قم بالتقاط صورة لتأكيد الدفع.\n3. أرسله من إرسال إثبات الدفع.\n4. يتم تفعيل الاشتراك المميز ويظل كذلك مدى الحياة.\n\nتم إنشاء CRYPT بواسطة مطور منفرد، وهذا هو العرض بأكمله: دفعة واحدة، بدون اشتراك.",
+  "reportIntro": "أخبرنا بما حدث. إذا كنت تقوم بالإبلاغ عن شخص آخر، فأضف اسم المستخدم الخاص به حتى نتمكن من التصرف بناءً على الحساب الصحيح.",
+  "reportSent": "تم إرسال التقرير. شكرًا لك.",
+  "reportSendFailed": "لا يمكن إرسال التقرير.",
+  "reportTypeLabel": "نوع التقرير",
+  "reportCategoryBug": "علة",
+  "reportCategoryAbuse": "إساءة",
+  "reportCategorySpam": "البريد العشوائي",
+  "reportCategoryOther": "أخرى",
+  "reportUsernameLabel": "اسم المستخدم الخاص بهم (اختياري)",
+  "reportUsernameHint": "على سبيل المثال شخص_تريد_الإبلاغ عنه",
+  "reportDetailsLabel": "ماذا حدث؟",
+  "reportScreenshotsLabel": "لقطات الشاشة",
+  "reportAddScreenshot": "إضافة لقطة شاشة",
+  "reportSendButton": "إرسال التقرير",
+  "reportPrivacyNote": "تتم مراجعة التقارير من قبل المسؤول. يتم تخزين لقطات الشاشة بشكل خاص وتكون مرئية فقط للمشرفين.",
+  "premiumOfferSummary": "{amount} مرة واحدة، {lifetime}.",
+  "premiumOfferBody": "لا يوجد اشتراك ولا شيء للتجديد. ادفع مع {method}، وأرسل لقطة شاشة للتأكيد، ويتم تشغيل الإصدار المميز من الداخل {window}.",
+  "premiumSoloNote": "تم إنشاء CRYPT بواسطة مطور منفرد. Premium هو ما يبقيه خاليًا من الإعلانات ويتم صيانته بشكل نشط.",
+  "premiumStepPay": "ادفع باستخدام محفظتك",
+  "premiumLightningAddressLabel": "عنوان Lightning",
+  "premiumOpenWallet": "افتح المحفظة",
+  "premiumCopyAddress": "انسخ العنوان",
+  "premiumWorksWith": "تعمل مع Phoenix وأي محفظة Lightning أخرى.",
+  "premiumStepScreenshot": "أرسل لقطة الشاشة الخاصة بك",
+  "premiumScreenshotHint": "التقط لقطة شاشة لتأكيد الدفع في محفظة Lightning الخاصة بك وأرفقها أدناه.",
+  "premiumAttachScreenshot": "إرفاق لقطة الشاشة",
+  "premiumReplaceScreenshot": "استبدال لقطة الشاشة",
+  "premiumStepAmount": "تأكيد المبلغ",
+  "premiumAmountLabel": "المبلغ الذي دفعته (بالدولار الأمريكي)",
+  "premiumNoteLabel": "ملاحظة (اختياري)",
+  "premiumSendProof": "أرسل إثباتي",
+  "premiumAddressCopied": "تم نسخ عنوان Lightning.",
+  "premiumAttachConfirmation": "أرفق لقطة شاشة لتأكيد الدفع الخاص بك.",
+  "premiumSendProofFailed": "لا يمكن إرسال إثبات الدفع.",
+  "premiumAmountHelper": "الحد الأدنى {amount}.",
+  "premiumActivationNote": "يستغرق التنشيط {window}.",
+  "premiumProofReceived": "تم استلام الدليل. يتم تشغيل Premium في الداخل {window}.",
+  "premiumTableFeature": "ميزة",
+  "premiumTableFree": "مجاني",
+  "premiumTablePremium": "غالي",
+  "premiumTableEncrypted": "رسائل مشفرة من نظير إلى نظير",
+  "premiumTableMessagesStay": "تبقى الرسائل على أجهزتك",
+  "premiumTableChatLocks": "الدردشات مقفلة برقم التعريف الشخصي (PIN) الخاص بك",
+  "premiumTableFingerprint": "فتح القفل ببصمة الإصبع أو الوجه",
+  "premiumTablePrice": "السعر",
+  "premiumTableAccess": "الوصول",
+  "premiumTableIncluded": "متضمنة",
+  "premiumTableOneChat": "1 دردشة",
+  "premiumTableUnlimited": "غير محدود",
+  "premiumTableNotIncluded": "غير متضمنة",
+  "premiumTableFreeValue": "مجاني",
+  "premiumTableWhileFree": "بينما التطبيق مجاني",
+  "premiumTableLifetime": "مدى الحياة",
+  "premiumTableOnePayment": "دفعة واحدة من {amount}",
+  "premiumPaymentOneTime": "دفعة واحدة من {amount} وPremium لك مدى الحياة. لا يوجد اشتراك ولا يوجد شيء للتجديد.",
+  "settingsSaveFailed": "تعذر حفظ هذا الإعداد. حاول ثانية.",
+  "settingsLockFailed": "لا يمكن قفل هذه الدردشة. حاول ثانية.",
+  "settingsUnlockFailed": "لا يمكن فتح هذه الدردشة. حاول ثانية.",
+  "pinSetTitle": "قم بتعيين رقم تعريف شخصي لـ {chat}",
+  "pinConfirmTitle": "قم بتأكيد رقم التعريف الشخصي لـ {chat}",
+  "pinSetHelper": "يتم فتح رقم التعريف الشخصي هذا {chat} فقط. تحتوي كل محادثة على رقم التعريف الشخصي (PIN) الخاص بها الذي تختاره أنت. لا يوجد كود واحد للتطبيق.",
+  "pinMismatch": "أرقام التعريف الشخصية غير متطابقة. القفل غير ممكّن.",
+  "biometricNotSetUp": "لم يتم إعداد بصمة الإصبع أو فتح القفل بالوجه على هذا الجهاز.",
+  "biometricVerifyFailed": "تعذر التحقق من هويتك على هذا الجهاز.",
+  "lightningAddressCopied": "تم نسخ عنوان Lightning. الصقه في المحفظة للدفع.",
+  "accountSuspended": "تم تعليق الحساب",
+  "premiumLifetimeAccess": "الوصول المميز مدى الحياة",
+  "premiumActivationStep1": "يدفع {amount} من {method} إلى عنوان Lightning أعلاه.",
+  "premiumActivationStep2": "التقط لقطة شاشة لتأكيد الدفع وأرسلها كإثبات للدفع.",
+  "pinFourDigits": "أدخل 4 أرقام بالضبط.",
+  "scanOwnCode": "هذا هو الرمز الخاص بك. امسح رمز CRYPT الخاص بشخص آخر لبدء محادثة معه.",
+  "couldNotGenerateQrImage": "لا يمكن إنشاء صورة QR",
+  "conversationUpdateFailed": "فشل تحديث المحادثة. حاول ثانية.",
+  "conversationCreationFailed": "فشل إنشاء المحادثة. حاول ثانية.",
+  "accountSuspendedByAdmin": "لقد تم تعليق هذا الحساب من قبل المسؤول.",
+  "conversationRequestFailedTitle": "تعذّر الاتصال",
+  "conversationRequestFailedOwnUsernameMissing": "حسابك لا يحتوي على اسم مستخدم. سجّل الخروج ثم الدخول مرة أخرى، ثم حاول مجددًا.",
+  "conversationRequestFailedOwnIdentityMissing": "مفتاح التشفير الخاص بك مفقود. سجّل الخروج ثم الدخول مرة أخرى، ثم حاول مجددًا.",
+  "conversationRequestFailedIdMismatch": "هذا الرمز لا يطابق هذه المحادثة. امسح الرمز من صفحة هوية الطرف الآخر مرة أخرى.",
+  "conversationRequestFailedSignaling": "تعذّر الوصول إلى الخادم لقبول هذا الطلب. تحقّق من اتصالك وحاول مجددًا.",
+  "premiumYourLightningWallet": "محفظتك البرقية",
+  "premiumActivationWindow": "24-48 ساعة (باستثناء عطلات نهاية الأسبوع)",
+  "premiumLockLimitMessage": "حسابك المجاني يقفل بالفعل دردشة واحدة. يقوم Premium بقفل كل محادثة لديك، ويسمح بفتح كل محادثة باستخدام بصمة إصبعك أو وجهك بدلاً من رقم التعريف الشخصي.",
+  "premiumPayWithWallet": "ادفع {amount} باستخدام محفظتك",
+  "premiumTapToCopyAddress": "انقر لنسخ عنوان Lightning",
+  "fingerprintPremiumNote": "يعد فتح بصمة الإصبع ميزة متميزة. وفي كلتا الحالتين، فإن الرمز الذي قمت بتعيينه ينتمي إلى هذه الدردشة الواحدة فقط.",
+  "thisChat": "هذه الدردشة",
+  "directP2pEncrypted": "P2P المباشر · مشفر من طرف إلى طرف",
+  "directP2pStoppedAtStep": "Direct P2P · توقف عند الخطوة {step}",
+  "directP2pStepOf": "P2P المباشر · الخطوة {step} من {total}",
+  "handshakeStepIdentity": "الهوية",
+  "handshakeStepPeer": "الأقران",
+  "handshakeStepOffer": "العرض",
+  "handshakeStepAnswer": "الإجابة",
+  "handshakeStepIce": "الجليد",
+  "handshakeStepSecure": "آمن",
+  "traceIdentityReady": "الهوية جاهزة",
+  "tracePeerReady": "اتصال الأقران جاهز",
+  "traceChannelOpen": "قناة البيانات مفتوحة",
+  "traceOfferSent": "تم إرسال العرض إلى {username}",
+  "traceHandshakeFailed": "فشلت المصافحة، وإعادة البناء",
+  "traceOfferReceived": "تم استلام العرض",
+  "traceAnswerSent": "تم إرسال الإجابة",
+  "traceAnswerApplying": "تم استلام الإجابة ويتم تطبيقها",
+  "traceAnswerApplied": "تم تطبيق الإجابة",
+  "traceCandidateReceived": "حصل المرشح",
+  "reportValidationTooShort": "يرجى وصف المشكلة بما لا يقل عن 10 أحرف.",
+  "reportValidationTooLong": "يرجى الاحتفاظ بالوصف تحت 4000 حرف.",
+  "reportValidationInvalidUsername": "يحتوي اسم المستخدم هذا على أحرف غير مسموح بها.",
+  "reportValidationTooManyScreenshots": "يمكنك إرفاق 4 لقطات شاشة على الأكثر.",
+  "reportValidationEmpty": "لا شيء للإبلاغ عنه.",
+  "proofValidationEmpty": "لا شيء لتقديمه.",
+  "proofValidationAmountMissing": "أدخل المبلغ الذي دفعته.",
+  "proofValidationAmountBelowMin": "الحد الأدنى للدفع هو 5 دولارات أمريكية.",
+  "proofValidationAmountTooLarge": "وهذا المبلغ كبير جدًا.",
+  "proofValidationAmountInvalid": "هذا المبلغ ليس رقمًا صالحًا.",
+  "proofValidationMethodMissing": "اختر الطريقة التي دفعت بها.",
+  "proofValidationReferenceMissing": "أدخل مرجع المعاملة من إيصالك.",
+  "proofValidationReferenceTooLong": "هذا المرجع طويل جدًا.",
+  "proofValidationNoteTooLong": "يرجى إبقاء الملاحظة أقل من 500 حرف.",
+  "chatLockBiometricFailed": "تم قفل هذه الدردشة ببصمة إصبعك أو فتح القفل بالوجه، ولم ينجح هذا الفحص. قم بإيقاف تشغيل القفل في الإعدادات إذا كنت تريد الدخول بدونه."
 }

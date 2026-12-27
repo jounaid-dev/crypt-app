@@ -972,4 +972,147 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'Không thể kết nối tới máy chủ để chấp nhận yêu cầu này. Hãy kiểm tra kết nối và thử lại.';
+
+  @override
+  String get premiumYourLightningWallet => 'ví Lightning của bạn';
+
+  @override
+  String get premiumActivationWindow => '24-48 giờ (trừ cuối tuần)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'Tài khoản miễn phí của bạn đã khóa một cuộc trò chuyện. Premium khóa mọi cuộc trò chuyện mà bạn có và cho phép mỗi cuộc trò chuyện mở bằng dấu vân tay hoặc khuôn mặt của bạn thay vì mã PIN.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'Thanh toán $amount bằng ví của bạn';
+  }
+
+  @override
+  String get premiumTapToCopyAddress => 'Nhấn để sao chép địa chỉ Lightning';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'Mở khóa bằng vân tay là một tính năng cao cấp. Dù thế nào đi nữa, mã bạn đặt chỉ thuộc về một cuộc trò chuyện này.';
+
+  @override
+  String get thisChat => 'cuộc trò chuyện này';
+
+  @override
+  String get directP2pEncrypted => 'P2P trực tiếp · được mã hóa hai đầu';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'P2P trực tiếp · dừng ở bước $step';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'P2P trực tiếp · bước $step của $total';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'Danh tính';
+
+  @override
+  String get handshakeStepPeer => 'ngang hàng';
+
+  @override
+  String get handshakeStepOffer => 'ưu đãi';
+
+  @override
+  String get handshakeStepAnswer => 'Trả lời';
+
+  @override
+  String get handshakeStepIce => 'BĂNG';
+
+  @override
+  String get handshakeStepSecure => 'An toàn';
+
+  @override
+  String get traceIdentityReady => 'danh tính đã sẵn sàng';
+
+  @override
+  String get tracePeerReady => 'kết nối ngang hàng đã sẵn sàng';
+
+  @override
+  String get traceChannelOpen => 'MỞ KÊNH DỮ LIỆU';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'ưu đãi được gửi tới $username';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'bắt tay không thành công, xây dựng lại';
+
+  @override
+  String get traceOfferReceived => 'đề nghị nhận được';
+
+  @override
+  String get traceAnswerSent => 'câu trả lời đã được gửi';
+
+  @override
+  String get traceAnswerApplying =>
+      'câu trả lời đã nhận được và đang được áp dụng';
+
+  @override
+  String get traceAnswerApplied => 'câu trả lời được áp dụng';
+
+  @override
+  String get traceCandidateReceived => 'ứng viên nhận được';
+
+  @override
+  String get reportValidationTooShort =>
+      'Vui lòng mô tả vấn đề trong ít nhất 10 ký tự.';
+
+  @override
+  String get reportValidationTooLong => 'Vui lòng giữ mô tả dưới 4000 ký tự.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'Tên người dùng đó chứa các ký tự không được phép.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'Bạn có thể đính kèm tối đa 4 ảnh chụp màn hình.';
+
+  @override
+  String get reportValidationEmpty => 'Không có gì để báo cáo.';
+
+  @override
+  String get proofValidationEmpty => 'Không có gì để nộp.';
+
+  @override
+  String get proofValidationAmountMissing => 'Nhập số tiền bạn đã thanh toán.';
+
+  @override
+  String get proofValidationAmountBelowMin =>
+      'Khoản thanh toán tối thiểu là \$ 5 USD.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'Số tiền đó quá lớn.';
+
+  @override
+  String get proofValidationAmountInvalid =>
+      'Số tiền đó không phải là một con số hợp lệ.';
+
+  @override
+  String get proofValidationMethodMissing => 'Chọn cách bạn thanh toán.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'Nhập tham chiếu giao dịch từ biên nhận của bạn.';
+
+  @override
+  String get proofValidationReferenceTooLong =>
+      'Tài liệu tham khảo đó quá dài.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'Vui lòng giữ ghi chú dưới 500 ký tự.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'Cuộc trò chuyện này bị khóa bằng tính năng mở khóa bằng vân tay hoặc khuôn mặt của bạn và quá trình kiểm tra đó không thành công. Tắt khóa trong Cài đặt nếu bạn cần vào mà không cần khóa.';
 }

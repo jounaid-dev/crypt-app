@@ -5,7 +5,7 @@ class LanguageNames {
     "es": "Español", "de": "Deutsch", "pt": "Português", "zh": "中文 (简体)",
     "hi": "हिन्दी", "id": "Bahasa Indonesia", "ja": "日本語", "tr": "Türkçe",
     "vi": "Tiếng Việt", "it": "Italiano", "ko": "한국어", "pl": "Polski",
-    "uk": "Українська", "bn": "বাংলা", "pa": "ਪੰਜਾਬੀ", "mr": "മराठी",
+    "uk": "Українська", "bn": "বাংলা", "pa": "ਪੰਜਾਬੀ", "mr": "मराठी",
     "te": "తెలుగు", "ta": "தமிழ்", "fa": "فارسی", "ur": "اردو",
     "sw": "Kiswahili", "tl": "Filipino", "th": "ไทย", "ha": "Hausa",
     "nl": "Nederlands", "gu": "ગુજરાતી", "kn": "ಕನ್ನಡ", "ml": "മലയാളം",

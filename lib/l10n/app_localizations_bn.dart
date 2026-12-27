@@ -963,4 +963,147 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'এই অনুরোধ গ্রহণ করতে সার্ভারে পৌঁছানো যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
+
+  @override
+  String get premiumYourLightningWallet => 'আপনার বাজ মানিব্যাগ';
+
+  @override
+  String get premiumActivationWindow => '24-48 ঘন্টা (সাপ্তাহিক ছুটি বাদে)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'আপনার বিনামূল্যের অ্যাকাউন্ট ইতিমধ্যে একটি চ্যাট লক. প্রিমিয়াম আপনার প্রতিটি চ্যাট লক করে দেয় এবং প্রতিটিকে পিনের পরিবর্তে আপনার আঙুলের ছাপ বা মুখ দিয়ে খুলতে দেয়।';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'আপনার ওয়ালেট দিয়ে $amount প্রদান করুন';
+  }
+
+  @override
+  String get premiumTapToCopyAddress => 'লাইটনিং ঠিকানা কপি করতে আলতো চাপুন';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'ফিঙ্গারপ্রিন্ট আনলক একটি প্রিমিয়াম বৈশিষ্ট্য। যেভাবেই হোক, আপনার সেট করা কোড শুধুমাত্র এই একটি চ্যাটের অন্তর্গত।';
+
+  @override
+  String get thisChat => 'এই চ্যাট';
+
+  @override
+  String get directP2pEncrypted => 'ডাইরেক্ট P2P · এন্ড-টু-এন্ড এনক্রিপ্টেড';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'সরাসরি P2P · $step ধাপে থামে';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'সরাসরি P2P · $total এর $step ধাপ';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'পরিচয়';
+
+  @override
+  String get handshakeStepPeer => 'পিয়ার';
+
+  @override
+  String get handshakeStepOffer => 'অফার';
+
+  @override
+  String get handshakeStepAnswer => 'উত্তর';
+
+  @override
+  String get handshakeStepIce => 'আইসিই';
+
+  @override
+  String get handshakeStepSecure => 'নিরাপদ';
+
+  @override
+  String get traceIdentityReady => 'পরিচয় প্রস্তুত';
+
+  @override
+  String get tracePeerReady => 'পিয়ার সংযোগ প্রস্তুত';
+
+  @override
+  String get traceChannelOpen => 'ডাটা চ্যানেল ওপেন';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'অফার $username এ পাঠানো হয়েছে';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'হ্যান্ডশেক ব্যর্থ, পুনর্নির্মাণ';
+
+  @override
+  String get traceOfferReceived => 'অফার প্রাপ্ত';
+
+  @override
+  String get traceAnswerSent => 'উত্তর পাঠানো হয়েছে';
+
+  @override
+  String get traceAnswerApplying => 'উত্তর প্রাপ্ত এবং প্রয়োগ করা হচ্ছে';
+
+  @override
+  String get traceAnswerApplied => 'উত্তর প্রয়োগ করা হয়েছে';
+
+  @override
+  String get traceCandidateReceived => 'প্রার্থী প্রাপ্ত';
+
+  @override
+  String get reportValidationTooShort =>
+      'অন্তত 10টি অক্ষরে সমস্যাটি বর্ণনা করুন।';
+
+  @override
+  String get reportValidationTooLong =>
+      'অনুগ্রহ করে বর্ণনাটি 4000 অক্ষরের নিচে রাখুন।';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'সেই ব্যবহারকারীর নামটিতে এমন অক্ষর রয়েছে যা অনুমোদিত নয়৷';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'আপনি সর্বাধিক 4টি স্ক্রিনশট সংযুক্ত করতে পারেন৷';
+
+  @override
+  String get reportValidationEmpty => 'রিপোর্ট করার কিছুই নেই।';
+
+  @override
+  String get proofValidationEmpty => 'জমা দেওয়ার কিছু নেই।';
+
+  @override
+  String get proofValidationAmountMissing =>
+      'আপনি যে পরিমাণ অর্থ প্রদান করেছেন তা লিখুন।';
+
+  @override
+  String get proofValidationAmountBelowMin =>
+      'সর্বনিম্ন অর্থপ্রদান হল \$5 USD৷';
+
+  @override
+  String get proofValidationAmountTooLarge => 'সেই পরিমাণ অনেক বেশি।';
+
+  @override
+  String get proofValidationAmountInvalid => 'এই পরিমাণ একটি বৈধ সংখ্যা নয়.';
+
+  @override
+  String get proofValidationMethodMissing =>
+      'আপনি কীভাবে অর্থ প্রদান করেন তা চয়ন করুন।';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'আপনার রসিদ থেকে লেনদেনের রেফারেন্স লিখুন।';
+
+  @override
+  String get proofValidationReferenceTooLong => 'সেই রেফারেন্সটা অনেক লম্বা।';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'অনুগ্রহ করে নোটটি 500 অক্ষরের নিচে রাখুন।';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'এই চ্যাটটি আপনার আঙুলের ছাপ বা ফেস আনলক দিয়ে লক করা আছে এবং সেই চেকটি পাস হয়নি। আপনি যদি এটি ছাড়া প্রবেশ করতে চান তবে সেটিংসে লকটি বন্ধ করুন৷';
 }

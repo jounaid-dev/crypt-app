@@ -933,4 +933,138 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'このリクエストを承認するためにサーバーへ接続できませんでした。接続を確認してもう一度お試しください。';
+
+  @override
+  String get premiumYourLightningWallet => 'あなたのライトニングウォレット';
+
+  @override
+  String get premiumActivationWindow => '24～48時間（週末を除く）';
+
+  @override
+  String get premiumLockLimitMessage =>
+      '無料アカウントではすでに 1 つのチャットがロックされています。プレミアムでは、すべてのチャットがロックされ、PIN の代わりに指紋または顔で各チャットを開くことができます。';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return '$amount をウォレットで支払います';
+  }
+
+  @override
+  String get premiumTapToCopyAddress => 'タップして Lightning アドレスをコピーします';
+
+  @override
+  String get fingerprintPremiumNote =>
+      '指紋によるロック解除はプレミアム機能です。いずれにせよ、設定したコードはこの 1 つのチャットにのみ属します。';
+
+  @override
+  String get thisChat => 'このチャット';
+
+  @override
+  String get directP2pEncrypted => '直接 P2P · エンドツーエンド暗号化';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'ダイレクト P2P · ステップ $step で停止';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'ダイレクトP2P・$totalのステップ$step';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'アイデンティティ';
+
+  @override
+  String get handshakeStepPeer => 'ピア';
+
+  @override
+  String get handshakeStepOffer => 'オファー';
+
+  @override
+  String get handshakeStepAnswer => '答え';
+
+  @override
+  String get handshakeStepIce => 'アイス';
+
+  @override
+  String get handshakeStepSecure => '安全';
+
+  @override
+  String get traceIdentityReady => 'アイデンティティの準備ができています';
+
+  @override
+  String get tracePeerReady => 'ピア接続の準備ができました';
+
+  @override
+  String get traceChannelOpen => 'データチャネルがオープンしました';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'オファーが$usernameに送信されました';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'ハンドシェイクが失敗しました。再構築しています';
+
+  @override
+  String get traceOfferReceived => 'オファーを受け取りました';
+
+  @override
+  String get traceAnswerSent => '回答が送信されました';
+
+  @override
+  String get traceAnswerApplying => '回答を受け取り、適用中です';
+
+  @override
+  String get traceAnswerApplied => '回答が適用されました';
+
+  @override
+  String get traceCandidateReceived => '候補者が受け取りました';
+
+  @override
+  String get reportValidationTooShort => '問題を 10 文字以上で説明してください。';
+
+  @override
+  String get reportValidationTooLong => '説明は 4000 文字以内にしてください。';
+
+  @override
+  String get reportValidationInvalidUsername => 'そのユーザー名には使用できない文字が含まれています。';
+
+  @override
+  String get reportValidationTooManyScreenshots => 'スクリーンショットは最大 4 枚まで添付できます。';
+
+  @override
+  String get reportValidationEmpty => '報告するものは何もありません。';
+
+  @override
+  String get proofValidationEmpty => '提出するものはありません。';
+
+  @override
+  String get proofValidationAmountMissing => '支払った金額を入力します。';
+
+  @override
+  String get proofValidationAmountBelowMin => '最低支払い額は 5 米ドルです。';
+
+  @override
+  String get proofValidationAmountTooLarge => 'その量は多すぎます。';
+
+  @override
+  String get proofValidationAmountInvalid => 'その金額は有効な数値ではありません。';
+
+  @override
+  String get proofValidationMethodMissing => '支払い方法を選択してください。';
+
+  @override
+  String get proofValidationReferenceMissing => 'レシートにある取引参照を入力します。';
+
+  @override
+  String get proofValidationReferenceTooLong => 'その参照は長すぎます。';
+
+  @override
+  String get proofValidationNoteTooLong => 'メモは 500 文字以内にしてください。';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'このチャットは指紋または顔によるロック解除でロックされていますが、そのチェックは合格しませんでした。ロックなしで入る必要がある場合は、設定でロックをオフにしてください。';
 }

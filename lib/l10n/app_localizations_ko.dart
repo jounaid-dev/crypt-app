@@ -930,4 +930,139 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       '이 요청을 수락하기 위해 서버에 연결할 수 없습니다. 연결을 확인하고 다시 시도하세요.';
+
+  @override
+  String get premiumYourLightningWallet => '당신의 라이트닝 지갑';
+
+  @override
+  String get premiumActivationWindow => '24~48시간(주말 제외)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      '귀하의 무료 계정은 이미 하나의 채팅을 잠갔습니다. 프리미엄은 모든 채팅을 잠그고 PIN 대신 지문이나 얼굴로 각 채팅을 열 수 있습니다.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return '지갑으로 $amount 결제';
+  }
+
+  @override
+  String get premiumTapToCopyAddress => '탭하여 Lightning 주소를 복사하세요';
+
+  @override
+  String get fingerprintPremiumNote =>
+      '지문 잠금 해제는 프리미엄 기능입니다. 어느 쪽이든 설정한 코드는 이 채팅에만 속합니다.';
+
+  @override
+  String get thisChat => '이 채팅';
+
+  @override
+  String get directP2pEncrypted => '직접 P2P · 종단 간 암호화';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return '직접 P2P · $step 단계에서 중지됨';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return '직접 P2P · $total의 $step 단계';
+  }
+
+  @override
+  String get handshakeStepIdentity => '아이덴티티';
+
+  @override
+  String get handshakeStepPeer => '피어';
+
+  @override
+  String get handshakeStepOffer => '제안';
+
+  @override
+  String get handshakeStepAnswer => '답변';
+
+  @override
+  String get handshakeStepIce => '얼음';
+
+  @override
+  String get handshakeStepSecure => '보안';
+
+  @override
+  String get traceIdentityReady => '신원 준비';
+
+  @override
+  String get tracePeerReady => '피어 연결 준비됨';
+
+  @override
+  String get traceChannelOpen => '데이터 채널 오픈';
+
+  @override
+  String traceOfferSent(String username) {
+    return '$username로 제안이 전송되었습니다.';
+  }
+
+  @override
+  String get traceHandshakeFailed => '핸드셰이크 실패, 재구축';
+
+  @override
+  String get traceOfferReceived => '제안을 받았습니다';
+
+  @override
+  String get traceAnswerSent => '답변 보냈습니다';
+
+  @override
+  String get traceAnswerApplying => '답변 접수 및 적용 중';
+
+  @override
+  String get traceAnswerApplied => '답변이 적용되었습니다';
+
+  @override
+  String get traceCandidateReceived => '후보자가 받았다';
+
+  @override
+  String get reportValidationTooShort => '문제를 10자 이상으로 설명해주세요.';
+
+  @override
+  String get reportValidationTooLong => '설명은 4000자 미만으로 유지하세요.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      '해당 사용자 이름에는 허용되지 않는 문자가 포함되어 있습니다.';
+
+  @override
+  String get reportValidationTooManyScreenshots => '스크린샷은 최대 4개까지 첨부할 수 있습니다.';
+
+  @override
+  String get reportValidationEmpty => '신고할 내용이 없습니다.';
+
+  @override
+  String get proofValidationEmpty => '제출할 항목이 없습니다.';
+
+  @override
+  String get proofValidationAmountMissing => '지불한 금액을 입력하세요.';
+
+  @override
+  String get proofValidationAmountBelowMin => '최소 지불액은 미화 5달러입니다.';
+
+  @override
+  String get proofValidationAmountTooLarge => '그 금액이 너무 큽니다.';
+
+  @override
+  String get proofValidationAmountInvalid => '해당 금액은 유효한 숫자가 아닙니다.';
+
+  @override
+  String get proofValidationMethodMissing => '결제 방법을 선택하세요.';
+
+  @override
+  String get proofValidationReferenceMissing => '영수증에 있는 거래 참조를 입력하세요.';
+
+  @override
+  String get proofValidationReferenceTooLong => '해당 참조가 너무 깁니다.';
+
+  @override
+  String get proofValidationNoteTooLong => '메모는 500자 이내로 작성해주세요.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      '이 채팅은 지문 또는 얼굴 인식 잠금 해제로 잠겨 있으며 확인이 통과되지 않았습니다. 잠금 장치 없이 들어가야 하는 경우 설정에서 잠금 장치를 끄세요.';
 }

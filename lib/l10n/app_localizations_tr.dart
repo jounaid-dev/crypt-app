@@ -619,7 +619,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsSectionPrivacy => 'Gizlilik ve güvenlik';
 
   @override
-  String get settingsSectionPremium => 'Premium';
+  String get settingsSectionPremium => 'prim';
 
   @override
   String get settingsSectionHelp => 'Yardım ve yasal';
@@ -705,7 +705,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get reportCategoryAbuse => 'Kötüye kullanım';
 
   @override
-  String get reportCategorySpam => 'Spam';
+  String get reportCategorySpam => 'İstenmeyen e-posta';
 
   @override
   String get reportCategoryOther => 'Diğer';
@@ -819,7 +819,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get premiumTableFree => 'Ücretsiz';
 
   @override
-  String get premiumTablePremium => 'Premium';
+  String get premiumTablePremium => 'prim';
 
   @override
   String get premiumTableEncrypted => 'Eşler arası şifreli mesajlaşma';
@@ -965,4 +965,147 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'Bu isteği kabul etmek için sunucuya ulaşılamadı. Bağlantını kontrol edip yeniden dene.';
+
+  @override
+  String get premiumYourLightningWallet => 'Lightning cüzdanınız';
+
+  @override
+  String get premiumActivationWindow => '24-48 saat (hafta sonları hariç)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'Ücretsiz hesabınız zaten bir sohbeti kilitliyor. Premium, sahip olduğunuz tüm sohbetleri kilitler ve her birinin PIN yerine parmak izinizle veya yüzünüzle açılmasını sağlar.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return '$amount\'i cüzdanınızla ödeyin';
+  }
+
+  @override
+  String get premiumTapToCopyAddress =>
+      'Lightning adresini kopyalamak için dokunun';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'Parmak iziyle kilit açma premium bir özelliktir. Her iki durumda da belirlediğiniz kod yalnızca bu tek sohbete aittir.';
+
+  @override
+  String get thisChat => 'bu sohbet';
+
+  @override
+  String get directP2pEncrypted => 'Doğrudan P2P · uçtan uca şifrelenmiş';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'Doğrudan P2P · $step adımında durduruldu';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'Doğrudan P2P · $total\'in $step adımı';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'Kimlik';
+
+  @override
+  String get handshakeStepPeer => 'Akran';
+
+  @override
+  String get handshakeStepOffer => 'Teklif';
+
+  @override
+  String get handshakeStepAnswer => 'Cevap';
+
+  @override
+  String get handshakeStepIce => 'BUZ';
+
+  @override
+  String get handshakeStepSecure => 'Güvenli';
+
+  @override
+  String get traceIdentityReady => 'kimlik hazır';
+
+  @override
+  String get tracePeerReady => 'akran bağlantısı hazır';
+
+  @override
+  String get traceChannelOpen => 'VERİ KANALI AÇIK';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'Teklif $username\'e gönderildi';
+  }
+
+  @override
+  String get traceHandshakeFailed =>
+      'el sıkışma başarısız oldu, yeniden oluşturuluyor';
+
+  @override
+  String get traceOfferReceived => 'teklif alındı';
+
+  @override
+  String get traceAnswerSent => 'cevap gönderildi';
+
+  @override
+  String get traceAnswerApplying => 'Cevap alındı ve uygulandı';
+
+  @override
+  String get traceAnswerApplied => 'cevap uygulandı';
+
+  @override
+  String get traceCandidateReceived => 'aday alındı';
+
+  @override
+  String get reportValidationTooShort =>
+      'Lütfen sorunu en az 10 karakterle açıklayın.';
+
+  @override
+  String get reportValidationTooLong =>
+      'Lütfen açıklamayı 4000 karakterin altında tutun.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'Bu kullanıcı adı izin verilmeyen karakterler içeriyor.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'En fazla 4 ekran görüntüsü ekleyebilirsiniz.';
+
+  @override
+  String get reportValidationEmpty => 'Bildirilecek bir şey yok.';
+
+  @override
+  String get proofValidationEmpty => 'Gönderilecek bir şey yok.';
+
+  @override
+  String get proofValidationAmountMissing => 'Ödediğiniz tutarı girin.';
+
+  @override
+  String get proofValidationAmountBelowMin => 'Minimum ödeme 5 ABD dolarıdır.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'Bu miktar çok büyük.';
+
+  @override
+  String get proofValidationAmountInvalid =>
+      'Bu miktar geçerli bir sayı değil.';
+
+  @override
+  String get proofValidationMethodMissing => 'Nasıl ödeme yaptığınızı seçin.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'Makbuzunuzdaki işlem referansını girin.';
+
+  @override
+  String get proofValidationReferenceTooLong => 'Bu referans çok uzun.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'Lütfen notu 500 karakterin altında tutun.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'Bu sohbet parmak iziniz veya yüz tanıma kilidinizle kilitlendi ve bu kontrol başarısız oldu. Kilitsiz girmeniz gerekiyorsa Ayarlar\'dan kilidi kapatın.';
 }

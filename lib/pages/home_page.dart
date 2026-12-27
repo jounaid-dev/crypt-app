@@ -68,6 +68,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   List<Conversation> conversations = [];
   List<Conversation> filteredConversations = [];
 
+  /// Cached lock state per conversation, refreshed with the list.
+  ///
+  /// Each tile used to create a new FutureBuilder on every rebuild, so typing
+  /// in the search box re-read secure storage for every chat.
+  final Map<String, bool> _lockCache = <String, bool>{};
+
   String _searchQuery = "";
 
   /// True until the first conversation list has arrived.
@@ -899,8 +905,19 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
     List<Conversation> list;
 
+    Map<String, bool> locks = <String, bool>{};
+
     try {
       list = await conversationService.getConversations();
+
+      final List<bool> lockStates = await Future.wait(
+        list.map((conversation) =>
+            chatLockService.isLocked(conversation.id)),
+      );
+
+      for (int i = 0; i < list.length; i++) {
+        locks[list[i].id] = lockStates[i];
+      }
     } catch (e, stack) {
       // Reading the list failed. The page still has to leave its loading
       // state, otherwise the app sits on the spinner forever with no way to
@@ -923,6 +940,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
     setState(() {
       conversations = list;
+      _lockCache
+        ..clear()
+        ..addAll(locks);
       _isLoadingConversations = false;
       _applySearch();
     });
@@ -963,13 +983,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   String _formatTime(BuildContext context, DateTime dateTime) {
     final localTime = dateTime.toLocal();
 
-    final hour = localTime.hour % 12 == 0 ? 12 : localTime.hour % 12;
-
-    final minute = localTime.minute.toString().padLeft(2, "0");
-
-    final period = localTime.hour >= 12 ? "PM" : "AM";
-
-    return "$hour:$minute $period";
+    return MaterialLocalizations.of(context).formatTimeOfDay(
+      TimeOfDay.fromDateTime(localTime),
+    );
   }
 
   // ============================================================
@@ -1314,10 +1330,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     BuildContext context,
     Conversation conversation,
   ) {
-    return FutureBuilder<bool>(
-      future: chatLockService.isLocked(conversation.id),
-      builder: (context, lockSnapshot) {
-        final isLocked = lockSnapshot.data ?? false;
+    return Builder(
+      builder: (context) {
+        final bool isLocked = _lockCache[conversation.id] ?? false;
 
         return ListTile(
           leading: CircleAvatar(

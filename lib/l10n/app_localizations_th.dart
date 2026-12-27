@@ -963,4 +963,146 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'ไม่สามารถเข้าถึงเซิร์ฟเวอร์เพื่อรับคำขอนี้ได้ ตรวจสอบการเชื่อมต่อแล้วลองใหม่อีกครั้ง';
+
+  @override
+  String get premiumYourLightningWallet => 'กระเป๋าเงินสายฟ้าของคุณ';
+
+  @override
+  String get premiumActivationWindow =>
+      '24-48 ชั่วโมง (ไม่รวมวันหยุดสุดสัปดาห์)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'บัญชีฟรีของคุณล็อคหนึ่งแชทแล้ว พรีเมียมจะล็อกทุกแชทที่คุณมี และให้แต่ละแชทเปิดด้วยลายนิ้วมือหรือใบหน้าของคุณแทนการใช้ PIN';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'ชำระ $amount ด้วยกระเป๋าเงินของคุณ';
+  }
+
+  @override
+  String get premiumTapToCopyAddress => 'แตะเพื่อคัดลอกที่อยู่ Lightning';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'การปลดล็อคด้วยลายนิ้วมือเป็นคุณสมบัติพิเศษ ไม่ว่าจะด้วยวิธีใดก็ตาม รหัสที่คุณตั้งไว้จะเป็นของแชทนี้เท่านั้น';
+
+  @override
+  String get thisChat => 'แชทนี้';
+
+  @override
+  String get directP2pEncrypted => 'Direct P2P · เข้ารหัสจากต้นทางถึงปลายทาง';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'P2P โดยตรง · หยุดที่ขั้นตอน $step';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'P2P โดยตรง · ขั้นตอน $step ของ $total';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'อัตลักษณ์';
+
+  @override
+  String get handshakeStepPeer => 'เพียร์';
+
+  @override
+  String get handshakeStepOffer => 'ข้อเสนอ';
+
+  @override
+  String get handshakeStepAnswer => 'ตอบ';
+
+  @override
+  String get handshakeStepIce => 'ไอซ์';
+
+  @override
+  String get handshakeStepSecure => 'ปลอดภัย';
+
+  @override
+  String get traceIdentityReady => 'ตัวตนพร้อม';
+
+  @override
+  String get tracePeerReady => 'การเชื่อมต่อเพียร์พร้อมแล้ว';
+
+  @override
+  String get traceChannelOpen => 'ช่องข้อมูลเปิดอยู่';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'ข้อเสนอที่ส่งไปที่ $username';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'การจับมือกันล้มเหลว กำลังสร้างใหม่';
+
+  @override
+  String get traceOfferReceived => 'ได้รับข้อเสนอแล้ว';
+
+  @override
+  String get traceAnswerSent => 'ส่งคำตอบแล้ว';
+
+  @override
+  String get traceAnswerApplying => 'คำตอบที่ได้รับและกำลังนำไปใช้';
+
+  @override
+  String get traceAnswerApplied => 'ใช้คำตอบแล้ว';
+
+  @override
+  String get traceCandidateReceived => 'ผู้สมัครที่ได้รับ';
+
+  @override
+  String get reportValidationTooShort =>
+      'โปรดอธิบายปัญหาด้วยอักขระอย่างน้อย 10 ตัว';
+
+  @override
+  String get reportValidationTooLong =>
+      'โปรดเก็บคำอธิบายไว้ไม่เกิน 4,000 ตัวอักษร';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'ชื่อผู้ใช้นั้นมีอักขระที่ไม่ได้รับอนุญาต';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'คุณสามารถแนบภาพหน้าจอได้สูงสุด 4 ภาพ';
+
+  @override
+  String get reportValidationEmpty => 'ไม่มีอะไรจะรายงาน';
+
+  @override
+  String get proofValidationEmpty => 'ไม่มีอะไรจะยื่น';
+
+  @override
+  String get proofValidationAmountMissing => 'กรอกจำนวนเงินที่คุณชำระ';
+
+  @override
+  String get proofValidationAmountBelowMin => 'การชำระเงินขั้นต่ำคือ \$5 USD';
+
+  @override
+  String get proofValidationAmountTooLarge => 'จำนวนเงินนั้นมากเกินไป';
+
+  @override
+  String get proofValidationAmountInvalid =>
+      'จำนวนเงินนั้นไม่ใช่ตัวเลขที่ถูกต้อง';
+
+  @override
+  String get proofValidationMethodMissing => 'เลือกวิธีการชำระเงิน';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'ป้อนข้อมูลอ้างอิงธุรกรรมจากใบเสร็จรับเงินของคุณ';
+
+  @override
+  String get proofValidationReferenceTooLong => 'การอ้างอิงนั้นยาวเกินไป';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'โปรดเก็บบันทึกย่อไว้ไม่เกิน 500 ตัวอักษร';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'แชทนี้ถูกล็อคด้วยลายนิ้วมือหรือการปลดล็อคด้วยใบหน้า และการตรวจสอบนั้นไม่ผ่าน ปิดการล็อกในการตั้งค่า หากคุณจำเป็นต้องเข้าโดยไม่ใช้มัน';
 }

@@ -613,7 +613,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsSectionPrivacy => 'الخصوصية والأمان';
 
   @override
-  String get settingsSectionPremium => 'Premium';
+  String get settingsSectionPremium => 'غالي';
 
   @override
   String get settingsSectionHelp => 'المساعدة والقانونية';
@@ -814,7 +814,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get premiumTableFree => 'مجاني';
 
   @override
-  String get premiumTablePremium => 'Premium';
+  String get premiumTablePremium => 'غالي';
 
   @override
   String get premiumTableEncrypted => 'رسائل مشفرة من نظير إلى نظير';
@@ -958,4 +958,144 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'تعذّر الوصول إلى الخادم لقبول هذا الطلب. تحقّق من اتصالك وحاول مجددًا.';
+
+  @override
+  String get premiumYourLightningWallet => 'محفظتك البرقية';
+
+  @override
+  String get premiumActivationWindow =>
+      '24-48 ساعة (باستثناء عطلات نهاية الأسبوع)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'حسابك المجاني يقفل بالفعل دردشة واحدة. يقوم Premium بقفل كل محادثة لديك، ويسمح بفتح كل محادثة باستخدام بصمة إصبعك أو وجهك بدلاً من رقم التعريف الشخصي.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'ادفع $amount باستخدام محفظتك';
+  }
+
+  @override
+  String get premiumTapToCopyAddress => 'انقر لنسخ عنوان Lightning';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'يعد فتح بصمة الإصبع ميزة متميزة. وفي كلتا الحالتين، فإن الرمز الذي قمت بتعيينه ينتمي إلى هذه الدردشة الواحدة فقط.';
+
+  @override
+  String get thisChat => 'هذه الدردشة';
+
+  @override
+  String get directP2pEncrypted => 'P2P المباشر · مشفر من طرف إلى طرف';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'Direct P2P · توقف عند الخطوة $step';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'P2P المباشر · الخطوة $step من $total';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'الهوية';
+
+  @override
+  String get handshakeStepPeer => 'الأقران';
+
+  @override
+  String get handshakeStepOffer => 'العرض';
+
+  @override
+  String get handshakeStepAnswer => 'الإجابة';
+
+  @override
+  String get handshakeStepIce => 'الجليد';
+
+  @override
+  String get handshakeStepSecure => 'آمن';
+
+  @override
+  String get traceIdentityReady => 'الهوية جاهزة';
+
+  @override
+  String get tracePeerReady => 'اتصال الأقران جاهز';
+
+  @override
+  String get traceChannelOpen => 'قناة البيانات مفتوحة';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'تم إرسال العرض إلى $username';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'فشلت المصافحة، وإعادة البناء';
+
+  @override
+  String get traceOfferReceived => 'تم استلام العرض';
+
+  @override
+  String get traceAnswerSent => 'تم إرسال الإجابة';
+
+  @override
+  String get traceAnswerApplying => 'تم استلام الإجابة ويتم تطبيقها';
+
+  @override
+  String get traceAnswerApplied => 'تم تطبيق الإجابة';
+
+  @override
+  String get traceCandidateReceived => 'حصل المرشح';
+
+  @override
+  String get reportValidationTooShort =>
+      'يرجى وصف المشكلة بما لا يقل عن 10 أحرف.';
+
+  @override
+  String get reportValidationTooLong => 'يرجى الاحتفاظ بالوصف تحت 4000 حرف.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'يحتوي اسم المستخدم هذا على أحرف غير مسموح بها.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'يمكنك إرفاق 4 لقطات شاشة على الأكثر.';
+
+  @override
+  String get reportValidationEmpty => 'لا شيء للإبلاغ عنه.';
+
+  @override
+  String get proofValidationEmpty => 'لا شيء لتقديمه.';
+
+  @override
+  String get proofValidationAmountMissing => 'أدخل المبلغ الذي دفعته.';
+
+  @override
+  String get proofValidationAmountBelowMin =>
+      'الحد الأدنى للدفع هو 5 دولارات أمريكية.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'وهذا المبلغ كبير جدًا.';
+
+  @override
+  String get proofValidationAmountInvalid => 'هذا المبلغ ليس رقمًا صالحًا.';
+
+  @override
+  String get proofValidationMethodMissing => 'اختر الطريقة التي دفعت بها.';
+
+  @override
+  String get proofValidationReferenceMissing => 'أدخل مرجع المعاملة من إيصالك.';
+
+  @override
+  String get proofValidationReferenceTooLong => 'هذا المرجع طويل جدًا.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'يرجى إبقاء الملاحظة أقل من 500 حرف.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'تم قفل هذه الدردشة ببصمة إصبعك أو فتح القفل بالوجه، ولم ينجح هذا الفحص. قم بإيقاف تشغيل القفل في الإعدادات إذا كنت تريد الدخول بدونه.';
 }

@@ -1,416 +1,457 @@
 {
-    "@@locale": "nl",
-    "appName": "CRYPT",
-    "welcome": "Welkom",
-    "login": "Inloggen",
-    "signup": "Registreren",
-    "settings": "Instellingen",
-    "chats": "Chats",
-    "typeMessage": "Typ een bericht...",
-    "send": "Verzenden",
-    "p2p": "P2P",
-    "connecting": "Verbinden...",
-    "connectingP2p": "Verbinden met P2P...",
-    "p2pConnectionNotReady": "P2P niet gereed.",
-    "searchLanguage": "Taal zoeken...",
-    "language": "Taal",
-    "forceEscapeSignOutTitle": "NOOD-AFMELDING FORCEREN?",
-    "forceEscapeSignOutContent": "WAARSCHUWING: Alle apparaatgegevens worden gewist.",
-    "cancel": "Annuleren",
-    "wipeDevice": "APPARAAT WISSEN",
-    "accountDestructionAlertTitle": "ACCOUNTVERWIJDERING",
-    "accountDestructionWarning": "WAARSCHUWING: Apparaatgegevens en berichten op afstand worden gewist.",
-    "accountDestructionCriticalNotice": "CRUCIAAL: Verkeerde codes vergrendelen het systeem. Gebruik uw Accountwachtwoord of Nooduitgang.",
-    "verificationSecurityKey": "Beveiligingssleutel: {code}",
-    "@verificationSecurityKey": {
-        "placeholders": {
-            "code": {
-                "type": "String"
-            }
-        }
-    },
-    "copyDigitsHint": "Kopieer de 5 cijfers",
-    "codeMismatchNotice": "Code komt niet overeen. Voer uw Masterwachtwoord in of wacht 10 minuten.",
-    "accountPasswordLabel": "Accountwachtwoord",
-    "deleteEverythingPermanently": "ALLES VERWIJDEREN",
-    "escapeAndPurgeDeviceData": "Ontsnappen & Gegevens Wissen",
-    "addContact": "Contact toevoegen",
-    "addContactConfirmation": "Dit contact toevoegen?",
-    "noMessagesYet": "Nog geen berichten",
-    "addNewContact": "Nieuw contact",
-    "usernameLabel": "Gebruikersnaam",
-    "nicknameOptionalLabel": "Bijnaam (optioneel)",
-    "add": "Toevoegen",
-    "usernameCannotBeEmpty": "Gebruikersnaam vereist",
-    "contactAlreadyExists": "Contact '{name}' bestaat al.",
-    "@contactAlreadyExists": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "userNotFoundOnRegistry": "Gebruiker '{name}' niet gevonden. Gedeeld geheim niet beschikbaar.",
-    "@userNotFoundOnRegistry": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "successfullyAddedContact": "{name} toegevoegd!",
-    "@successfullyAddedContact": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "contacts": "Contacten",
-    "noContactsYet": "Nog geen contacten",
-    "securityLockoutActive": "Beveiligingsvergrendeling",
-    "tooManyAttemptsFrozen": "Te veel pogingen. Vergrendeld voor {minutes} min.",
-    "@tooManyAttemptsFrozen": {
-        "placeholders": {
-            "minutes": {
-                "type": "int"
-            }
-        }
-    },
-    "acknowledge": "Bevestigen",
-    "accessBlocked": "Toegang geblokkeerd",
-    "accessSuspended": "5 mislukte pogingen. Opgeschort voor {minutes} min.",
-    "@accessSuspended": {
-        "placeholders": {
-            "minutes": {
-                "type": "int"
-            }
-        }
-    },
-    "ok": "OK",
-    "unlockSecureNode": "Ontgrendelen: {username}",
-    "@unlockSecureNode": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "verificationMetricsRemaining": "Pogingen over: {count}",
-    "@verificationMetricsRemaining": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "secureKeyPasscode": "Beveiligingscode",
-    "warningHardwareLockout": "WAARSCHUWING: Volgende fout vergrendelt de beveiliging.",
-    "abort": "Afbreken",
-    "authenticate": "Verifiëren",
-    "searchPipelinesHint": "Beveiligde verbindingen zoeken...",
-    "zeroPipelinesDiscovered": "Geen verbindingen gevonden.",
-    "processingDecryption": "Ontsleutelen...",
-    "decrypting": "Ontsleutelen...",
-    "decryptionError": "[Ontsleutelfout]",
-    "cryptContainerSecure": "CRYPT-CONTAINER BEVEILIGD",
-    "connectAnAccount": "Account koppelen",
-    "username": "Gebruikersnaam",
-    "password": "Wachtwoord",
-    "enterMasterSecurityPassword": "Voer uw Masterwachtwoord in",
-    "pleaseFillAllFields": "Vul alle velden in",
-    "wrongUsernameOrPassword": "Onjuiste gebruikersnaam of wachtwoord",
-    "loginError": "Inlogfout: {error}",
-    "@loginError": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "dontHaveAnAccountSignUp": "Geen account? Registreren",
-    "myIdentity": "Mijn identiteit",
-    "scanToAddMe": "Scan om mij toe te voegen",
-    "shareProfileLink": "Profiel delen",
-    "addMeOnCrypt": "Voeg mij toe op CRYPT!\n\n{link}",
-    "@addMeOnCrypt": {
-        "placeholders": {
-            "link": {
-                "type": "String"
-            }
-        }
-    },
-    "scanQr": "QR scannen",
-    "invalidCryptQrFormat": "Ongeldige CRYPT QR-code.",
-    "userScanned": "Gebruiker gescand!",
-    "addingUser": "{username} toevoegen...",
-    "@addingUser": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "defaultUser": "Gebruiker",
-    "createAccount": "Account aanmaken",
-    "keepPasswordSecureHint": "Bewaar het veilig. Wachtwoord kan niet worden gewijzigd.",
-    "pleaseFillInAllFields": "Vul alle velden in",
-    "usernameExceedsLimit": "Gebruikersnaam max. 20 tekens",
-    "invalidUsernameCharacters": "Gebruik alleen letters, cijfers, _ of -.",
-    "weakPasswordNotice": "Gebruik 8+ tekens, 1 cijfer en 1 hoofdletter.",
-    "unableToGenerateUniqueUsername": "Kan geen unieke gebruikersnaam genereren.",
-    "accountCreated": "Account aangemaakt",
-    "yourUsernameIs": "Uw gebruikersnaam:\n\n{username}",
-    "@yourUsernameIs": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "usernameTakenAssignedTag": "Gebruikersnaam '{chosen}' is bezet.\n\nUw gebruikersnaam:\n\n{assigned}\n\nBewaar deze voor het inloggen.",
-    "@usernameTakenAssignedTag": {
-        "placeholders": {
-            "chosen": {
-                "type": "String"
-            },
-            "assigned": {
-                "type": "String"
-            }
-        }
-    },
-    "continueText": "Doorgaan",
-    "failedToGenerateIdentity": "Aanmaken van identiteit mislukt: {error}",
-    "@failedToGenerateIdentity": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "welcomeToCrypt": "Welkom bij CRYPT",
-    "signupDescription": "Maak een gebruikersnaam en wachtwoord aan om P2P-sleutels te genereren.",
-    "chooseAUsername": "Kies een gebruikersnaam",
-    "usernameHelperText": "Gebruik niet uw echte naam. Als deze bezet is, wordt een achtervoegsel toegevoegd.",
-    "masterAuthenticationRequired": "Master-authenticatie",
-    "verify": "Verifiëren",
-    "darkThemeMode": "Donker thema",
-    "secureConversations": "Beveiligde gesprekken",
-    "noActiveConversations": "Geen actieve chats. Start er een om vergrendelingen in te schakelen.",
-    "logout": "Uitloggen",
-    "wipeDeviceAndEscape": "APPARAAT WISSEN",
-    "falsePassword": "Verkeerd wachtwoord",
-    "accessSuspendedTimer": "Toegang opgeschort. Probeer het opnieuw over {time}.",
-    "@accessSuspendedTimer": {
-        "placeholders": {
-            "time": {
-                "type": "String"
-            }
-        }
-    },
-    "selectSecureLockMethod": "Selecteer vergrendelingsmethode",
-    "selectSecureLockDescription": "Vergrendelen met vingerafdruk of 4-cijferige pincode?",
-    "fourDigitPin": "4-cijferige pincode",
-    "fingerprintUnlock": "Vingerafdruk 🔓",
-    "supportSoloDeveloper": "Ondersteun ontwikkelaar",
-    "maybeLater": "Misschien later",
-    "submitProof": "Bewijs indienen",
-    "couldNotOpenWallet": "Wallet kon niet worden geopend. Kopieer de onderstaande code.",
-    "proofSubmittedSnackbar": "Bewijs ingediend. Handmatige beoordeling: 24–48 uur (weekenden uitgesloten).",
-    "termsAndConditions": "Algemene voorwaarden",
-    "settingsTermsAndConditions": "Algemene voorwaarden",
-    "termsIntro": "CRYPT is een toepassing in een vroeg stadium om mensen rechtstreeks met elkaar in contact te brengen voor gesprekken. U bent verantwoordelijk voor het juiste gebruik van de applicatie en voor het veilig houden van uw accountgegevens.",
-    "termsConnectivity": "CRYPT maakt gebruik van onlinediensten om apparaten te helpen verbindingen te ontdekken en tot stand te brengen. Beschikbaarheid en verbindingsgedrag kunnen veranderen naarmate de applicatie zich ontwikkelt. Vertrouw alstublieft niet op CRYPT als uw enige communicatiemiddel.",
-    "termsAgreement": "Door verder te gaan, bevestigt u dat u CRYPT onder deze voorwaarden heeft gelezen en ermee akkoord gaat deze te gebruiken.",
-    "agreeTerms": "Ik ga akkoord met de Algemene Voorwaarden",
-    "agreeAndContinue": "Akkoord en doorgaan",
-    "beforeYouStart": "Voordat u begint",
-    "connected": "Aangesloten",
-    "connectFirstThenChat": "Maak eerst verbinding en chat dan",
-    "betaIntro": "CRYPT is een vroege bètaversie, dus de ervaring kan in toekomstige versies verbeteren.",
-    "walkieTalkieExplanation": "CRYPT werkt als een walkietalkie: beide mensen moeten tegelijkertijd online zijn en CRYPT open hebben om de verbinding tot stand te brengen.",
-    "howToUseCrypt": "CRYPT gebruiken:\n1. Scan de CRYPT QR-code van de andere persoon.\n2. Beide mensen hebben CRYPT open en online nodig.\n3. Wacht terwijl CRYPT de P2P-verbinding tot stand brengt.\n4. Wacht tot de status 'Verbinden...' verdwijnt en de verbinding tot stand is gebracht.\n5. Eenmaal verbonden, kunt u beginnen met chatten.",
-    "messageStorageExplanation": "Uw berichten zijn ontworpen om rechtstreeks tussen verbonden apparaten te reizen. CRYPT bewaart uw chatberichten niet op onze servers. De server helpt momenteel bij de verbinding en signalering, en de chatgeschiedenis wordt niet op de server opgeslagen. Als de andere persoon offline is, kan de huidige P2P-verbinding niet tot stand worden gebracht.",
-    "settingsAndSupportExplanation": "Ga naar Instellingen om uw CRYPT-ervaring aan te passen. Er komen binnenkort meer aanpassingsmogelijkheden.\n\nCRYPT steunen? Je vindt de donatieoptie in Instellingen.",
-    "saving": "Besparing...",
-    "continueToCrypt": "Ga verder naar CRYPT",
-    "showSplashScreen": "Laat het splash-scherm zien",
-    "retry": "Opnieuw proberen",
-    "connectionFailed": "Verbinding mislukt",
-    "connectionFailedDetails": "Verbinding mislukt. Beide apparaten moeten online zijn en CRYPT open om verbinding te kunnen maken.",
-    "gallery": "Galerij",
-    "alignQrCode": "LIJN QR-CODE UIT",
-    "scanFromGallery": "SCANNEN UIT GALERIJ",
-    "couldNotScanImage": "Kan afbeelding niet scannen.",
-    "couldNotShareQrCode": "Kan QR-code niet delen: {error}",
-    "newContact": "Nieuw contact: {username}",
-    "publicEncryptionKeyMissing": "Uw openbare coderingssleutel ontbreekt.",
-    "contactEncryptionKeyMissing": "De contactversleutelingssleutel ontbreekt.",
-    "localEncryptionKeyMissing": "Lokale coderingssleutel ontbreekt.",
-    "noQrCodeFound": "Er is geen QR-code gevonden in deze afbeelding.",
-    "shareQrCode": "Deel QR-code",
-    "@couldNotShareQrCode": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "@newContact": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "supportIntro": "Hoi! 👋 Ik ben een solo-ontwikkelaar die hard aan CRYPT werkt. Ik heb geen budget of bedrijfsfinanciering. Ik vertrouw volledig op uw eerlijkheid en empathie om de app te blijven verbeteren en om ALTIJD GEEN ADVERTENTIES te garanderen.",
-    "chooseSupportAmount": "Kies uw prijs (schuif naar ondersteuning):",
-    "poorGang": "Ik ben een arme bende 🥀✌️",
-    "launchOfferMinimum": "Lanceringsaanbieding minimaal 🚀",
-    "buyMeCoffee": "Koop een koffie voor mij ☕",
-    "superSupporter": "Superondersteuner 🔥",
-    "feature": "Functie",
-    "freeTier": "Gratis niveau",
-    "premium": "Premie",
-    "chatLocks": "Chatsloten",
-    "maxOneRoom": "Maximaal 1 kamer",
-    "unlimited": "Onbeperkt",
-    "biometrics": "Biometrie",
-    "disabled": "🚫 Uitgeschakeld",
-    "supportWithSats": "Ondersteuning met {amount} sats (Phoenix)",
-    "boltOffer": "⚡ BOLT12-betalingsaanbod • Tik om te kopiëren",
-    "boltOfferCopied": "BOLT12-betalingsaanbod gekopieerd",
-    "tapToCopyBoltOffer": "Tik om het BOLT12-betalingsaanbod te kopiëren",
-    "simpleInstructionsToUnlock": "📬 Eenvoudige instructies om te ontgrendelen:",
-    "unlockInstructions": "1. Betaal met Phoenix Wallet op Android (minimaal 7.500 om te ontgrendelen – meer wordt altijd op prijs gesteld).\n2. Maak een screenshot van uw succesvolle transactiebevestigingsscherm.\n3. E-mail die schermafbeelding naar jounaidnadirmed@gmail.com en vertel mij uw unieke accountgebruikersnaam: '{username}', zodat ik weet wie heeft betaald.\n4. Typ iets in het onderstaande vak om uw verzoek op dit apparaat op te slaan:",
-    "supportRequestHint": "Typ hier uw naam of transactiegegevens...",
-    "@supportWithSats": {
-        "placeholders": {
-            "amount": {
-                "type": "String"
-            }
-        }
-    },
-    "@unlockInstructions": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "loadingChats": "Chatberichten laden...",
-    "noChatsYetTitle": "Nog geen chats",
-    "noChatsYetHint": "Een chat start wanneer u de CRYPT QR-code van de andere persoon scant. Open uw identiteitspagina om de uwe te delen, zodat zij deze kunnen scannen.",
-    "scanQrToStartChat": "Scan een QR-code",
-    "noChatsMatchSearch": "Er zijn geen chats die overeenkomen met uw zoekopdracht",
-    "noChatsMatchSearchHint": "Probeer een andere naam of wis de zoekopdracht om elke chat te zien.",
-    "requestSentTitle": "Verzoek verzonden",
-    "requestSentBody": "Uw verzoek ging naar {username}. Wacht alstublieft terwijl ze het accepteren.",
-    "requestSentKeepOpen": "De chat wordt geopend zodra ze accepteren. Houd CRYPT open op dit apparaat, zodat u het niet mist.",
-    "requestSentGotIt": "Ik heb het",
-    "scanCouldNotReadCode": "Die code kon niet worden gelezen. Scan een CRYPT QR-code.",
-    "scanMissingTheirIdentity": "Die code mist de identiteit van de persoon. Scan de code van hun identiteitspagina.",
-    "scanOwnIdentityMissing": "Uw eigen coderingssleutel ontbreekt. Meld u af en weer aan en scan opnieuw.",
-    "noLightningWalletFound": "Geen Lightning-portemonnee gevonden. Installeer er een, of kopieer het adres en plak het in een portemonnee.",
-    "settingsSectionAppearance": "Uiterlijk",
-    "settingsSectionPrivacy": "Privacy en veiligheid",
-    "settingsSectionPremium": "Premium",
-    "settingsSectionHelp": "Hulp en juridisch",
-    "settingsSectionAdministration": "Administratie",
-    "settingsSectionAccount": "Rekening",
-    "settingsProtectTitle": "Bescherm instellingen met een hoofdwachtwoord",
-    "settingsProtectSubtitle": "Wachtwoord vereisen om toegang te krijgen tot de instellingen",
-    "chatLockSetPinSubtitle": "Tik om uw eigen pincode voor deze chat in te stellen",
-    "premiumTileTitle": "Ontvang levenslange Premium",
-    "premiumActiveSubtitle": "Premium is ingeschakeld voor uw account",
-    "premiumPendingSubtitle": "Wachten tot een beheerder uw screenshot beoordeelt",
-    "premiumHowItWorks": "Hoe premium werkt",
-    "reportProblemTitle": "Meld een probleem",
-    "reportProblemSubtitle": "Bugs, misbruik of spam",
-    "adminAccessTitle": "Beheerderstoegang",
-    "adminAccessSubtitle": "Voer uw beheerderscode in om het paneel te openen",
-    "chatLockOwnCodeSubtitle": "{method} — eigen code, alleen deze chat",
-    "premiumPayOnceSubtitle": "{amount} één keer met uw Lightning-portemonnee en stuur vervolgens een screenshot",
-    "premiumPendingBody": "Je screenshot is binnen. Een beheerder controleert het en premium wordt binnen voor je account ingeschakeld {window}.",
-    "premiumHowItWorksBody": "1. Betalen {amount} met {method}, of {wallet}.\n2. Maak een screenshot van de betalingsbevestiging.\n3. Verstuur het vanaf Betalingsbewijs indienen.\n4. Premium wordt ingeschakeld en blijft levenslang actief.\n\nCRYPT is gebouwd door een solo-ontwikkelaar en dit is het hele aanbod: één betaling, geen abonnement.",
-    "reportIntro": "Vertel ons wat er is gebeurd. Als u een andere persoon rapporteert, voeg dan de gebruikersnaam toe, zodat we actie kunnen ondernemen op het juiste account.",
-    "reportSent": "Rapport verzonden. Bedankt.",
-    "reportSendFailed": "Kan het rapport niet verzenden.",
-    "reportTypeLabel": "Type rapport",
-    "reportCategoryBug": "Fout",
-    "reportCategoryAbuse": "Misbruik",
-    "reportCategorySpam": "Spam",
-    "reportCategoryOther": "Anders",
-    "reportUsernameLabel": "Hun gebruikersnaam (optioneel)",
-    "reportUsernameHint": "bijv. iemand_jij_wil_gerapporteerd hebben",
-    "reportDetailsLabel": "Wat is er gebeurd?",
-    "reportScreenshotsLabel": "Schermafbeeldingen",
-    "reportAddScreenshot": "Voeg schermafbeelding toe",
-    "reportSendButton": "Rapport verzenden",
-    "reportPrivacyNote": "Rapporten worden beoordeeld door een beheerder. Schermafbeeldingen worden privé opgeslagen en zijn alleen zichtbaar voor moderators.",
-    "premiumOfferSummary": "{amount} eenmaal, {lifetime}.",
-    "premiumOfferBody": "Geen abonnement en niets om te verlengen. Betaal met {method}, stuur een screenshot van de bevestiging en premium wordt binnen ingeschakeld {window}.",
-    "premiumSoloNote": "CRYPT is gebouwd door een solo-ontwikkelaar. Premium zorgt ervoor dat het advertentievrij blijft en actief wordt onderhouden.",
-    "premiumStepPay": "Betaal met uw portemonnee",
-    "premiumLightningAddressLabel": "Lightning-adres",
-    "premiumOpenWallet": "Portemonnee openen",
-    "premiumCopyAddress": "Kopieer adres",
-    "premiumWorksWith": "Werkt met Phoenix en elke andere Lightning-portemonnee.",
-    "premiumStepScreenshot": "Stuur uw schermafbeelding",
-    "premiumScreenshotHint": "Maak een screenshot van de betalingsbevestiging in uw Lightning-portemonnee en voeg deze hieronder toe.",
-    "premiumAttachScreenshot": "Schermafbeelding bijvoegen",
-    "premiumReplaceScreenshot": "Schermafbeelding vervangen",
-    "premiumStepAmount": "Bevestig het bedrag",
-    "premiumAmountLabel": "Bedrag dat u heeft betaald (USD)",
-    "premiumNoteLabel": "Opmerking (optioneel)",
-    "premiumSendProof": "Stuur mijn bewijs",
-    "premiumAddressCopied": "Lightning-adres gekopieerd.",
-    "premiumAttachConfirmation": "Voeg een screenshot toe van uw betalingsbevestiging.",
-    "premiumSendProofFailed": "Kan het betalingsbewijs niet verzenden.",
-    "premiumAmountHelper": "Minimum {amount}.",
-    "premiumActivationNote": "Activering duurt {window}.",
-    "premiumProofReceived": "Bewijs ontvangen. Premium is binnen ingeschakeld {window}.",
-    "premiumTableFeature": "Functie",
-    "premiumTableFree": "Gratis",
-    "premiumTablePremium": "Premium",
-    "premiumTableEncrypted": "Gecodeerde peer-to-peer-berichten",
-    "premiumTableMessagesStay": "Berichten blijven op uw apparaten staan",
-    "premiumTableChatLocks": "Chats vergrendeld met uw eigen pincode",
-    "premiumTableFingerprint": "Ontgrendel met vingerafdruk of gezicht",
-    "premiumTablePrice": "Prijs",
-    "premiumTableAccess": "Toegang",
-    "premiumTableIncluded": "Inbegrepen",
-    "premiumTableOneChat": "1 chat",
-    "premiumTableUnlimited": "Onbeperkt",
-    "premiumTableNotIncluded": "Niet inbegrepen",
-    "premiumTableFreeValue": "Gratis",
-    "premiumTableWhileFree": "Terwijl de app gratis is",
-    "premiumTableLifetime": "Levenslang",
-    "premiumTableOnePayment": "Eén betaling van {amount}",
-    "premiumPaymentOneTime": "Eén betaling van {amount} en de Premium is van jou voor het leven. Er is geen abonnement en er hoeft niets te worden verlengd.",
-    "settingsSaveFailed": "Kan die instelling niet opslaan. Probeer het opnieuw.",
-    "settingsLockFailed": "Kan deze chat niet vergrendelen. Probeer het opnieuw.",
-    "settingsUnlockFailed": "Kan deze chat niet ontgrendelen. Probeer het opnieuw.",
-    "pinSetTitle": "Stel een pincode in voor {chat}",
-    "pinConfirmTitle": "Bevestig de pincode voor {chat}",
-    "pinSetHelper": "Deze pincode wordt geopend {chat} alleen. Elke chat heeft zijn eigen pincode, door jou gekozen. Er is geen enkele code voor de app.",
-    "pinMismatch": "De pincodes kwamen niet overeen. Vergrendeling niet ingeschakeld.",
-    "biometricNotSetUp": "Er is geen vingerafdruk of gezichtsontgrendeling ingesteld op dit apparaat.",
-    "biometricVerifyFailed": "Kan niet verifiëren dat jij het bent op dit apparaat.",
-    "lightningAddressCopied": "Lightning-adres gekopieerd. Plak het in een portemonnee om te betalen.",
-    "accountSuspended": "Account opgeschort",
-    "premiumLifetimeAccess": "Levenslange premiumtoegang",
-    "premiumActivationStep1": "Betalen {amount} van {method} naar het Lightning-adres hierboven.",
-    "premiumActivationStep2": "Maak een screenshot van de betalingsbevestiging en stuur deze mee als betalingsbewijs.",
-    "pinFourDigits": "Voer precies 4 cijfers in.",
-    "scanOwnCode": "Dat is je eigen code. Scan de CRYPT-code van iemand anders om een ​​chat met hem/haar te starten.",
-    "couldNotGenerateQrImage": "Kon geen QR-afbeelding genereren",
-    "conversationUpdateFailed": "Gespreksupdate mislukt. Probeer het opnieuw.",
-    "conversationCreationFailed": "Het maken van een gesprek is mislukt. Probeer het opnieuw.",
-    "accountSuspendedByAdmin": "Dit account is opgeschort door een beheerder.",
-    "conversationRequestFailedTitle": "Kan geen verbinding maken",
-    "conversationRequestFailedOwnUsernameMissing": "Je account heeft geen gebruikersnaam. Log uit en weer in en probeer het opnieuw.",
-    "conversationRequestFailedOwnIdentityMissing": "Je eigen versleutelingssleutel ontbreekt. Log uit en weer in en probeer het opnieuw.",
-    "conversationRequestFailedIdMismatch": "Die code hoort niet bij deze verbinding. Scan de code opnieuw vanaf hun identiteitspagina.",
-    "conversationRequestFailedSignaling": "De server was niet bereikbaar om dit verzoek te accepteren. Controleer je verbinding en probeer het opnieuw."
+  "@@locale": "nl",
+  "appName": "CRYPT",
+  "welcome": "Welkom",
+  "login": "Inloggen",
+  "signup": "Registreren",
+  "settings": "Instellingen",
+  "chats": "Chats",
+  "typeMessage": "Typ een bericht...",
+  "send": "Verzenden",
+  "p2p": "P2P",
+  "connecting": "Verbinden...",
+  "connectingP2p": "Verbinden met P2P...",
+  "p2pConnectionNotReady": "P2P niet gereed.",
+  "searchLanguage": "Taal zoeken...",
+  "language": "Taal",
+  "forceEscapeSignOutTitle": "NOOD-AFMELDING FORCEREN?",
+  "forceEscapeSignOutContent": "WAARSCHUWING: Alle apparaatgegevens worden gewist.",
+  "cancel": "Annuleren",
+  "wipeDevice": "APPARAAT WISSEN",
+  "accountDestructionAlertTitle": "ACCOUNTVERWIJDERING",
+  "accountDestructionWarning": "WAARSCHUWING: Apparaatgegevens en berichten op afstand worden gewist.",
+  "accountDestructionCriticalNotice": "CRUCIAAL: Verkeerde codes vergrendelen het systeem. Gebruik uw Accountwachtwoord of Nooduitgang.",
+  "verificationSecurityKey": "Beveiligingssleutel: {code}",
+  "@verificationSecurityKey": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "copyDigitsHint": "Kopieer de 5 cijfers",
+  "codeMismatchNotice": "Code komt niet overeen. Voer uw Masterwachtwoord in of wacht 10 minuten.",
+  "accountPasswordLabel": "Accountwachtwoord",
+  "deleteEverythingPermanently": "ALLES VERWIJDEREN",
+  "escapeAndPurgeDeviceData": "Ontsnappen & Gegevens Wissen",
+  "addContact": "Contact toevoegen",
+  "addContactConfirmation": "Dit contact toevoegen?",
+  "noMessagesYet": "Nog geen berichten",
+  "addNewContact": "Nieuw contact",
+  "usernameLabel": "Gebruikersnaam",
+  "nicknameOptionalLabel": "Bijnaam (optioneel)",
+  "add": "Toevoegen",
+  "usernameCannotBeEmpty": "Gebruikersnaam vereist",
+  "contactAlreadyExists": "Contact '{name}' bestaat al.",
+  "@contactAlreadyExists": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userNotFoundOnRegistry": "Gebruiker '{name}' niet gevonden. Gedeeld geheim niet beschikbaar.",
+  "@userNotFoundOnRegistry": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "successfullyAddedContact": "{name} toegevoegd!",
+  "@successfullyAddedContact": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contacts": "Contacten",
+  "noContactsYet": "Nog geen contacten",
+  "securityLockoutActive": "Beveiligingsvergrendeling",
+  "tooManyAttemptsFrozen": "Te veel pogingen. Vergrendeld voor {minutes} min.",
+  "@tooManyAttemptsFrozen": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "acknowledge": "Bevestigen",
+  "accessBlocked": "Toegang geblokkeerd",
+  "accessSuspended": "5 mislukte pogingen. Opgeschort voor {minutes} min.",
+  "@accessSuspended": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ok": "OK",
+  "unlockSecureNode": "Ontgrendelen: {username}",
+  "@unlockSecureNode": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationMetricsRemaining": "Pogingen over: {count}",
+  "@verificationMetricsRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "secureKeyPasscode": "Beveiligingscode",
+  "warningHardwareLockout": "WAARSCHUWING: Volgende fout vergrendelt de beveiliging.",
+  "abort": "Afbreken",
+  "authenticate": "Verifiëren",
+  "searchPipelinesHint": "Beveiligde verbindingen zoeken...",
+  "zeroPipelinesDiscovered": "Geen verbindingen gevonden.",
+  "processingDecryption": "Ontsleutelen...",
+  "decrypting": "Ontsleutelen...",
+  "decryptionError": "[Ontsleutelfout]",
+  "cryptContainerSecure": "CRYPT-CONTAINER BEVEILIGD",
+  "connectAnAccount": "Account koppelen",
+  "username": "Gebruikersnaam",
+  "password": "Wachtwoord",
+  "enterMasterSecurityPassword": "Voer uw Masterwachtwoord in",
+  "pleaseFillAllFields": "Vul alle velden in",
+  "wrongUsernameOrPassword": "Onjuiste gebruikersnaam of wachtwoord",
+  "loginError": "Inlogfout: {error}",
+  "@loginError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dontHaveAnAccountSignUp": "Geen account? Registreren",
+  "myIdentity": "Mijn identiteit",
+  "scanToAddMe": "Scan om mij toe te voegen",
+  "shareProfileLink": "Profiel delen",
+  "addMeOnCrypt": "Voeg mij toe op CRYPT!\n\n{link}",
+  "@addMeOnCrypt": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "scanQr": "QR scannen",
+  "invalidCryptQrFormat": "Ongeldige CRYPT QR-code.",
+  "userScanned": "Gebruiker gescand!",
+  "addingUser": "{username} toevoegen...",
+  "@addingUser": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultUser": "Gebruiker",
+  "createAccount": "Account aanmaken",
+  "keepPasswordSecureHint": "Bewaar het veilig. Wachtwoord kan niet worden gewijzigd.",
+  "pleaseFillInAllFields": "Vul alle velden in",
+  "usernameExceedsLimit": "Gebruikersnaam max. 20 tekens",
+  "invalidUsernameCharacters": "Gebruik alleen letters, cijfers, _ of -.",
+  "weakPasswordNotice": "Gebruik 8+ tekens, 1 cijfer en 1 hoofdletter.",
+  "unableToGenerateUniqueUsername": "Kan geen unieke gebruikersnaam genereren.",
+  "accountCreated": "Account aangemaakt",
+  "yourUsernameIs": "Uw gebruikersnaam:\n\n{username}",
+  "@yourUsernameIs": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "usernameTakenAssignedTag": "Gebruikersnaam '{chosen}' is bezet.\n\nUw gebruikersnaam:\n\n{assigned}\n\nBewaar deze voor het inloggen.",
+  "@usernameTakenAssignedTag": {
+    "placeholders": {
+      "chosen": {
+        "type": "String"
+      },
+      "assigned": {
+        "type": "String"
+      }
+    }
+  },
+  "continueText": "Doorgaan",
+  "failedToGenerateIdentity": "Aanmaken van identiteit mislukt: {error}",
+  "@failedToGenerateIdentity": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeToCrypt": "Welkom bij CRYPT",
+  "signupDescription": "Maak een gebruikersnaam en wachtwoord aan om P2P-sleutels te genereren.",
+  "chooseAUsername": "Kies een gebruikersnaam",
+  "usernameHelperText": "Gebruik niet uw echte naam. Als deze bezet is, wordt een achtervoegsel toegevoegd.",
+  "masterAuthenticationRequired": "Master-authenticatie",
+  "verify": "Verifiëren",
+  "darkThemeMode": "Donker thema",
+  "secureConversations": "Beveiligde gesprekken",
+  "noActiveConversations": "Geen actieve chats. Start er een om vergrendelingen in te schakelen.",
+  "logout": "Uitloggen",
+  "wipeDeviceAndEscape": "APPARAAT WISSEN",
+  "falsePassword": "Verkeerd wachtwoord",
+  "accessSuspendedTimer": "Toegang opgeschort. Probeer het opnieuw over {time}.",
+  "@accessSuspendedTimer": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "selectSecureLockMethod": "Selecteer vergrendelingsmethode",
+  "selectSecureLockDescription": "Vergrendelen met vingerafdruk of 4-cijferige pincode?",
+  "fourDigitPin": "4-cijferige pincode",
+  "fingerprintUnlock": "Vingerafdruk 🔓",
+  "supportSoloDeveloper": "Ondersteun ontwikkelaar",
+  "maybeLater": "Misschien later",
+  "submitProof": "Bewijs indienen",
+  "couldNotOpenWallet": "Wallet kon niet worden geopend. Kopieer de onderstaande code.",
+  "proofSubmittedSnackbar": "Bewijs ingediend. Handmatige beoordeling: 24–48 uur (weekenden uitgesloten).",
+  "termsAndConditions": "Algemene voorwaarden",
+  "settingsTermsAndConditions": "Algemene voorwaarden",
+  "termsIntro": "CRYPT is een toepassing in een vroeg stadium om mensen rechtstreeks met elkaar in contact te brengen voor gesprekken. U bent verantwoordelijk voor het juiste gebruik van de applicatie en voor het veilig houden van uw accountgegevens.",
+  "termsConnectivity": "CRYPT maakt gebruik van onlinediensten om apparaten te helpen verbindingen te ontdekken en tot stand te brengen. Beschikbaarheid en verbindingsgedrag kunnen veranderen naarmate de applicatie zich ontwikkelt. Vertrouw alstublieft niet op CRYPT als uw enige communicatiemiddel.",
+  "termsAgreement": "Door verder te gaan, bevestigt u dat u CRYPT onder deze voorwaarden heeft gelezen en ermee akkoord gaat deze te gebruiken.",
+  "agreeTerms": "Ik ga akkoord met de Algemene Voorwaarden",
+  "agreeAndContinue": "Akkoord en doorgaan",
+  "beforeYouStart": "Voordat u begint",
+  "connected": "Aangesloten",
+  "connectFirstThenChat": "Maak eerst verbinding en chat dan",
+  "betaIntro": "CRYPT is een vroege bètaversie, dus de ervaring kan in toekomstige versies verbeteren.",
+  "walkieTalkieExplanation": "CRYPT werkt als een walkietalkie: beide mensen moeten tegelijkertijd online zijn en CRYPT open hebben om de verbinding tot stand te brengen.",
+  "howToUseCrypt": "CRYPT gebruiken:\n1. Scan de CRYPT QR-code van de andere persoon.\n2. Beide mensen hebben CRYPT open en online nodig.\n3. Wacht terwijl CRYPT de P2P-verbinding tot stand brengt.\n4. Wacht tot de status 'Verbinden...' verdwijnt en de verbinding tot stand is gebracht.\n5. Eenmaal verbonden, kunt u beginnen met chatten.",
+  "messageStorageExplanation": "Uw berichten zijn ontworpen om rechtstreeks tussen verbonden apparaten te reizen. CRYPT bewaart uw chatberichten niet op onze servers. De server helpt momenteel bij de verbinding en signalering, en de chatgeschiedenis wordt niet op de server opgeslagen. Als de andere persoon offline is, kan de huidige P2P-verbinding niet tot stand worden gebracht.",
+  "settingsAndSupportExplanation": "Ga naar Instellingen om uw CRYPT-ervaring aan te passen. Er komen binnenkort meer aanpassingsmogelijkheden.\n\nCRYPT steunen? Je vindt de donatieoptie in Instellingen.",
+  "saving": "Besparing...",
+  "continueToCrypt": "Ga verder naar CRYPT",
+  "showSplashScreen": "Laat het splash-scherm zien",
+  "retry": "Opnieuw proberen",
+  "connectionFailed": "Verbinding mislukt",
+  "connectionFailedDetails": "Verbinding mislukt. Beide apparaten moeten online zijn en CRYPT open om verbinding te kunnen maken.",
+  "gallery": "Galerij",
+  "alignQrCode": "LIJN QR-CODE UIT",
+  "scanFromGallery": "SCANNEN UIT GALERIJ",
+  "couldNotScanImage": "Kan afbeelding niet scannen.",
+  "couldNotShareQrCode": "Kan QR-code niet delen: {error}",
+  "newContact": "Nieuw contact: {username}",
+  "publicEncryptionKeyMissing": "Uw openbare coderingssleutel ontbreekt.",
+  "contactEncryptionKeyMissing": "De contactversleutelingssleutel ontbreekt.",
+  "localEncryptionKeyMissing": "Lokale coderingssleutel ontbreekt.",
+  "noQrCodeFound": "Er is geen QR-code gevonden in deze afbeelding.",
+  "shareQrCode": "Deel QR-code",
+  "@couldNotShareQrCode": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@newContact": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "supportIntro": "Hoi! 👋 Ik ben een solo-ontwikkelaar die hard aan CRYPT werkt. Ik heb geen budget of bedrijfsfinanciering. Ik vertrouw volledig op uw eerlijkheid en empathie om de app te blijven verbeteren en om ALTIJD GEEN ADVERTENTIES te garanderen.",
+  "chooseSupportAmount": "Kies uw prijs (schuif naar ondersteuning):",
+  "poorGang": "Ik ben een arme bende 🥀✌️",
+  "launchOfferMinimum": "Lanceringsaanbieding minimaal 🚀",
+  "buyMeCoffee": "Koop een koffie voor mij ☕",
+  "superSupporter": "Superondersteuner 🔥",
+  "feature": "Functie",
+  "freeTier": "Gratis niveau",
+  "premium": "Premie",
+  "chatLocks": "Chatsloten",
+  "maxOneRoom": "Maximaal 1 kamer",
+  "unlimited": "Onbeperkt",
+  "biometrics": "Biometrie",
+  "disabled": "🚫 Uitgeschakeld",
+  "supportWithSats": "Ondersteuning met {amount} sats (Phoenix)",
+  "boltOffer": "⚡ BOLT12-betalingsaanbod • Tik om te kopiëren",
+  "boltOfferCopied": "BOLT12-betalingsaanbod gekopieerd",
+  "tapToCopyBoltOffer": "Tik om het BOLT12-betalingsaanbod te kopiëren",
+  "simpleInstructionsToUnlock": "📬 Eenvoudige instructies om te ontgrendelen:",
+  "unlockInstructions": "1. Betaal met Phoenix Wallet op Android (minimaal 7.500 om te ontgrendelen – meer wordt altijd op prijs gesteld).\n2. Maak een screenshot van uw succesvolle transactiebevestigingsscherm.\n3. E-mail die schermafbeelding naar jounaidnadirmed@gmail.com en vertel mij uw unieke accountgebruikersnaam: '{username}', zodat ik weet wie heeft betaald.\n4. Typ iets in het onderstaande vak om uw verzoek op dit apparaat op te slaan:",
+  "supportRequestHint": "Typ hier uw naam of transactiegegevens...",
+  "@supportWithSats": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@unlockInstructions": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "loadingChats": "Chatberichten laden...",
+  "noChatsYetTitle": "Nog geen chats",
+  "noChatsYetHint": "Een chat start wanneer u de CRYPT QR-code van de andere persoon scant. Open uw identiteitspagina om de uwe te delen, zodat zij deze kunnen scannen.",
+  "scanQrToStartChat": "Scan een QR-code",
+  "noChatsMatchSearch": "Er zijn geen chats die overeenkomen met uw zoekopdracht",
+  "noChatsMatchSearchHint": "Probeer een andere naam of wis de zoekopdracht om elke chat te zien.",
+  "requestSentTitle": "Verzoek verzonden",
+  "requestSentBody": "Uw verzoek ging naar {username}. Wacht alstublieft terwijl ze het accepteren.",
+  "requestSentKeepOpen": "De chat wordt geopend zodra ze accepteren. Houd CRYPT open op dit apparaat, zodat u het niet mist.",
+  "requestSentGotIt": "Ik heb het",
+  "scanCouldNotReadCode": "Die code kon niet worden gelezen. Scan een CRYPT QR-code.",
+  "scanMissingTheirIdentity": "Die code mist de identiteit van de persoon. Scan de code van hun identiteitspagina.",
+  "scanOwnIdentityMissing": "Uw eigen coderingssleutel ontbreekt. Meld u af en weer aan en scan opnieuw.",
+  "noLightningWalletFound": "Geen Lightning-portemonnee gevonden. Installeer er een, of kopieer het adres en plak het in een portemonnee.",
+  "settingsSectionAppearance": "Uiterlijk",
+  "settingsSectionPrivacy": "Privacy en veiligheid",
+  "settingsSectionPremium": "Premie",
+  "settingsSectionHelp": "Hulp en juridisch",
+  "settingsSectionAdministration": "Administratie",
+  "settingsSectionAccount": "Rekening",
+  "settingsProtectTitle": "Bescherm instellingen met een hoofdwachtwoord",
+  "settingsProtectSubtitle": "Wachtwoord vereisen om toegang te krijgen tot de instellingen",
+  "chatLockSetPinSubtitle": "Tik om uw eigen pincode voor deze chat in te stellen",
+  "premiumTileTitle": "Ontvang levenslange Premium",
+  "premiumActiveSubtitle": "Premium is ingeschakeld voor uw account",
+  "premiumPendingSubtitle": "Wachten tot een beheerder uw screenshot beoordeelt",
+  "premiumHowItWorks": "Hoe premium werkt",
+  "reportProblemTitle": "Meld een probleem",
+  "reportProblemSubtitle": "Bugs, misbruik of spam",
+  "adminAccessTitle": "Beheerderstoegang",
+  "adminAccessSubtitle": "Voer uw beheerderscode in om het paneel te openen",
+  "chatLockOwnCodeSubtitle": "{method} — eigen code, alleen deze chat",
+  "premiumPayOnceSubtitle": "{amount} één keer met uw Lightning-portemonnee en stuur vervolgens een screenshot",
+  "premiumPendingBody": "Je screenshot is binnen. Een beheerder controleert het en premium wordt binnen voor je account ingeschakeld {window}.",
+  "premiumHowItWorksBody": "1. Betalen {amount} met {method}, of {wallet}.\n2. Maak een screenshot van de betalingsbevestiging.\n3. Verstuur het vanaf Betalingsbewijs indienen.\n4. Premium wordt ingeschakeld en blijft levenslang actief.\n\nCRYPT is gebouwd door een solo-ontwikkelaar en dit is het hele aanbod: één betaling, geen abonnement.",
+  "reportIntro": "Vertel ons wat er is gebeurd. Als u een andere persoon rapporteert, voeg dan de gebruikersnaam toe, zodat we actie kunnen ondernemen op het juiste account.",
+  "reportSent": "Rapport verzonden. Bedankt.",
+  "reportSendFailed": "Kan het rapport niet verzenden.",
+  "reportTypeLabel": "Type rapport",
+  "reportCategoryBug": "Fout",
+  "reportCategoryAbuse": "Misbruik",
+  "reportCategorySpam": "Spam",
+  "reportCategoryOther": "Anders",
+  "reportUsernameLabel": "Hun gebruikersnaam (optioneel)",
+  "reportUsernameHint": "bijv. iemand_jij_wil_gerapporteerd hebben",
+  "reportDetailsLabel": "Wat is er gebeurd?",
+  "reportScreenshotsLabel": "Schermafbeeldingen",
+  "reportAddScreenshot": "Voeg schermafbeelding toe",
+  "reportSendButton": "Rapport verzenden",
+  "reportPrivacyNote": "Rapporten worden beoordeeld door een beheerder. Schermafbeeldingen worden privé opgeslagen en zijn alleen zichtbaar voor moderators.",
+  "premiumOfferSummary": "{amount} eenmaal, {lifetime}.",
+  "premiumOfferBody": "Geen abonnement en niets om te verlengen. Betaal met {method}, stuur een screenshot van de bevestiging en premium wordt binnen ingeschakeld {window}.",
+  "premiumSoloNote": "CRYPT is gebouwd door een solo-ontwikkelaar. Premium zorgt ervoor dat het advertentievrij blijft en actief wordt onderhouden.",
+  "premiumStepPay": "Betaal met uw portemonnee",
+  "premiumLightningAddressLabel": "Lightning-adres",
+  "premiumOpenWallet": "Portemonnee openen",
+  "premiumCopyAddress": "Kopieer adres",
+  "premiumWorksWith": "Werkt met Phoenix en elke andere Lightning-portemonnee.",
+  "premiumStepScreenshot": "Stuur uw schermafbeelding",
+  "premiumScreenshotHint": "Maak een screenshot van de betalingsbevestiging in uw Lightning-portemonnee en voeg deze hieronder toe.",
+  "premiumAttachScreenshot": "Schermafbeelding bijvoegen",
+  "premiumReplaceScreenshot": "Schermafbeelding vervangen",
+  "premiumStepAmount": "Bevestig het bedrag",
+  "premiumAmountLabel": "Bedrag dat u heeft betaald (USD)",
+  "premiumNoteLabel": "Opmerking (optioneel)",
+  "premiumSendProof": "Stuur mijn bewijs",
+  "premiumAddressCopied": "Lightning-adres gekopieerd.",
+  "premiumAttachConfirmation": "Voeg een screenshot toe van uw betalingsbevestiging.",
+  "premiumSendProofFailed": "Kan het betalingsbewijs niet verzenden.",
+  "premiumAmountHelper": "Minimale {amount}.",
+  "premiumActivationNote": "Activering duurt {window}.",
+  "premiumProofReceived": "Bewijs ontvangen. Premium is binnen ingeschakeld {window}.",
+  "premiumTableFeature": "Functie",
+  "premiumTableFree": "Gratis",
+  "premiumTablePremium": "Premie",
+  "premiumTableEncrypted": "Gecodeerde peer-to-peer-berichten",
+  "premiumTableMessagesStay": "Berichten blijven op uw apparaten staan",
+  "premiumTableChatLocks": "Chats vergrendeld met uw eigen pincode",
+  "premiumTableFingerprint": "Ontgrendel met vingerafdruk of gezicht",
+  "premiumTablePrice": "Prijs",
+  "premiumTableAccess": "Toegang",
+  "premiumTableIncluded": "Inbegrepen",
+  "premiumTableOneChat": "1 gesprek",
+  "premiumTableUnlimited": "Onbeperkt",
+  "premiumTableNotIncluded": "Niet inbegrepen",
+  "premiumTableFreeValue": "Gratis",
+  "premiumTableWhileFree": "Terwijl de app gratis is",
+  "premiumTableLifetime": "Levenslang",
+  "premiumTableOnePayment": "Eén betaling van {amount}",
+  "premiumPaymentOneTime": "Eén betaling van {amount} en de Premium is van jou voor het leven. Er is geen abonnement en er hoeft niets te worden verlengd.",
+  "settingsSaveFailed": "Kan die instelling niet opslaan. Probeer het opnieuw.",
+  "settingsLockFailed": "Kan deze chat niet vergrendelen. Probeer het opnieuw.",
+  "settingsUnlockFailed": "Kan deze chat niet ontgrendelen. Probeer het opnieuw.",
+  "pinSetTitle": "Stel een pincode in voor {chat}",
+  "pinConfirmTitle": "Bevestig de pincode voor {chat}",
+  "pinSetHelper": "Deze pincode wordt geopend {chat} alleen. Elke chat heeft zijn eigen pincode, door jou gekozen. Er is geen enkele code voor de app.",
+  "pinMismatch": "De pincodes kwamen niet overeen. Vergrendeling niet ingeschakeld.",
+  "biometricNotSetUp": "Er is geen vingerafdruk of gezichtsontgrendeling ingesteld op dit apparaat.",
+  "biometricVerifyFailed": "Kan niet verifiëren dat jij het bent op dit apparaat.",
+  "lightningAddressCopied": "Lightning-adres gekopieerd. Plak het in een portemonnee om te betalen.",
+  "accountSuspended": "Account opgeschort",
+  "premiumLifetimeAccess": "Levenslange premiumtoegang",
+  "premiumActivationStep1": "Betalen {amount} van {method} naar het Lightning-adres hierboven.",
+  "premiumActivationStep2": "Maak een screenshot van de betalingsbevestiging en stuur deze mee als betalingsbewijs.",
+  "pinFourDigits": "Voer precies 4 cijfers in.",
+  "scanOwnCode": "Dat is je eigen code. Scan de CRYPT-code van iemand anders om een ​​chat met hem/haar te starten.",
+  "couldNotGenerateQrImage": "Kon geen QR-afbeelding genereren",
+  "conversationUpdateFailed": "Gespreksupdate mislukt. Probeer het opnieuw.",
+  "conversationCreationFailed": "Het maken van een gesprek is mislukt. Probeer het opnieuw.",
+  "accountSuspendedByAdmin": "Dit account is opgeschort door een beheerder.",
+  "conversationRequestFailedTitle": "Kan geen verbinding maken",
+  "conversationRequestFailedOwnUsernameMissing": "Je account heeft geen gebruikersnaam. Log uit en weer in en probeer het opnieuw.",
+  "conversationRequestFailedOwnIdentityMissing": "Je eigen versleutelingssleutel ontbreekt. Log uit en weer in en probeer het opnieuw.",
+  "conversationRequestFailedIdMismatch": "Die code hoort niet bij deze verbinding. Scan de code opnieuw vanaf hun identiteitspagina.",
+  "conversationRequestFailedSignaling": "De server was niet bereikbaar om dit verzoek te accepteren. Controleer je verbinding en probeer het opnieuw.",
+  "premiumYourLightningWallet": "uw Lightning-portemonnee",
+  "premiumActivationWindow": "24-48 uur (exclusief weekenden)",
+  "premiumLockLimitMessage": "Je gratis account vergrendelt al één chat. Premium vergrendelt elke chat die je hebt en laat elke chat openen met je vingerafdruk of gezicht in plaats van met een pincode.",
+  "premiumPayWithWallet": "Betaal {amount} met uw portemonnee",
+  "premiumTapToCopyAddress": "Tik om het Lightning-adres te kopiëren",
+  "fingerprintPremiumNote": "Ontgrendeling met vingerafdruk is een premiumfunctie. Hoe dan ook, de code die je instelt, hoort alleen bij deze ene chat.",
+  "thisChat": "dit praatje",
+  "directP2pEncrypted": "Directe P2P · end-to-end gecodeerd",
+  "directP2pStoppedAtStep": "Directe P2P · gestopt bij stap {step}",
+  "directP2pStepOf": "Directe P2P · stap {step} van {total}",
+  "handshakeStepIdentity": "Identiteit",
+  "handshakeStepPeer": "Gesprekspartner",
+  "handshakeStepOffer": "Aanbieding",
+  "handshakeStepAnswer": "Antwoord",
+  "handshakeStepIce": "IJS",
+  "handshakeStepSecure": "Veilig",
+  "traceIdentityReady": "identiteit klaar",
+  "tracePeerReady": "peer-verbinding gereed",
+  "traceChannelOpen": "DATAKANAAL OPEN",
+  "traceOfferSent": "aanbieding verzonden naar {username}",
+  "traceHandshakeFailed": "handdruk mislukt, wederopbouw",
+  "traceOfferReceived": "aanbod ontvangen",
+  "traceAnswerSent": "antwoord verzonden",
+  "traceAnswerApplying": "antwoord ontvangen en toegepast",
+  "traceAnswerApplied": "antwoord toegepast",
+  "traceCandidateReceived": "kandidaat ontvangen",
+  "reportValidationTooShort": "Beschrijf het probleem in minimaal 10 tekens.",
+  "reportValidationTooLong": "Houd de beschrijving onder de 4000 tekens.",
+  "reportValidationInvalidUsername": "Die gebruikersnaam bevat tekens die niet zijn toegestaan.",
+  "reportValidationTooManyScreenshots": "Je kunt maximaal 4 screenshots bijvoegen.",
+  "reportValidationEmpty": "Niets te melden.",
+  "proofValidationEmpty": "Niets om in te dienen.",
+  "proofValidationAmountMissing": "Voer het bedrag in dat u heeft betaald.",
+  "proofValidationAmountBelowMin": "De minimale betaling is $ 5 USD.",
+  "proofValidationAmountTooLarge": "Dat bedrag is te groot.",
+  "proofValidationAmountInvalid": "Dat bedrag is geen geldig getal.",
+  "proofValidationMethodMissing": "Kies hoe u betaald heeft.",
+  "proofValidationReferenceMissing": "Voer de transactiereferentie uit uw kassabon in.",
+  "proofValidationReferenceTooLong": "Die verwijzing is te lang.",
+  "proofValidationNoteTooLong": "Houd de notitie kleiner dan 500 tekens.",
+  "chatLockBiometricFailed": "Deze chat is vergrendeld met je vingerafdruk of gezichtsontgrendeling, en die controle is niet geslaagd. Schakel het slot uit in Instellingen als u zonder slot naar binnen wilt."
 }

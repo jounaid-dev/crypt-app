@@ -968,4 +968,146 @@ class AppLocalizationsGu extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'આ વિનંતી સ્વીકારવા સર્વર સુધી પહોંચી શકાયું નથી. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.';
+
+  @override
+  String get premiumYourLightningWallet => 'તમારું લાઈટનિંગ વૉલેટ';
+
+  @override
+  String get premiumActivationWindow => '24-48 કલાક (સપ્તાહના અંતે સિવાય)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'તમારું મફત એકાઉન્ટ પહેલેથી જ એક ચેટને લૉક કરે છે. પ્રીમિયમ તમારી પાસેની દરેક ચેટને લૉક કરે છે અને દરેકને PIN ને બદલે તમારી ફિંગરપ્રિન્ટ અથવા ચહેરા વડે ખોલવા દે છે.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'તમારા વૉલેટ વડે $amount ચૂકવો';
+  }
+
+  @override
+  String get premiumTapToCopyAddress =>
+      'લાઈટનિંગ એડ્રેસ કૉપિ કરવા માટે ટૅપ કરો';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'ફિંગરપ્રિન્ટ અનલોક એ પ્રીમિયમ ફીચર છે. કોઈપણ રીતે, તમે સેટ કરેલ કોડ ફક્ત આ એક ચેટનો છે.';
+
+  @override
+  String get thisChat => 'આ ચેટ';
+
+  @override
+  String get directP2pEncrypted => 'ડાયરેક્ટ P2P · એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'ડાયરેક્ટ P2P · સ્ટેપ $step પર અટક્યું';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'ડાયરેક્ટ P2P · સ્ટેપ $step નું $total';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'ઓળખ';
+
+  @override
+  String get handshakeStepPeer => 'પીઅર';
+
+  @override
+  String get handshakeStepOffer => 'ઓફર';
+
+  @override
+  String get handshakeStepAnswer => 'જવાબ આપો';
+
+  @override
+  String get handshakeStepIce => 'આઈસીઈ';
+
+  @override
+  String get handshakeStepSecure => 'સુરક્ષિત';
+
+  @override
+  String get traceIdentityReady => 'ઓળખ તૈયાર છે';
+
+  @override
+  String get tracePeerReady => 'પીઅર કનેક્શન તૈયાર છે';
+
+  @override
+  String get traceChannelOpen => 'ડેટા ચેનલ ખોલો';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'ઓફર $username પર મોકલી';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'હેન્ડશેક નિષ્ફળ, પુનઃનિર્માણ';
+
+  @override
+  String get traceOfferReceived => 'ઓફર મળી';
+
+  @override
+  String get traceAnswerSent => 'જવાબ મોકલ્યો';
+
+  @override
+  String get traceAnswerApplying => 'જવાબ પ્રાપ્ત થયો અને લાગુ થઈ રહ્યો છે';
+
+  @override
+  String get traceAnswerApplied => 'જવાબ લાગુ';
+
+  @override
+  String get traceCandidateReceived => 'ઉમેદવાર પ્રાપ્ત થયો';
+
+  @override
+  String get reportValidationTooShort =>
+      'કૃપા કરીને ઓછામાં ઓછા 10 અક્ષરોમાં સમસ્યાનું વર્ણન કરો.';
+
+  @override
+  String get reportValidationTooLong =>
+      'કૃપા કરીને વર્ણનને 4000 અક્ષરોની નીચે રાખો.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'તે વપરાશકર્તાનામમાં એવા અક્ષરો છે જેને મંજૂરી નથી.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'તમે વધુમાં વધુ 4 સ્ક્રીનશોટ જોડી શકો છો.';
+
+  @override
+  String get reportValidationEmpty => 'જાણ કરવા માટે કંઈ નથી.';
+
+  @override
+  String get proofValidationEmpty => 'સબમિટ કરવા માટે કંઈ નથી.';
+
+  @override
+  String get proofValidationAmountMissing => 'તમે ચૂકવેલ રકમ દાખલ કરો.';
+
+  @override
+  String get proofValidationAmountBelowMin => 'ન્યૂનતમ ચુકવણી \$5 USD છે.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'તે રકમ ખૂબ મોટી છે.';
+
+  @override
+  String get proofValidationAmountInvalid => 'તે રકમ માન્ય નંબર નથી.';
+
+  @override
+  String get proofValidationMethodMissing =>
+      'તમે કેવી રીતે ચૂકવણી કરો છો તે પસંદ કરો.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'તમારી રસીદમાંથી વ્યવહાર સંદર્ભ દાખલ કરો.';
+
+  @override
+  String get proofValidationReferenceTooLong => 'તે સંદર્ભ ઘણો લાંબો છે.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'કૃપા કરીને નોંધને 500 અક્ષરોની નીચે રાખો.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'આ ચેટ તમારી ફિંગરપ્રિન્ટ અથવા ફેસ અનલૉક વડે લૉક કરેલ છે અને તે ચેક પાસ થયો નથી. જો તમારે તેના વિના અંદર જવાની જરૂર હોય તો સેટિંગ્સમાં લોકને બંધ કરો.';
 }

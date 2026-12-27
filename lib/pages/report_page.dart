@@ -25,9 +25,43 @@ class _ReportPageState extends State<ReportPage> {
 
   final List<Uint8List> _screenshots = <Uint8List>[];
 
+  final ImagePicker _picker = ImagePicker();
+
   ReportCategory _category = ReportCategory.bug;
 
   bool _submitting = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _recoverLostImage();
+  }
+
+  /// Recovers an image when Android killed the app while the gallery was open.
+  Future<void> _recoverLostImage() async {
+    try {
+      final LostDataResponse response = await _picker.retrieveLostData();
+
+      if (response.isEmpty) return;
+
+      final XFile? file = response.file ??
+          (response.files != null && response.files!.isNotEmpty
+              ? response.files!.first
+              : null);
+
+      if (file == null) return;
+
+      final Uint8List bytes = await file.readAsBytes();
+
+      if (!mounted || bytes.isEmpty) return;
+
+      setState(() {
+        if (_screenshots.length < ModerationValidation.maxScreenshots) {
+          _screenshots.add(bytes);
+        }
+      });
+    } catch (_) {}
+  }
 
   @override
   void dispose() {
@@ -41,9 +75,7 @@ class _ReportPageState extends State<ReportPage> {
       return;
     }
 
-    final ImagePicker picker = ImagePicker();
-
-    final XFile? picked = await picker.pickImage(
+    final XFile? picked = await _picker.pickImage(
       source: ImageSource.gallery,
       maxWidth: 1600,
       imageQuality: 85,
@@ -53,7 +85,7 @@ class _ReportPageState extends State<ReportPage> {
 
     final Uint8List bytes = await picked.readAsBytes();
 
-    if (!mounted) return;
+    if (!mounted || bytes.isEmpty) return;
 
     setState(() {
       _screenshots.add(bytes);
@@ -74,7 +106,8 @@ class _ReportPageState extends State<ReportPage> {
     );
 
     if (error != null) {
-      _showError(error.message);
+      final loc = AppLocalizations.of(context)!;
+      _showError(_reportErrorText(loc, error));
       return;
     }
 
@@ -227,8 +260,10 @@ class _ReportPageState extends State<ReportPage> {
                   if (text.isEmpty) return null;
 
                   if (!ModerationValidation.isValidUsername(text)) {
-                    return ReportValidationError
-                        .invalidReportedUsername.message;
+                    return _reportErrorText(
+                      loc,
+                      ReportValidationError.invalidReportedUsername,
+                    );
                   }
 
                   return null;
@@ -253,7 +288,7 @@ class _ReportPageState extends State<ReportPage> {
                     reportedUsername: _reportedController.text,
                   );
 
-                  return error?.message;
+                  return error == null ? null : _reportErrorText(loc, error);
                 },
               ),
 
@@ -362,6 +397,24 @@ class _ReportPageState extends State<ReportPage> {
         ),
       ),
     );
+  }
+}
+
+String _reportErrorText(
+  AppLocalizations loc,
+  ReportValidationError error,
+) {
+  switch (error) {
+    case ReportValidationError.tooShort:
+      return loc.reportValidationTooShort;
+    case ReportValidationError.detailsTooLong:
+      return loc.reportValidationTooLong;
+    case ReportValidationError.invalidReportedUsername:
+      return loc.reportValidationInvalidUsername;
+    case ReportValidationError.tooManyScreenshots:
+      return loc.reportValidationTooManyScreenshots;
+    case ReportValidationError.empty:
+      return loc.reportValidationEmpty;
   }
 }
 

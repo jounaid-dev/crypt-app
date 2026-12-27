@@ -1,416 +1,457 @@
 {
-    "@@locale": "gu",
-    "appName": "CRYPT",
-    "welcome": "સ્વાગત છે",
-    "login": "લોગ ઇન",
-    "signup": "સાઇન અપ",
-    "settings": "સેટિંગ્સ",
-    "chats": "ચેટ્સ",
-    "typeMessage": "સંદેશ લખો...",
-    "send": "મોકલો",
-    "p2p": "P2P",
-    "connecting": "કનેક્ટ થઈ રહ્યું છે...",
-    "connectingP2p": "P2P સાથે કનેક્ટ થઈ રહ્યું છે...",
-    "p2pConnectionNotReady": "P2P તૈયાર નથી.",
-    "searchLanguage": "ભાષા શોધો...",
-    "language": "ભાષા",
-    "forceEscapeSignOutTitle": "ઇમરજન્સી લોગ આઉટ કરવું છે?",
-    "forceEscapeSignOutContent": "ચેતવણી: આ ઉપકરણનો તમામ ડેટા ભૂંસી નાખવામાં આવશે.",
-    "cancel": "રદ કરો",
-    "wipeDevice": "ઉપકરણ ભૂંસી નાખો",
-    "accountDestructionAlertTitle": "એકાઉન્ટ કાઢી નાખવું",
-    "accountDestructionWarning": "ચેતવણી: ઉપકરણનો ડેટા અને રિમોટ સંદેશાઓ ભૂંસી નાખવામાં આવશે.",
-    "accountDestructionCriticalNotice": "મહત્વપૂર્ણ: ખોટા કોડ સિસ્ટમને લૉક કરી દેશે. તમારો એકાઉન્ટ પાસવર્ડ અથવા ઇમરજન્સી એસ્કેપનો ઉપયોગ કરો.",
-    "verificationSecurityKey": "સુરક્ષા કી: {code}",
-    "@verificationSecurityKey": {
-        "placeholders": {
-            "code": {
-                "type": "String"
-            }
-        }
-    },
-    "copyDigitsHint": "ઉપરના 5 અંકો કૉપી કરો",
-    "codeMismatchNotice": "કોડ ખોટો છે. તમારો માસ્ટર પાસવર્ડ દાખલ કરો અથવા 10 મિનિટ રાહ જુઓ.",
-    "accountPasswordLabel": "એકાઉન્ટ પાસવર્ડ",
-    "deleteEverythingPermanently": "બધું કાયમ માટે કાઢી નાખો",
-    "escapeAndPurgeDeviceData": "એસ્કેપ કરો અને ડેટા ભૂંસી નાખો",
-    "addContact": "સંપર્ક ઉમેરો",
-    "addContactConfirmation": "આ સંપર્ક ઉમેરવો છે?",
-    "noMessagesYet": "હજી કોઈ સંદેશ નથી",
-    "addNewContact": "નવો સંપર્ક",
-    "usernameLabel": "યુઝરનેમ",
-    "nicknameOptionalLabel": "ઉપનામ (વૈકલ્પિક)",
-    "add": "ઉમેરો",
-    "usernameCannotBeEmpty": "યુઝરનેમ જરૂરી છે",
-    "contactAlreadyExists": "સંપર્ક '{name}' પહેલેથી જ અસ્તિત્વમાં છે.",
-    "@contactAlreadyExists": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "userNotFoundOnRegistry": "યુઝર '{name}' મળ્યો નથી. શેર કરેલી સિક્રેટ કી ઉપલબ્ધ નથી.",
-    "@userNotFoundOnRegistry": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "successfullyAddedContact": "{name} સફળતાપૂર્વક ઉમેરવામાં આવ્યો!",
-    "@successfullyAddedContact": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "contacts": "સંપર્કો",
-    "noContactsYet": "હજી કોઈ સંપર્ક નથી",
-    "securityLockoutActive": "સુરક્ષા લૉક",
-    "tooManyAttemptsFrozen": "ઘણા બધા પ્રયાસો. {minutes} મિનિટ માટે લૉક.",
-    "@tooManyAttemptsFrozen": {
-        "placeholders": {
-            "minutes": {
-                "type": "int"
-            }
-        }
-    },
-    "acknowledge": "સમજાયું",
-    "accessBlocked": "ઍક્સેસ બ્લૉક કરવામાં આવ્યો",
-    "accessSuspended": "5 ખોટા પ્રયાસો. {minutes} મિનિટ માટે ઍક્સેસ સ્થગિત.",
-    "@accessSuspended": {
-        "placeholders": {
-            "minutes": {
-                "type": "int"
-            }
-        }
-    },
-    "ok": "બરાબર",
-    "unlockSecureNode": "અનલૉક કરો: {username}",
-    "@unlockSecureNode": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "verificationMetricsRemaining": "બાકી પ્રયાસો: {count}",
-    "@verificationMetricsRemaining": {
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "secureKeyPasscode": "સુરક્ષા પાસકોડ",
-    "warningHardwareLockout": "ચેતવણી: આગામી નિષ્ફળ પ્રયાસ સુરક્ષા લૉક સક્રિય કરશે.",
-    "abort": "રદ કરો",
-    "authenticate": "પ્રમાણિત કરો",
-    "searchPipelinesHint": "સુરક્ષિત કનેક્શનો શોધો...",
-    "zeroPipelinesDiscovered": "કોઈ કનેક્શન મળ્યું નથી.",
-    "processingDecryption": "ડિક્રિપ્ટ થઈ રહ્યું છે...",
-    "decrypting": "ડિક્રિપ્ટ થઈ રહ્યું છે...",
-    "decryptionError": "[ડિક્રિપ્શન ભૂલ]",
-    "cryptContainerSecure": "CRYPT સુરક્ષિત છે",
-    "connectAnAccount": "એકાઉન્ટ કનેક્ટ કરો",
-    "username": "યુઝરનેમ",
-    "password": "પાસવર્ડ",
-    "enterMasterSecurityPassword": "તમારો માસ્ટર પાસવર્ડ દાખલ કરો",
-    "pleaseFillAllFields": "કૃપા કરીને બધા ફીલ્ડ ભરો",
-    "wrongUsernameOrPassword": "ખોટો યુઝરનેમ અથવા પાસવર્ડ",
-    "loginError": "લૉગિન ભૂલ: {error}",
-    "@loginError": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "dontHaveAnAccountSignUp": "એકાઉન્ટ નથી? સાઇન અપ કરો",
-    "myIdentity": "મારી ઓળખ",
-    "scanToAddMe": "મને ઉમેરવા માટે સ્કેન કરો",
-    "shareProfileLink": "પ્રોફાઇલ શેર કરો",
-    "addMeOnCrypt": "મને CRYPT પર ઉમેરો!\n\n{link}",
-    "@addMeOnCrypt": {
-        "placeholders": {
-            "link": {
-                "type": "String"
-            }
-        }
-    },
-    "scanQr": "QR સ્કેન કરો",
-    "invalidCryptQrFormat": "અમાન્ય CRYPT QR કોડ.",
-    "userScanned": "યુઝર સ્કેન થયો!",
-    "addingUser": "{username} ઉમેરવામાં આવી રહ્યો છે...",
-    "@addingUser": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "defaultUser": "યુઝર",
-    "createAccount": "એકાઉન્ટ બનાવો",
-    "keepPasswordSecureHint": "તેને સુરક્ષિત રાખો. પાસવર્ડ બદલી શકાશે નહીં.",
-    "pleaseFillInAllFields": "કૃપા કરીને બધા ફીલ્ડ ભરો",
-    "usernameExceedsLimit": "યુઝરનેમ વધુમાં વધુ 20 અક્ષરોનું હોઈ શકે છે",
-    "invalidUsernameCharacters": "ફક્ત અક્ષરો, સંખ્યાઓ, _ અથવા - નો ઉપયોગ કરો.",
-    "weakPasswordNotice": "8+ અક્ષરો, 1 સંખ્યા અને 1 મોટો અક્ષર વાપરો.",
-    "unableToGenerateUniqueUsername": "અનન્ય યુઝરનેમ બનાવી શકાયું નથી.",
-    "accountCreated": "એકાઉન્ટ બનાવાયું",
-    "yourUsernameIs": "તમારું યુઝરનેમ:\n\n{username}",
-    "@yourUsernameIs": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "usernameTakenAssignedTag": "યુઝરનેમ '{chosen}' પહેલેથી જ લેવામાં આવ્યું છે.\n\nતમારું યુઝરનેમ:\n\n{assigned}\n\nલૉગિન માટે તેને સાચવી રાખો.",
-    "@usernameTakenAssignedTag": {
-        "placeholders": {
-            "chosen": {
-                "type": "String"
-            },
-            "assigned": {
-                "type": "String"
-            }
-        }
-    },
-    "continueText": "ચાલુ રાખો",
-    "failedToGenerateIdentity": "ઓળખ બનાવવામાં નિષ્ફળતા: {error}",
-    "@failedToGenerateIdentity": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "welcomeToCrypt": "CRYPT માં આપનું સ્વાગત છે",
-    "signupDescription": "P2P કી બનાવવા માટે યુઝરનેમ અને પાસવર્ડ બનાવો.",
-    "chooseAUsername": "યુઝરનેમ પસંદ કરો",
-    "usernameHelperText": "તમારું સાચું નામ વાપરશો નહીં. નામ પહેલેથી લેવામાં આવ્યું હોય તો suffix ઉમેરવામાં આવશે.",
-    "masterAuthenticationRequired": "માસ્ટર ઓથેન્ટિકેશન",
-    "verify": "ચકાસો",
-    "darkThemeMode": "ડાર્ક થીમ",
-    "secureConversations": "સુરક્ષિત વાતચીત",
-    "noActiveConversations": "કોઈ સક્રિય ચેટ નથી. લૉક સક્રિય કરવા માટે એક ચેટ શરૂ કરો.",
-    "logout": "લૉગ આઉટ",
-    "wipeDeviceAndEscape": "ઉપકરણ ભૂંસી નાખો",
-    "falsePassword": "ખોટો પાસવર્ડ",
-    "accessSuspendedTimer": "ઍક્સેસ સ્થગિત છે. {time} પછી ફરી પ્રયાસ કરો.",
-    "@accessSuspendedTimer": {
-        "placeholders": {
-            "time": {
-                "type": "String"
-            }
-        }
-    },
-    "selectSecureLockMethod": "લૉક પદ્ધતિ પસંદ કરો",
-    "selectSecureLockDescription": "ફિંગરપ્રિન્ટ અથવા 4-અંકના PINથી લૉક કરવું છે?",
-    "fourDigitPin": "4-અંકનો PIN",
-    "fingerprintUnlock": "ફિંગરપ્રિન્ટ 🔓",
-    "supportSoloDeveloper": "ડેવલપરને સપોર્ટ કરો",
-    "maybeLater": "કદાચ પછી",
-    "submitProof": "પુરાવો સબમિટ કરો",
-    "couldNotOpenWallet": "વૉલેટ ખોલી શકાયું નથી. નીચેનો કોડ કૉપી કરો.",
-    "proofSubmittedSnackbar": "પુરાવો સબમિટ થયો. મેન્યુઅલ સમીક્ષા માટે 24–48 કલાક લાગી શકે છે (સપ્તાહાંત સિવાય). તમે એપનો સામાન્ય રીતે ઉપયોગ ચાલુ રાખી શકો છો.",
-    "termsAndConditions": "નિયમો અને શરતો",
-    "settingsTermsAndConditions": "નિયમો અને શરતો",
-    "termsIntro": "CRYPT એ લોકોને વાતચીત માટે સીધા જોડવા માટેની પ્રારંભિક તબક્કાની એપ્લિકેશન છે. એપ્લિકેશનનો યોગ્ય ઉપયોગ કરવા અને તમારા એકાઉન્ટ ઓળખપત્રોને સુરક્ષિત રાખવા માટે તમે જવાબદાર છો.",
-    "termsConnectivity": "CRYPT ઉપકરણોને શોધવા અને જોડાણો સ્થાપિત કરવામાં મદદ કરવા માટે ઑનલાઇન સેવાઓનો ઉપયોગ કરે છે. ઉપલબ્ધતા અને જોડાણની વર્તણૂક જેમ જેમ એપ્લિકેશન વિકસિત થાય છે તેમ તેમ બદલાઈ શકે છે. કૃપા કરીને તમારા સંદેશાવ્યવહારના એકમાત્ર માધ્યમ તરીકે CRYPT પર આધાર રાખશો નહીં.",
-    "termsAgreement": "ચાલુ રાખીને, તમે પુષ્ટિ કરો છો કે તમે આ શરતો હેઠળ CRYPT નો ઉપયોગ કરવા માટે વાંચ્યું છે અને સંમત છો.",
-    "agreeTerms": "હું નિયમો અને શરતોથી સંમત છું",
-    "agreeAndContinue": "સંમત થાઓ અને ચાલુ રાખો",
-    "beforeYouStart": "તમે પ્રારંભ કરો તે પહેલાં",
-    "connected": "કનેક્ટેડ",
-    "connectFirstThenChat": "પહેલા કનેક્ટ કરો, પછી ચેટ કરો",
-    "betaIntro": "CRYPT એ પ્રારંભિક બીટા સંસ્કરણ છે, તેથી ભાવિ સંસ્કરણોમાં અનુભવ સુધરી શકે છે.",
-    "walkieTalkieExplanation": "CRYPT વૉકી-ટૉકીની જેમ કામ કરે છે: કનેક્શન સ્થાપિત કરવા માટે બંને લોકો ઑનલાઇન હોવા જોઈએ અને એક જ સમયે CRYPT ખુલ્લું હોવું જરૂરી છે.",
-    "howToUseCrypt": "CRYPT નો ઉપયોગ કેવી રીતે કરવો:\n1. અન્ય વ્યક્તિનો CRYPT QR કોડ સ્કેન કરો.\n2. બંને લોકોને CRYPT ઓપન અને ઓનલાઈન જોઈએ છે.\n3. CRYPT P2P કનેક્શન સ્થાપિત કરે ત્યાં સુધી રાહ જુઓ.\n4. \"કનેક્ટિંગ...\" સ્થિતિ અદૃશ્ય થઈ જાય અને કનેક્શન સ્થાપિત થાય ત્યાં સુધી રાહ જુઓ.\n5. એકવાર કનેક્ટ થઈ ગયા પછી, તમે ચેટિંગ શરૂ કરી શકો છો.",
-    "messageStorageExplanation": "તમારા સંદેશાઓ સીધા કનેક્ટેડ ઉપકરણો વચ્ચે મુસાફરી કરવા માટે ડિઝાઇન કરવામાં આવ્યા છે. CRYPT તમારા ચેટ સંદેશાને અમારા સર્વર પર સંગ્રહિત કરતું નથી. સર્વર હાલમાં કનેક્શન અને સિગ્નલિંગમાં મદદ કરે છે, અને ચેટ ઇતિહાસ સર્વર પર સંગ્રહિત નથી. જો અન્ય વ્યક્તિ ઑફલાઇન હોય, તો વર્તમાન P2P કનેક્શન સ્થાપિત કરી શકાતું નથી.",
-    "settingsAndSupportExplanation": "તમારા CRYPT અનુભવને કસ્ટમાઇઝ કરવા માટે સેટિંગ્સની મુલાકાત લો. વધુ કસ્ટમાઇઝેશન વિકલ્પો ટૂંક સમયમાં આવી રહ્યા છે.\n\nCRYPT ને સપોર્ટ કરવા માંગો છો? તમે સેટિંગ્સમાં દાનનો વિકલ્પ શોધી શકો છો.",
-    "saving": "સાચવી રહ્યું છે...",
-    "continueToCrypt": "CRYPT પર ચાલુ રાખો",
-    "showSplashScreen": "સ્પ્લેશ સ્ક્રીન બતાવો",
-    "retry": "ફરી પ્રયાસ કરો",
-    "connectionFailed": "કનેક્શન નિષ્ફળ થયું",
-    "connectionFailedDetails": "કનેક્શન નિષ્ફળ થયું. કનેક્ટ થવા માટે બંને ઉપકરણો CRYPT સાથે ઓનલાઈન હોવા જોઈએ.",
-    "gallery": "ગેલેરી",
-    "alignQrCode": "QR કોડ સંરેખિત કરો",
-    "scanFromGallery": "ગેલેરીમાંથી સ્કેન કરો",
-    "couldNotScanImage": "છબી સ્કેન કરી શકાઈ નથી.",
-    "couldNotShareQrCode": "QR કોડ શેર કરી શકાયો નથી: {error}",
-    "newContact": "નવો સંપર્ક: {username}",
-    "publicEncryptionKeyMissing": "તમારી સાર્વજનિક એન્ક્રિપ્શન કી ખૂટે છે.",
-    "contactEncryptionKeyMissing": "સંપર્ક એન્ક્રિપ્શન કી ખૂટે છે.",
-    "localEncryptionKeyMissing": "સ્થાનિક એન્ક્રિપ્શન કી ખૂટે છે.",
-    "noQrCodeFound": "આ છબીમાં કોઈ QR કોડ મળ્યો નથી.",
-    "shareQrCode": "QR કોડ શેર કરો",
-    "@couldNotShareQrCode": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "@newContact": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "supportIntro": "અરે! 👋 હું CRYPT પર સખત મહેનત કરતો સોલો ડેવલપર છું. મારી પાસે બજેટ કે કોર્પોરેટ ફંડિંગ નથી. હું એપમાં સુધારો કરવાનું ચાલુ રાખવા માટે તમારી પ્રામાણિકતા અને સહાનુભૂતિ પર સંપૂર્ણપણે આધાર રાખું છું અને કાયમ કોઈ જાહેરાત નહીં કરવાની ખાતરી આપું છું.",
-    "chooseSupportAmount": "તમારી કિંમત પસંદ કરો (સમર્થન માટે સ્લાઇડ કરો):",
-    "poorGang": "હું ગરીબ ગેંગ છું 🥀✌️",
-    "launchOfferMinimum": "લોંચ ઓફર ન્યૂનતમ 🚀",
-    "buyMeCoffee": "મને કોફી ખરીદો ☕",
-    "superSupporter": "સુપર સપોર્ટર 🔥",
-    "feature": "લક્ષણ",
-    "freeTier": "મફત ટાયર",
-    "premium": "પ્રીમિયમ",
-    "chatLocks": "ચેટ લૉક્સ",
-    "maxOneRoom": "મહત્તમ 1 રૂમ",
-    "unlimited": "અમર્યાદિત",
-    "biometrics": "બાયોમેટ્રિક્સ",
-    "disabled": "🚫 અક્ષમ",
-    "supportWithSats": "{amount} sats સાથે સપોર્ટ (ફોનિક્સ)",
-    "boltOffer": "⚡ BOLT12 ચુકવણી ઓફર • કૉપિ કરવા માટે ટૅપ કરો",
-    "boltOfferCopied": "BOLT12 ચુકવણી ઓફર કૉપિ કરી",
-    "tapToCopyBoltOffer": "BOLT12 પેમેન્ટ ઑફર કૉપિ કરવા માટે ટૅપ કરો",
-    "simpleInstructionsToUnlock": "📬 અનલૉક કરવા માટેની સરળ સૂચનાઓ:",
-    "unlockInstructions": "1. Android પર Phoenix Wallet નો ઉપયોગ કરીને ચૂકવણી કરો (અનલૉક કરવા માટે ન્યૂનતમ 7,500 — વધુની હંમેશા પ્રશંસા કરવામાં આવે છે).\n2. તમારી સફળ ટ્રાન્ઝેક્શન કન્ફર્મેશન સ્ક્રીનનો સ્ક્રીનશોટ લો.\n3. તે સ્ક્રીનશોટ jounaidnadirmed@gmail.com પર ઈમેઈલ કરો અને મને તમારું અનન્ય એકાઉન્ટ યુઝરનામ જણાવો: '{username}' જેથી મને ખબર પડે કે કોણે ચૂકવણી કરી.\n4. આ ઉપકરણ પર તમારી વિનંતી સાચવવા માટે નીચેના બોક્સમાં કંઈપણ લખો:",
-    "supportRequestHint": "તમારું નામ અથવા વ્યવહારની માહિતી અહીં લખો...",
-    "@supportWithSats": {
-        "placeholders": {
-            "amount": {
-                "type": "String"
-            }
-        }
-    },
-    "@unlockInstructions": {
-        "placeholders": {
-            "username": {
-                "type": "String"
-            }
-        }
-    },
-    "loadingChats": "ચેટ્સ લોડ કરી રહ્યું છે...",
-    "noChatsYetTitle": "હજી સુધી કોઈ ચેટ્સ નથી",
-    "noChatsYetHint": "જ્યારે તમે અન્ય વ્યક્તિનો CRYPT QR કોડ સ્કેન કરો છો ત્યારે ચેટ શરૂ થાય છે. તમારું શેર કરવા માટે તમારું ઓળખ પૃષ્ઠ ખોલો જેથી તેઓ તેને સ્કેન કરી શકે.",
-    "scanQrToStartChat": "QR કોડ સ્કેન કરો",
-    "noChatsMatchSearch": "કોઈ ચેટ્સ તમારી શોધ સાથે મેળ ખાતી નથી",
-    "noChatsMatchSearchHint": "કોઈ અલગ નામ અજમાવો અથવા દરેક ચેટ જોવા માટે શોધ સાફ કરો.",
-    "requestSentTitle": "વિનંતી મોકલી",
-    "requestSentBody": "તમારી વિનંતી પર ગઈ {username}. તેઓ સ્વીકારે ત્યાં સુધી કૃપા કરીને રાહ જુઓ.",
-    "requestSentKeepOpen": "તેઓ સ્વીકારે કે તરત જ ચેટ ખુલે છે. આ ઉપકરણ પર CRYPT ખુલ્લું રાખો જેથી તમે તેને ચૂકી ન જાઓ.",
-    "requestSentGotIt": "સમજાયું",
-    "scanCouldNotReadCode": "તે કોડ વાંચી શકાયો નથી. CRYPT QR કોડ સ્કેન કરો.",
-    "scanMissingTheirIdentity": "તે કોડમાં વ્યક્તિની ઓળખ ખૂટે છે. તેમના ઓળખ પૃષ્ઠ પરથી કોડ સ્કેન કરો.",
-    "scanOwnIdentityMissing": "તમારી પોતાની એન્ક્રિપ્શન કી ખૂટે છે. સાઇન આઉટ કરો અને પાછા ઇન કરો, પછી ફરીથી સ્કેન કરો.",
-    "noLightningWalletFound": "કોઈ લાઈટનિંગ વૉલેટ મળ્યું નથી. એક ઇન્સ્ટોલ કરો અથવા સરનામું કૉપિ કરો અને તેને વૉલેટમાં પેસ્ટ કરો.",
-    "settingsSectionAppearance": "દેખાવ",
-    "settingsSectionPrivacy": "ગોપનીયતા અને સુરક્ષા",
-    "settingsSectionPremium": "પ્રીમિયમ",
-    "settingsSectionHelp": "મદદ અને કાનૂની",
-    "settingsSectionAdministration": "વહીવટ",
-    "settingsSectionAccount": "એકાઉન્ટ",
-    "settingsProtectTitle": "માસ્ટર પાસવર્ડ વડે સેટિંગ્સને સુરક્ષિત કરો",
-    "settingsProtectSubtitle": "સેટિંગ્સને ઍક્સેસ કરવા માટે પાસવર્ડની જરૂર છે",
-    "chatLockSetPinSubtitle": "આ ચેટ માટે તમારો પોતાનો PIN સેટ કરવા માટે ટૅપ કરો",
-    "premiumTileTitle": "આજીવન પ્રીમિયમ મેળવો",
-    "premiumActiveSubtitle": "તમારા એકાઉન્ટ માટે પ્રીમિયમ ચાલુ છે",
-    "premiumPendingSubtitle": "તમારા સ્ક્રીનશૉટની સમીક્ષા કરવા માટે વ્યવસ્થાપકની રાહ જોઈ રહ્યાં છીએ",
-    "premiumHowItWorks": "પ્રીમિયમ કેવી રીતે કામ કરે છે",
-    "reportProblemTitle": "સમસ્યાની જાણ કરો",
-    "reportProblemSubtitle": "બગ્સ, દુરુપયોગ અથવા સ્પામ",
-    "adminAccessTitle": "એડમિન એક્સેસ",
-    "adminAccessSubtitle": "પેનલ ખોલવા માટે તમારો એડમિન કોડ દાખલ કરો",
-    "chatLockOwnCodeSubtitle": "{method} - પોતાનો કોડ, ફક્ત આ ચેટ",
-    "premiumPayOnceSubtitle": "{amount} એકવાર તમારા લાઈટનિંગ વૉલેટ સાથે, પછી સ્ક્રીનશૉટ મોકલો",
-    "premiumPendingBody": "તમારો સ્ક્રીનશોટ અંદર છે. એડમિન તેને તપાસે છે અને અંદર તમારા એકાઉન્ટ માટે પ્રીમિયમ ચાલુ થાય છે {window}.",
-    "premiumHowItWorksBody": "1. પે {amount} સાથે {method}, અથવા {wallet}.\n2. ચુકવણીની પુષ્ટિનો સ્ક્રીનશૉટ.\n3. સબમિટ પેમેન્ટ પ્રૂફમાંથી તેને મોકલો.\n4. પ્રીમિયમ ચાલુ થાય છે અને જીવનભર ચાલુ રહે છે.\n\nCRYPT એક સોલો ડેવલપર દ્વારા બનાવવામાં આવ્યું છે, અને આ સંપૂર્ણ ઑફર છે: એક ચુકવણી, કોઈ સબ્સ્ક્રિપ્શન નહીં.",
-    "reportIntro": "શું થયું તે અમને કહો. જો તમે અન્ય વ્યક્તિની જાણ કરી રહ્યાં છો, તો તેમનું વપરાશકર્તા નામ ઉમેરો જેથી અમે યોગ્ય એકાઉન્ટ પર કાર્ય કરી શકીએ.",
-    "reportSent": "રિપોર્ટ મોકલ્યો. આભાર.",
-    "reportSendFailed": "રિપોર્ટ મોકલી શકાયો નથી.",
-    "reportTypeLabel": "અહેવાલનો પ્રકાર",
-    "reportCategoryBug": "બગ",
-    "reportCategoryAbuse": "દુરુપયોગ",
-    "reportCategorySpam": "સ્પામ",
-    "reportCategoryOther": "અન્ય",
-    "reportUsernameLabel": "તેમનું વપરાશકર્તા નામ (વૈકલ્પિક)",
-    "reportUsernameHint": "દા.ત. કોઈએ_તમે_વોન્ટ_રિપોર્ટ કરેલ",
-    "reportDetailsLabel": "શું થયું?",
-    "reportScreenshotsLabel": "સ્ક્રીનશૉટ્સ",
-    "reportAddScreenshot": "સ્ક્રીનશોટ ઉમેરો",
-    "reportSendButton": "રિપોર્ટ મોકલો",
-    "reportPrivacyNote": "એડમિનિસ્ટ્રેટર દ્વારા અહેવાલોની સમીક્ષા કરવામાં આવે છે. સ્ક્રીનશૉટ્સ ખાનગી રીતે સંગ્રહિત થાય છે અને માત્ર મધ્યસ્થીઓને જ દૃશ્યક્ષમ હોય છે.",
-    "premiumOfferSummary": "{amount} એકવાર, {lifetime}.",
-    "premiumOfferBody": "કોઈ સબ્સ્ક્રિપ્શન નથી અને નવીકરણ કરવા માટે કંઈ નથી. સાથે ચૂકવણી કરો {method}, પુષ્ટિકરણનો સ્ક્રીનશોટ મોકલો, અને પ્રીમિયમ અંદર સ્વિચ કરવામાં આવે છે {window}.",
-    "premiumSoloNote": "CRYPT એક સોલો ડેવલપર દ્વારા બનાવવામાં આવ્યું છે. પ્રીમિયમ તે છે જે તેને જાહેરાત-મુક્ત રાખે છે અને સક્રિય રીતે જાળવે છે.",
-    "premiumStepPay": "તમારા વૉલેટ વડે ચૂકવણી કરો",
-    "premiumLightningAddressLabel": "વીજળીનું સરનામું",
-    "premiumOpenWallet": "વૉલેટ ખોલો",
-    "premiumCopyAddress": "સરનામું કૉપિ કરો",
-    "premiumWorksWith": "ફોનિક્સ અને અન્ય કોઈપણ લાઈટનિંગ વૉલેટ સાથે કામ કરે છે.",
-    "premiumStepScreenshot": "તમારો સ્ક્રીનશોટ મોકલો",
-    "premiumScreenshotHint": "તમારા લાઈટનિંગ વોલેટમાં પેમેન્ટ કન્ફર્મેશનનો સ્ક્રીનશોટ લો અને તેને નીચે જોડો.",
-    "premiumAttachScreenshot": "સ્ક્રીનશોટ જોડો",
-    "premiumReplaceScreenshot": "સ્ક્રીનશોટ બદલો",
-    "premiumStepAmount": "રકમની પુષ્ટિ કરો",
-    "premiumAmountLabel": "તમે ચૂકવેલ રકમ (USD)",
-    "premiumNoteLabel": "નોંધ (વૈકલ્પિક)",
-    "premiumSendProof": "મારો પુરાવો મોકલો",
-    "premiumAddressCopied": "લાઈટનિંગ સરનામું કૉપિ કર્યું.",
-    "premiumAttachConfirmation": "તમારા ચુકવણી પુષ્ટિકરણનો સ્ક્રીનશોટ જોડો.",
-    "premiumSendProofFailed": "ચુકવણીનો પુરાવો મોકલી શકાયો નથી.",
-    "premiumAmountHelper": "ન્યૂનતમ {amount}.",
-    "premiumActivationNote": "સક્રિયકરણ લે છે {window}.",
-    "premiumProofReceived": "પુરાવો મળ્યો. પ્રીમિયમ અંદર સ્વિચ થયેલ છે {window}.",
-    "premiumTableFeature": "લક્ષણ",
-    "premiumTableFree": "મફત",
-    "premiumTablePremium": "પ્રીમિયમ",
-    "premiumTableEncrypted": "એન્ક્રિપ્ટેડ પીઅર-ટુ-પીઅર મેસેજિંગ",
-    "premiumTableMessagesStay": "સંદેશાઓ તમારા ઉપકરણો પર રહે છે",
-    "premiumTableChatLocks": "તમારા પોતાના પિન વડે ચેટ્સ લૉક કરવામાં આવી છે",
-    "premiumTableFingerprint": "ફિંગરપ્રિન્ટ અથવા ચહેરા વડે અનલૉક કરો",
-    "premiumTablePrice": "કિંમત",
-    "premiumTableAccess": "એક્સેસ",
-    "premiumTableIncluded": "સમાવેશ થાય છે",
-    "premiumTableOneChat": "1 ચેટ",
-    "premiumTableUnlimited": "અમર્યાદિત",
-    "premiumTableNotIncluded": "સમાવેલ નથી",
-    "premiumTableFreeValue": "મફત",
-    "premiumTableWhileFree": "જ્યારે એપ ફ્રી છે",
-    "premiumTableLifetime": "આજીવન",
-    "premiumTableOnePayment": "ની એક ચુકવણી {amount}",
-    "premiumPaymentOneTime": "ની એક ચુકવણી {amount} અને પ્રીમિયમ જીવન માટે તમારું છે. ત્યાં કોઈ સબ્સ્ક્રિપ્શન નથી અને નવીકરણ કરવા માટે કંઈ નથી.",
-    "settingsSaveFailed": "તે સેટિંગ સાચવી શકાયું નથી. ફરી પ્રયાસ કરો.",
-    "settingsLockFailed": "આ ચેટને લોક કરી શકાઈ નથી. ફરી પ્રયાસ કરો.",
-    "settingsUnlockFailed": "આ ચેટ અનલૉક કરી શકાયું નથી. ફરી પ્રયાસ કરો.",
-    "pinSetTitle": "માટે પિન સેટ કરો {chat}",
-    "pinConfirmTitle": "માટે PIN ની પુષ્ટિ કરો {chat}",
-    "pinSetHelper": "આ PIN ખુલે છે {chat} માત્ર દરેક ચેટનો પોતાનો પિન હોય છે, જે તમે પસંદ કરેલ હોય છે. એપ્લિકેશન માટે કોઈ એક કોડ નથી.",
-    "pinMismatch": "પિન મેળ ખાતા નથી. લોક સક્ષમ નથી.",
-    "biometricNotSetUp": "આ ઉપકરણ પર કોઈ ફિંગરપ્રિન્ટ અથવા ફેસ અનલૉક સેટઅપ કરેલ નથી.",
-    "biometricVerifyFailed": "આ ઉપકરણ પર તમે જ છો તે ચકાસી શકાયું નથી.",
-    "lightningAddressCopied": "લાઈટનિંગ સરનામું કૉપિ કર્યું. ચુકવણી કરવા માટે તેને વૉલેટમાં પેસ્ટ કરો.",
-    "accountSuspended": "એકાઉન્ટ સસ્પેન્ડ કર્યું",
-    "premiumLifetimeAccess": "આજીવન પ્રીમિયમ ઍક્સેસ",
-    "premiumActivationStep1": "પે {amount} થી {method} ઉપરના લાઈટનિંગ સરનામા પર.",
-    "premiumActivationStep2": "ચુકવણી પુષ્ટિકરણનો સ્ક્રીનશોટ લો અને તેને તમારા ચુકવણીના પુરાવા તરીકે મોકલો.",
-    "pinFourDigits": "બરાબર 4 અંકો દાખલ કરો.",
-    "scanOwnCode": "તે તમારો પોતાનો કોડ છે. તેમની સાથે ચેટ શરૂ કરવા માટે અન્ય કોઈનો CRYPT કોડ સ્કેન કરો.",
-    "couldNotGenerateQrImage": "QR છબી જનરેટ કરી શકાઈ નથી",
-    "conversationUpdateFailed": "વાતચીત અપડેટ નિષ્ફળ. ફરી પ્રયાસ કરો.",
-    "conversationCreationFailed": "વાર્તાલાપ બનાવટ નિષ્ફળ. ફરી પ્રયાસ કરો.",
-    "accountSuspendedByAdmin": "આ એકાઉન્ટ એડમિનિસ્ટ્રેટર દ્વારા સસ્પેન્ડ કરવામાં આવ્યું છે.",
-    "conversationRequestFailedTitle": "કનેક્ટ થઈ શક્યું નથી",
-    "conversationRequestFailedOwnUsernameMissing": "તમારા ખાતામાં વપરાશકર્તાનામ નથી. સાઇન આઉટ કરીને ફરી સાઇન ઇન કરો, પછી ફરી પ્રયાસ કરો.",
-    "conversationRequestFailedOwnIdentityMissing": "તમારી પોતાની એન્ક્રિપ્શન કી ગુમ છે. સાઇન આઉટ કરીને ફરી સાઇન ઇન કરો, પછી ફરી પ્રયાસ કરો.",
-    "conversationRequestFailedIdMismatch": "આ કોડ આ કનેક્શન સાથે મેળ ખાતો નથી. તેમના ઓળખ પૃષ્ઠ પરથી કોડ ફરી સ્કેન કરો.",
-    "conversationRequestFailedSignaling": "આ વિનંતી સ્વીકારવા સર્વર સુધી પહોંચી શકાયું નથી. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો."
+  "@@locale": "gu",
+  "appName": "CRYPT",
+  "welcome": "સ્વાગત છે",
+  "login": "લોગ ઇન",
+  "signup": "સાઇન અપ",
+  "settings": "સેટિંગ્સ",
+  "chats": "ચેટ્સ",
+  "typeMessage": "સંદેશ લખો...",
+  "send": "મોકલો",
+  "p2p": "P2P",
+  "connecting": "કનેક્ટ થઈ રહ્યું છે...",
+  "connectingP2p": "P2P સાથે કનેક્ટ થઈ રહ્યું છે...",
+  "p2pConnectionNotReady": "P2P તૈયાર નથી.",
+  "searchLanguage": "ભાષા શોધો...",
+  "language": "ભાષા",
+  "forceEscapeSignOutTitle": "ઇમરજન્સી લોગ આઉટ કરવું છે?",
+  "forceEscapeSignOutContent": "ચેતવણી: આ ઉપકરણનો તમામ ડેટા ભૂંસી નાખવામાં આવશે.",
+  "cancel": "રદ કરો",
+  "wipeDevice": "ઉપકરણ ભૂંસી નાખો",
+  "accountDestructionAlertTitle": "એકાઉન્ટ કાઢી નાખવું",
+  "accountDestructionWarning": "ચેતવણી: ઉપકરણનો ડેટા અને રિમોટ સંદેશાઓ ભૂંસી નાખવામાં આવશે.",
+  "accountDestructionCriticalNotice": "મહત્વપૂર્ણ: ખોટા કોડ સિસ્ટમને લૉક કરી દેશે. તમારો એકાઉન્ટ પાસવર્ડ અથવા ઇમરજન્સી એસ્કેપનો ઉપયોગ કરો.",
+  "verificationSecurityKey": "સુરક્ષા કી: {code}",
+  "@verificationSecurityKey": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "copyDigitsHint": "ઉપરના 5 અંકો કૉપી કરો",
+  "codeMismatchNotice": "કોડ ખોટો છે. તમારો માસ્ટર પાસવર્ડ દાખલ કરો અથવા 10 મિનિટ રાહ જુઓ.",
+  "accountPasswordLabel": "એકાઉન્ટ પાસવર્ડ",
+  "deleteEverythingPermanently": "બધું કાયમ માટે કાઢી નાખો",
+  "escapeAndPurgeDeviceData": "એસ્કેપ કરો અને ડેટા ભૂંસી નાખો",
+  "addContact": "સંપર્ક ઉમેરો",
+  "addContactConfirmation": "આ સંપર્ક ઉમેરવો છે?",
+  "noMessagesYet": "હજી કોઈ સંદેશ નથી",
+  "addNewContact": "નવો સંપર્ક",
+  "usernameLabel": "યુઝરનેમ",
+  "nicknameOptionalLabel": "ઉપનામ (વૈકલ્પિક)",
+  "add": "ઉમેરો",
+  "usernameCannotBeEmpty": "યુઝરનેમ જરૂરી છે",
+  "contactAlreadyExists": "સંપર્ક '{name}' પહેલેથી જ અસ્તિત્વમાં છે.",
+  "@contactAlreadyExists": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userNotFoundOnRegistry": "યુઝર '{name}' મળ્યો નથી. શેર કરેલી સિક્રેટ કી ઉપલબ્ધ નથી.",
+  "@userNotFoundOnRegistry": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "successfullyAddedContact": "{name} સફળતાપૂર્વક ઉમેરવામાં આવ્યો!",
+  "@successfullyAddedContact": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contacts": "સંપર્કો",
+  "noContactsYet": "હજી કોઈ સંપર્ક નથી",
+  "securityLockoutActive": "સુરક્ષા લૉક",
+  "tooManyAttemptsFrozen": "ઘણા બધા પ્રયાસો. {minutes} મિનિટ માટે લૉક.",
+  "@tooManyAttemptsFrozen": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "acknowledge": "સમજાયું",
+  "accessBlocked": "ઍક્સેસ બ્લૉક કરવામાં આવ્યો",
+  "accessSuspended": "5 ખોટા પ્રયાસો. {minutes} મિનિટ માટે ઍક્સેસ સ્થગિત.",
+  "@accessSuspended": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ok": "બરાબર",
+  "unlockSecureNode": "અનલૉક કરો: {username}",
+  "@unlockSecureNode": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationMetricsRemaining": "બાકી પ્રયાસો: {count}",
+  "@verificationMetricsRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "secureKeyPasscode": "સુરક્ષા પાસકોડ",
+  "warningHardwareLockout": "ચેતવણી: આગામી નિષ્ફળ પ્રયાસ સુરક્ષા લૉક સક્રિય કરશે.",
+  "abort": "રદ કરો",
+  "authenticate": "પ્રમાણિત કરો",
+  "searchPipelinesHint": "સુરક્ષિત કનેક્શનો શોધો...",
+  "zeroPipelinesDiscovered": "કોઈ કનેક્શન મળ્યું નથી.",
+  "processingDecryption": "ડિક્રિપ્ટ થઈ રહ્યું છે...",
+  "decrypting": "ડિક્રિપ્ટ થઈ રહ્યું છે...",
+  "decryptionError": "[ડિક્રિપ્શન ભૂલ]",
+  "cryptContainerSecure": "CRYPT સુરક્ષિત છે",
+  "connectAnAccount": "એકાઉન્ટ કનેક્ટ કરો",
+  "username": "યુઝરનેમ",
+  "password": "પાસવર્ડ",
+  "enterMasterSecurityPassword": "તમારો માસ્ટર પાસવર્ડ દાખલ કરો",
+  "pleaseFillAllFields": "કૃપા કરીને બધા ફીલ્ડ ભરો",
+  "wrongUsernameOrPassword": "ખોટો યુઝરનેમ અથવા પાસવર્ડ",
+  "loginError": "લૉગિન ભૂલ: {error}",
+  "@loginError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dontHaveAnAccountSignUp": "એકાઉન્ટ નથી? સાઇન અપ કરો",
+  "myIdentity": "મારી ઓળખ",
+  "scanToAddMe": "મને ઉમેરવા માટે સ્કેન કરો",
+  "shareProfileLink": "પ્રોફાઇલ શેર કરો",
+  "addMeOnCrypt": "મને CRYPT પર ઉમેરો!\n\n{link}",
+  "@addMeOnCrypt": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "scanQr": "QR સ્કેન કરો",
+  "invalidCryptQrFormat": "અમાન્ય CRYPT QR કોડ.",
+  "userScanned": "યુઝર સ્કેન થયો!",
+  "addingUser": "{username} ઉમેરવામાં આવી રહ્યો છે...",
+  "@addingUser": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultUser": "યુઝર",
+  "createAccount": "એકાઉન્ટ બનાવો",
+  "keepPasswordSecureHint": "તેને સુરક્ષિત રાખો. પાસવર્ડ બદલી શકાશે નહીં.",
+  "pleaseFillInAllFields": "કૃપા કરીને બધા ફીલ્ડ ભરો",
+  "usernameExceedsLimit": "યુઝરનેમ વધુમાં વધુ 20 અક્ષરોનું હોઈ શકે છે",
+  "invalidUsernameCharacters": "ફક્ત અક્ષરો, સંખ્યાઓ, _ અથવા - નો ઉપયોગ કરો.",
+  "weakPasswordNotice": "8+ અક્ષરો, 1 સંખ્યા અને 1 મોટો અક્ષર વાપરો.",
+  "unableToGenerateUniqueUsername": "અનન્ય યુઝરનેમ બનાવી શકાયું નથી.",
+  "accountCreated": "એકાઉન્ટ બનાવાયું",
+  "yourUsernameIs": "તમારું યુઝરનેમ:\n\n{username}",
+  "@yourUsernameIs": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "usernameTakenAssignedTag": "યુઝરનેમ '{chosen}' પહેલેથી જ લેવામાં આવ્યું છે.\n\nતમારું યુઝરનેમ:\n\n{assigned}\n\nલૉગિન માટે તેને સાચવી રાખો.",
+  "@usernameTakenAssignedTag": {
+    "placeholders": {
+      "chosen": {
+        "type": "String"
+      },
+      "assigned": {
+        "type": "String"
+      }
+    }
+  },
+  "continueText": "ચાલુ રાખો",
+  "failedToGenerateIdentity": "ઓળખ બનાવવામાં નિષ્ફળતા: {error}",
+  "@failedToGenerateIdentity": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeToCrypt": "CRYPT માં આપનું સ્વાગત છે",
+  "signupDescription": "P2P કી બનાવવા માટે યુઝરનેમ અને પાસવર્ડ બનાવો.",
+  "chooseAUsername": "યુઝરનેમ પસંદ કરો",
+  "usernameHelperText": "તમારું સાચું નામ વાપરશો નહીં. નામ પહેલેથી લેવામાં આવ્યું હોય તો suffix ઉમેરવામાં આવશે.",
+  "masterAuthenticationRequired": "માસ્ટર ઓથેન્ટિકેશન",
+  "verify": "ચકાસો",
+  "darkThemeMode": "ડાર્ક થીમ",
+  "secureConversations": "સુરક્ષિત વાતચીત",
+  "noActiveConversations": "કોઈ સક્રિય ચેટ નથી. લૉક સક્રિય કરવા માટે એક ચેટ શરૂ કરો.",
+  "logout": "લૉગ આઉટ",
+  "wipeDeviceAndEscape": "ઉપકરણ ભૂંસી નાખો",
+  "falsePassword": "ખોટો પાસવર્ડ",
+  "accessSuspendedTimer": "ઍક્સેસ સ્થગિત છે. {time} પછી ફરી પ્રયાસ કરો.",
+  "@accessSuspendedTimer": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "selectSecureLockMethod": "લૉક પદ્ધતિ પસંદ કરો",
+  "selectSecureLockDescription": "ફિંગરપ્રિન્ટ અથવા 4-અંકના PINથી લૉક કરવું છે?",
+  "fourDigitPin": "4-અંકનો PIN",
+  "fingerprintUnlock": "ફિંગરપ્રિન્ટ 🔓",
+  "supportSoloDeveloper": "ડેવલપરને સપોર્ટ કરો",
+  "maybeLater": "કદાચ પછી",
+  "submitProof": "પુરાવો સબમિટ કરો",
+  "couldNotOpenWallet": "વૉલેટ ખોલી શકાયું નથી. નીચેનો કોડ કૉપી કરો.",
+  "proofSubmittedSnackbar": "પુરાવો સબમિટ થયો. મેન્યુઅલ સમીક્ષા માટે 24–48 કલાક લાગી શકે છે (સપ્તાહાંત સિવાય). તમે એપનો સામાન્ય રીતે ઉપયોગ ચાલુ રાખી શકો છો.",
+  "termsAndConditions": "નિયમો અને શરતો",
+  "settingsTermsAndConditions": "નિયમો અને શરતો",
+  "termsIntro": "CRYPT એ લોકોને વાતચીત માટે સીધા જોડવા માટેની પ્રારંભિક તબક્કાની એપ્લિકેશન છે. એપ્લિકેશનનો યોગ્ય ઉપયોગ કરવા અને તમારા એકાઉન્ટ ઓળખપત્રોને સુરક્ષિત રાખવા માટે તમે જવાબદાર છો.",
+  "termsConnectivity": "CRYPT ઉપકરણોને શોધવા અને જોડાણો સ્થાપિત કરવામાં મદદ કરવા માટે ઑનલાઇન સેવાઓનો ઉપયોગ કરે છે. ઉપલબ્ધતા અને જોડાણની વર્તણૂક જેમ જેમ એપ્લિકેશન વિકસિત થાય છે તેમ તેમ બદલાઈ શકે છે. કૃપા કરીને તમારા સંદેશાવ્યવહારના એકમાત્ર માધ્યમ તરીકે CRYPT પર આધાર રાખશો નહીં.",
+  "termsAgreement": "ચાલુ રાખીને, તમે પુષ્ટિ કરો છો કે તમે આ શરતો હેઠળ CRYPT નો ઉપયોગ કરવા માટે વાંચ્યું છે અને સંમત છો.",
+  "agreeTerms": "હું નિયમો અને શરતોથી સંમત છું",
+  "agreeAndContinue": "સંમત થાઓ અને ચાલુ રાખો",
+  "beforeYouStart": "તમે પ્રારંભ કરો તે પહેલાં",
+  "connected": "કનેક્ટેડ",
+  "connectFirstThenChat": "પહેલા કનેક્ટ કરો, પછી ચેટ કરો",
+  "betaIntro": "CRYPT એ પ્રારંભિક બીટા સંસ્કરણ છે, તેથી ભાવિ સંસ્કરણોમાં અનુભવ સુધરી શકે છે.",
+  "walkieTalkieExplanation": "CRYPT વૉકી-ટૉકીની જેમ કામ કરે છે: કનેક્શન સ્થાપિત કરવા માટે બંને લોકો ઑનલાઇન હોવા જોઈએ અને એક જ સમયે CRYPT ખુલ્લું હોવું જરૂરી છે.",
+  "howToUseCrypt": "CRYPT નો ઉપયોગ કેવી રીતે કરવો:\n1. અન્ય વ્યક્તિનો CRYPT QR કોડ સ્કેન કરો.\n2. બંને લોકોને CRYPT ઓપન અને ઓનલાઈન જોઈએ છે.\n3. CRYPT P2P કનેક્શન સ્થાપિત કરે ત્યાં સુધી રાહ જુઓ.\n4. \"કનેક્ટિંગ...\" સ્થિતિ અદૃશ્ય થઈ જાય અને કનેક્શન સ્થાપિત થાય ત્યાં સુધી રાહ જુઓ.\n5. એકવાર કનેક્ટ થઈ ગયા પછી, તમે ચેટિંગ શરૂ કરી શકો છો.",
+  "messageStorageExplanation": "તમારા સંદેશાઓ સીધા કનેક્ટેડ ઉપકરણો વચ્ચે મુસાફરી કરવા માટે ડિઝાઇન કરવામાં આવ્યા છે. CRYPT તમારા ચેટ સંદેશાને અમારા સર્વર પર સંગ્રહિત કરતું નથી. સર્વર હાલમાં કનેક્શન અને સિગ્નલિંગમાં મદદ કરે છે, અને ચેટ ઇતિહાસ સર્વર પર સંગ્રહિત નથી. જો અન્ય વ્યક્તિ ઑફલાઇન હોય, તો વર્તમાન P2P કનેક્શન સ્થાપિત કરી શકાતું નથી.",
+  "settingsAndSupportExplanation": "તમારા CRYPT અનુભવને કસ્ટમાઇઝ કરવા માટે સેટિંગ્સની મુલાકાત લો. વધુ કસ્ટમાઇઝેશન વિકલ્પો ટૂંક સમયમાં આવી રહ્યા છે.\n\nCRYPT ને સપોર્ટ કરવા માંગો છો? તમે સેટિંગ્સમાં દાનનો વિકલ્પ શોધી શકો છો.",
+  "saving": "સાચવી રહ્યું છે...",
+  "continueToCrypt": "CRYPT પર ચાલુ રાખો",
+  "showSplashScreen": "સ્પ્લેશ સ્ક્રીન બતાવો",
+  "retry": "ફરી પ્રયાસ કરો",
+  "connectionFailed": "કનેક્શન નિષ્ફળ થયું",
+  "connectionFailedDetails": "કનેક્શન નિષ્ફળ થયું. કનેક્ટ થવા માટે બંને ઉપકરણો CRYPT સાથે ઓનલાઈન હોવા જોઈએ.",
+  "gallery": "ગેલેરી",
+  "alignQrCode": "QR કોડ સંરેખિત કરો",
+  "scanFromGallery": "ગેલેરીમાંથી સ્કેન કરો",
+  "couldNotScanImage": "છબી સ્કેન કરી શકાઈ નથી.",
+  "couldNotShareQrCode": "QR કોડ શેર કરી શકાયો નથી: {error}",
+  "newContact": "નવો સંપર્ક: {username}",
+  "publicEncryptionKeyMissing": "તમારી સાર્વજનિક એન્ક્રિપ્શન કી ખૂટે છે.",
+  "contactEncryptionKeyMissing": "સંપર્ક એન્ક્રિપ્શન કી ખૂટે છે.",
+  "localEncryptionKeyMissing": "સ્થાનિક એન્ક્રિપ્શન કી ખૂટે છે.",
+  "noQrCodeFound": "આ છબીમાં કોઈ QR કોડ મળ્યો નથી.",
+  "shareQrCode": "QR કોડ શેર કરો",
+  "@couldNotShareQrCode": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@newContact": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "supportIntro": "અરે! 👋 હું CRYPT પર સખત મહેનત કરતો સોલો ડેવલપર છું. મારી પાસે બજેટ કે કોર્પોરેટ ફંડિંગ નથી. હું એપમાં સુધારો કરવાનું ચાલુ રાખવા માટે તમારી પ્રામાણિકતા અને સહાનુભૂતિ પર સંપૂર્ણપણે આધાર રાખું છું અને કાયમ કોઈ જાહેરાત નહીં કરવાની ખાતરી આપું છું.",
+  "chooseSupportAmount": "તમારી કિંમત પસંદ કરો (સમર્થન માટે સ્લાઇડ કરો):",
+  "poorGang": "હું ગરીબ ગેંગ છું 🥀✌️",
+  "launchOfferMinimum": "લોંચ ઓફર ન્યૂનતમ 🚀",
+  "buyMeCoffee": "મને કોફી ખરીદો ☕",
+  "superSupporter": "સુપર સપોર્ટર 🔥",
+  "feature": "લક્ષણ",
+  "freeTier": "મફત ટાયર",
+  "premium": "પ્રીમિયમ",
+  "chatLocks": "ચેટ લૉક્સ",
+  "maxOneRoom": "મહત્તમ 1 રૂમ",
+  "unlimited": "અમર્યાદિત",
+  "biometrics": "બાયોમેટ્રિક્સ",
+  "disabled": "🚫 અક્ષમ",
+  "supportWithSats": "{amount} sats સાથે સપોર્ટ (ફોનિક્સ)",
+  "boltOffer": "⚡ BOLT12 ચુકવણી ઓફર • કૉપિ કરવા માટે ટૅપ કરો",
+  "boltOfferCopied": "BOLT12 ચુકવણી ઓફર કૉપિ કરી",
+  "tapToCopyBoltOffer": "BOLT12 પેમેન્ટ ઑફર કૉપિ કરવા માટે ટૅપ કરો",
+  "simpleInstructionsToUnlock": "📬 અનલૉક કરવા માટેની સરળ સૂચનાઓ:",
+  "unlockInstructions": "1. Android પર Phoenix Wallet નો ઉપયોગ કરીને ચૂકવણી કરો (અનલૉક કરવા માટે ન્યૂનતમ 7,500 — વધુની હંમેશા પ્રશંસા કરવામાં આવે છે).\n2. તમારી સફળ ટ્રાન્ઝેક્શન કન્ફર્મેશન સ્ક્રીનનો સ્ક્રીનશોટ લો.\n3. તે સ્ક્રીનશોટ jounaidnadirmed@gmail.com પર ઈમેઈલ કરો અને મને તમારું અનન્ય એકાઉન્ટ યુઝરનામ જણાવો: '{username}' જેથી મને ખબર પડે કે કોણે ચૂકવણી કરી.\n4. આ ઉપકરણ પર તમારી વિનંતી સાચવવા માટે નીચેના બોક્સમાં કંઈપણ લખો:",
+  "supportRequestHint": "તમારું નામ અથવા વ્યવહારની માહિતી અહીં લખો...",
+  "@supportWithSats": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@unlockInstructions": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "loadingChats": "ચેટ્સ લોડ કરી રહ્યું છે...",
+  "noChatsYetTitle": "હજી સુધી કોઈ ચેટ્સ નથી",
+  "noChatsYetHint": "જ્યારે તમે અન્ય વ્યક્તિનો CRYPT QR કોડ સ્કેન કરો છો ત્યારે ચેટ શરૂ થાય છે. તમારું શેર કરવા માટે તમારું ઓળખ પૃષ્ઠ ખોલો જેથી તેઓ તેને સ્કેન કરી શકે.",
+  "scanQrToStartChat": "QR કોડ સ્કેન કરો",
+  "noChatsMatchSearch": "કોઈ ચેટ્સ તમારી શોધ સાથે મેળ ખાતી નથી",
+  "noChatsMatchSearchHint": "કોઈ અલગ નામ અજમાવો અથવા દરેક ચેટ જોવા માટે શોધ સાફ કરો.",
+  "requestSentTitle": "વિનંતી મોકલી",
+  "requestSentBody": "તમારી વિનંતી પર ગઈ {username}. તેઓ સ્વીકારે ત્યાં સુધી કૃપા કરીને રાહ જુઓ.",
+  "requestSentKeepOpen": "તેઓ સ્વીકારે કે તરત જ ચેટ ખુલે છે. આ ઉપકરણ પર CRYPT ખુલ્લું રાખો જેથી તમે તેને ચૂકી ન જાઓ.",
+  "requestSentGotIt": "સમજાયું",
+  "scanCouldNotReadCode": "તે કોડ વાંચી શકાયો નથી. CRYPT QR કોડ સ્કેન કરો.",
+  "scanMissingTheirIdentity": "તે કોડમાં વ્યક્તિની ઓળખ ખૂટે છે. તેમના ઓળખ પૃષ્ઠ પરથી કોડ સ્કેન કરો.",
+  "scanOwnIdentityMissing": "તમારી પોતાની એન્ક્રિપ્શન કી ખૂટે છે. સાઇન આઉટ કરો અને પાછા ઇન કરો, પછી ફરીથી સ્કેન કરો.",
+  "noLightningWalletFound": "કોઈ લાઈટનિંગ વૉલેટ મળ્યું નથી. એક ઇન્સ્ટોલ કરો અથવા સરનામું કૉપિ કરો અને તેને વૉલેટમાં પેસ્ટ કરો.",
+  "settingsSectionAppearance": "દેખાવ",
+  "settingsSectionPrivacy": "ગોપનીયતા અને સુરક્ષા",
+  "settingsSectionPremium": "પ્રીમિયમ",
+  "settingsSectionHelp": "મદદ અને કાનૂની",
+  "settingsSectionAdministration": "વહીવટ",
+  "settingsSectionAccount": "એકાઉન્ટ",
+  "settingsProtectTitle": "માસ્ટર પાસવર્ડ વડે સેટિંગ્સને સુરક્ષિત કરો",
+  "settingsProtectSubtitle": "સેટિંગ્સને ઍક્સેસ કરવા માટે પાસવર્ડની જરૂર છે",
+  "chatLockSetPinSubtitle": "આ ચેટ માટે તમારો પોતાનો PIN સેટ કરવા માટે ટૅપ કરો",
+  "premiumTileTitle": "આજીવન પ્રીમિયમ મેળવો",
+  "premiumActiveSubtitle": "તમારા એકાઉન્ટ માટે પ્રીમિયમ ચાલુ છે",
+  "premiumPendingSubtitle": "તમારા સ્ક્રીનશૉટની સમીક્ષા કરવા માટે વ્યવસ્થાપકની રાહ જોઈ રહ્યાં છીએ",
+  "premiumHowItWorks": "પ્રીમિયમ કેવી રીતે કામ કરે છે",
+  "reportProblemTitle": "સમસ્યાની જાણ કરો",
+  "reportProblemSubtitle": "બગ્સ, દુરુપયોગ અથવા સ્પામ",
+  "adminAccessTitle": "એડમિન એક્સેસ",
+  "adminAccessSubtitle": "પેનલ ખોલવા માટે તમારો એડમિન કોડ દાખલ કરો",
+  "chatLockOwnCodeSubtitle": "{method} - પોતાનો કોડ, ફક્ત આ ચેટ",
+  "premiumPayOnceSubtitle": "{amount} એકવાર તમારા લાઈટનિંગ વૉલેટ સાથે, પછી સ્ક્રીનશૉટ મોકલો",
+  "premiumPendingBody": "તમારો સ્ક્રીનશોટ અંદર છે. એડમિન તેને તપાસે છે અને અંદર તમારા એકાઉન્ટ માટે પ્રીમિયમ ચાલુ થાય છે {window}.",
+  "premiumHowItWorksBody": "1. પે {amount} સાથે {method}, અથવા {wallet}.\n2. ચુકવણીની પુષ્ટિનો સ્ક્રીનશૉટ.\n3. સબમિટ પેમેન્ટ પ્રૂફમાંથી તેને મોકલો.\n4. પ્રીમિયમ ચાલુ થાય છે અને જીવનભર ચાલુ રહે છે.\n\nCRYPT એક સોલો ડેવલપર દ્વારા બનાવવામાં આવ્યું છે, અને આ સંપૂર્ણ ઑફર છે: એક ચુકવણી, કોઈ સબ્સ્ક્રિપ્શન નહીં.",
+  "reportIntro": "શું થયું તે અમને કહો. જો તમે અન્ય વ્યક્તિની જાણ કરી રહ્યાં છો, તો તેમનું વપરાશકર્તા નામ ઉમેરો જેથી અમે યોગ્ય એકાઉન્ટ પર કાર્ય કરી શકીએ.",
+  "reportSent": "રિપોર્ટ મોકલ્યો. આભાર.",
+  "reportSendFailed": "રિપોર્ટ મોકલી શકાયો નથી.",
+  "reportTypeLabel": "અહેવાલનો પ્રકાર",
+  "reportCategoryBug": "બગ",
+  "reportCategoryAbuse": "દુરુપયોગ",
+  "reportCategorySpam": "સ્પામ",
+  "reportCategoryOther": "અન્ય",
+  "reportUsernameLabel": "તેમનું વપરાશકર્તા નામ (વૈકલ્પિક)",
+  "reportUsernameHint": "દા.ત. કોઈએ_તમે_વોન્ટ_રિપોર્ટ કરેલ",
+  "reportDetailsLabel": "શું થયું?",
+  "reportScreenshotsLabel": "સ્ક્રીનશૉટ્સ",
+  "reportAddScreenshot": "સ્ક્રીનશોટ ઉમેરો",
+  "reportSendButton": "રિપોર્ટ મોકલો",
+  "reportPrivacyNote": "એડમિનિસ્ટ્રેટર દ્વારા અહેવાલોની સમીક્ષા કરવામાં આવે છે. સ્ક્રીનશૉટ્સ ખાનગી રીતે સંગ્રહિત થાય છે અને માત્ર મધ્યસ્થીઓને જ દૃશ્યક્ષમ હોય છે.",
+  "premiumOfferSummary": "{amount} એકવાર, {lifetime}.",
+  "premiumOfferBody": "કોઈ સબ્સ્ક્રિપ્શન નથી અને નવીકરણ કરવા માટે કંઈ નથી. સાથે ચૂકવણી કરો {method}, પુષ્ટિકરણનો સ્ક્રીનશોટ મોકલો, અને પ્રીમિયમ અંદર સ્વિચ કરવામાં આવે છે {window}.",
+  "premiumSoloNote": "CRYPT એક સોલો ડેવલપર દ્વારા બનાવવામાં આવ્યું છે. પ્રીમિયમ તે છે જે તેને જાહેરાત-મુક્ત રાખે છે અને સક્રિય રીતે જાળવે છે.",
+  "premiumStepPay": "તમારા વૉલેટ વડે ચૂકવણી કરો",
+  "premiumLightningAddressLabel": "વીજળીનું સરનામું",
+  "premiumOpenWallet": "વૉલેટ ખોલો",
+  "premiumCopyAddress": "સરનામું કૉપિ કરો",
+  "premiumWorksWith": "ફોનિક્સ અને અન્ય કોઈપણ લાઈટનિંગ વૉલેટ સાથે કામ કરે છે.",
+  "premiumStepScreenshot": "તમારો સ્ક્રીનશોટ મોકલો",
+  "premiumScreenshotHint": "તમારા લાઈટનિંગ વોલેટમાં પેમેન્ટ કન્ફર્મેશનનો સ્ક્રીનશોટ લો અને તેને નીચે જોડો.",
+  "premiumAttachScreenshot": "સ્ક્રીનશોટ જોડો",
+  "premiumReplaceScreenshot": "સ્ક્રીનશોટ બદલો",
+  "premiumStepAmount": "રકમની પુષ્ટિ કરો",
+  "premiumAmountLabel": "તમે ચૂકવેલ રકમ (USD)",
+  "premiumNoteLabel": "નોંધ (વૈકલ્પિક)",
+  "premiumSendProof": "મારો પુરાવો મોકલો",
+  "premiumAddressCopied": "લાઈટનિંગ સરનામું કૉપિ કર્યું.",
+  "premiumAttachConfirmation": "તમારા ચુકવણી પુષ્ટિકરણનો સ્ક્રીનશોટ જોડો.",
+  "premiumSendProofFailed": "ચુકવણીનો પુરાવો મોકલી શકાયો નથી.",
+  "premiumAmountHelper": "ન્યૂનતમ {amount}.",
+  "premiumActivationNote": "સક્રિયકરણ લે છે {window}.",
+  "premiumProofReceived": "પુરાવો મળ્યો. પ્રીમિયમ અંદર સ્વિચ થયેલ છે {window}.",
+  "premiumTableFeature": "લક્ષણ",
+  "premiumTableFree": "મફત",
+  "premiumTablePremium": "પ્રીમિયમ",
+  "premiumTableEncrypted": "એન્ક્રિપ્ટેડ પીઅર-ટુ-પીઅર મેસેજિંગ",
+  "premiumTableMessagesStay": "સંદેશાઓ તમારા ઉપકરણો પર રહે છે",
+  "premiumTableChatLocks": "તમારા પોતાના પિન વડે ચેટ્સ લૉક કરવામાં આવી છે",
+  "premiumTableFingerprint": "ફિંગરપ્રિન્ટ અથવા ચહેરા વડે અનલૉક કરો",
+  "premiumTablePrice": "કિંમત",
+  "premiumTableAccess": "એક્સેસ",
+  "premiumTableIncluded": "સમાવેશ થાય છે",
+  "premiumTableOneChat": "1 ચેટ",
+  "premiumTableUnlimited": "અમર્યાદિત",
+  "premiumTableNotIncluded": "સમાવેલ નથી",
+  "premiumTableFreeValue": "મફત",
+  "premiumTableWhileFree": "જ્યારે એપ ફ્રી છે",
+  "premiumTableLifetime": "આજીવન",
+  "premiumTableOnePayment": "ની એક ચુકવણી {amount}",
+  "premiumPaymentOneTime": "ની એક ચુકવણી {amount} અને પ્રીમિયમ જીવન માટે તમારું છે. ત્યાં કોઈ સબ્સ્ક્રિપ્શન નથી અને નવીકરણ કરવા માટે કંઈ નથી.",
+  "settingsSaveFailed": "તે સેટિંગ સાચવી શકાયું નથી. ફરી પ્રયાસ કરો.",
+  "settingsLockFailed": "આ ચેટને લોક કરી શકાઈ નથી. ફરી પ્રયાસ કરો.",
+  "settingsUnlockFailed": "આ ચેટ અનલૉક કરી શકાયું નથી. ફરી પ્રયાસ કરો.",
+  "pinSetTitle": "માટે પિન સેટ કરો {chat}",
+  "pinConfirmTitle": "માટે PIN ની પુષ્ટિ કરો {chat}",
+  "pinSetHelper": "આ PIN ખુલે છે {chat} માત્ર દરેક ચેટનો પોતાનો પિન હોય છે, જે તમે પસંદ કરેલ હોય છે. એપ્લિકેશન માટે કોઈ એક કોડ નથી.",
+  "pinMismatch": "પિન મેળ ખાતા નથી. લોક સક્ષમ નથી.",
+  "biometricNotSetUp": "આ ઉપકરણ પર કોઈ ફિંગરપ્રિન્ટ અથવા ફેસ અનલૉક સેટઅપ કરેલ નથી.",
+  "biometricVerifyFailed": "આ ઉપકરણ પર તમે જ છો તે ચકાસી શકાયું નથી.",
+  "lightningAddressCopied": "લાઈટનિંગ સરનામું કૉપિ કર્યું. ચુકવણી કરવા માટે તેને વૉલેટમાં પેસ્ટ કરો.",
+  "accountSuspended": "એકાઉન્ટ સસ્પેન્ડ કર્યું",
+  "premiumLifetimeAccess": "આજીવન પ્રીમિયમ ઍક્સેસ",
+  "premiumActivationStep1": "પે {amount} થી {method} ઉપરના લાઈટનિંગ સરનામા પર.",
+  "premiumActivationStep2": "ચુકવણી પુષ્ટિકરણનો સ્ક્રીનશોટ લો અને તેને તમારા ચુકવણીના પુરાવા તરીકે મોકલો.",
+  "pinFourDigits": "બરાબર 4 અંકો દાખલ કરો.",
+  "scanOwnCode": "તે તમારો પોતાનો કોડ છે. તેમની સાથે ચેટ શરૂ કરવા માટે અન્ય કોઈનો CRYPT કોડ સ્કેન કરો.",
+  "couldNotGenerateQrImage": "QR છબી જનરેટ કરી શકાઈ નથી",
+  "conversationUpdateFailed": "વાતચીત અપડેટ નિષ્ફળ. ફરી પ્રયાસ કરો.",
+  "conversationCreationFailed": "વાર્તાલાપ બનાવટ નિષ્ફળ. ફરી પ્રયાસ કરો.",
+  "accountSuspendedByAdmin": "આ એકાઉન્ટ એડમિનિસ્ટ્રેટર દ્વારા સસ્પેન્ડ કરવામાં આવ્યું છે.",
+  "conversationRequestFailedTitle": "કનેક્ટ થઈ શક્યું નથી",
+  "conversationRequestFailedOwnUsernameMissing": "તમારા ખાતામાં વપરાશકર્તાનામ નથી. સાઇન આઉટ કરીને ફરી સાઇન ઇન કરો, પછી ફરી પ્રયાસ કરો.",
+  "conversationRequestFailedOwnIdentityMissing": "તમારી પોતાની એન્ક્રિપ્શન કી ગુમ છે. સાઇન આઉટ કરીને ફરી સાઇન ઇન કરો, પછી ફરી પ્રયાસ કરો.",
+  "conversationRequestFailedIdMismatch": "આ કોડ આ કનેક્શન સાથે મેળ ખાતો નથી. તેમના ઓળખ પૃષ્ઠ પરથી કોડ ફરી સ્કેન કરો.",
+  "conversationRequestFailedSignaling": "આ વિનંતી સ્વીકારવા સર્વર સુધી પહોંચી શકાયું નથી. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
+  "premiumYourLightningWallet": "તમારું લાઈટનિંગ વૉલેટ",
+  "premiumActivationWindow": "24-48 કલાક (સપ્તાહના અંતે સિવાય)",
+  "premiumLockLimitMessage": "તમારું મફત એકાઉન્ટ પહેલેથી જ એક ચેટને લૉક કરે છે. પ્રીમિયમ તમારી પાસેની દરેક ચેટને લૉક કરે છે અને દરેકને PIN ને બદલે તમારી ફિંગરપ્રિન્ટ અથવા ચહેરા વડે ખોલવા દે છે.",
+  "premiumPayWithWallet": "તમારા વૉલેટ વડે {amount} ચૂકવો",
+  "premiumTapToCopyAddress": "લાઈટનિંગ એડ્રેસ કૉપિ કરવા માટે ટૅપ કરો",
+  "fingerprintPremiumNote": "ફિંગરપ્રિન્ટ અનલોક એ પ્રીમિયમ ફીચર છે. કોઈપણ રીતે, તમે સેટ કરેલ કોડ ફક્ત આ એક ચેટનો છે.",
+  "thisChat": "આ ચેટ",
+  "directP2pEncrypted": "ડાયરેક્ટ P2P · એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ",
+  "directP2pStoppedAtStep": "ડાયરેક્ટ P2P · સ્ટેપ {step} પર અટક્યું",
+  "directP2pStepOf": "ડાયરેક્ટ P2P · સ્ટેપ {step} નું {total}",
+  "handshakeStepIdentity": "ઓળખ",
+  "handshakeStepPeer": "પીઅર",
+  "handshakeStepOffer": "ઓફર",
+  "handshakeStepAnswer": "જવાબ આપો",
+  "handshakeStepIce": "આઈસીઈ",
+  "handshakeStepSecure": "સુરક્ષિત",
+  "traceIdentityReady": "ઓળખ તૈયાર છે",
+  "tracePeerReady": "પીઅર કનેક્શન તૈયાર છે",
+  "traceChannelOpen": "ડેટા ચેનલ ખોલો",
+  "traceOfferSent": "ઓફર {username} પર મોકલી",
+  "traceHandshakeFailed": "હેન્ડશેક નિષ્ફળ, પુનઃનિર્માણ",
+  "traceOfferReceived": "ઓફર મળી",
+  "traceAnswerSent": "જવાબ મોકલ્યો",
+  "traceAnswerApplying": "જવાબ પ્રાપ્ત થયો અને લાગુ થઈ રહ્યો છે",
+  "traceAnswerApplied": "જવાબ લાગુ",
+  "traceCandidateReceived": "ઉમેદવાર પ્રાપ્ત થયો",
+  "reportValidationTooShort": "કૃપા કરીને ઓછામાં ઓછા 10 અક્ષરોમાં સમસ્યાનું વર્ણન કરો.",
+  "reportValidationTooLong": "કૃપા કરીને વર્ણનને 4000 અક્ષરોની નીચે રાખો.",
+  "reportValidationInvalidUsername": "તે વપરાશકર્તાનામમાં એવા અક્ષરો છે જેને મંજૂરી નથી.",
+  "reportValidationTooManyScreenshots": "તમે વધુમાં વધુ 4 સ્ક્રીનશોટ જોડી શકો છો.",
+  "reportValidationEmpty": "જાણ કરવા માટે કંઈ નથી.",
+  "proofValidationEmpty": "સબમિટ કરવા માટે કંઈ નથી.",
+  "proofValidationAmountMissing": "તમે ચૂકવેલ રકમ દાખલ કરો.",
+  "proofValidationAmountBelowMin": "ન્યૂનતમ ચુકવણી $5 USD છે.",
+  "proofValidationAmountTooLarge": "તે રકમ ખૂબ મોટી છે.",
+  "proofValidationAmountInvalid": "તે રકમ માન્ય નંબર નથી.",
+  "proofValidationMethodMissing": "તમે કેવી રીતે ચૂકવણી કરો છો તે પસંદ કરો.",
+  "proofValidationReferenceMissing": "તમારી રસીદમાંથી વ્યવહાર સંદર્ભ દાખલ કરો.",
+  "proofValidationReferenceTooLong": "તે સંદર્ભ ઘણો લાંબો છે.",
+  "proofValidationNoteTooLong": "કૃપા કરીને નોંધને 500 અક્ષરોની નીચે રાખો.",
+  "chatLockBiometricFailed": "આ ચેટ તમારી ફિંગરપ્રિન્ટ અથવા ફેસ અનલૉક વડે લૉક કરેલ છે અને તે ચેક પાસ થયો નથી. જો તમારે તેના વિના અંદર જવાની જરૂર હોય તો સેટિંગ્સમાં લોકને બંધ કરો."
 }

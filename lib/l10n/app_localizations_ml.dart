@@ -982,4 +982,147 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'ഈ അഭ്യർത്ഥന സ്വീകരിക്കാൻ സെർവറിൽ എത്താനായില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get premiumYourLightningWallet => 'നിങ്ങളുടെ മിന്നൽ വാലറ്റ്';
+
+  @override
+  String get premiumActivationWindow => '24-48 മണിക്കൂർ (വാരാന്ത്യങ്ങൾ ഒഴികെ)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'നിങ്ങളുടെ സൗജന്യ അക്കൗണ്ട് ഇതിനകം ഒരു ചാറ്റ് ലോക്ക് ചെയ്തിട്ടുണ്ട്. പ്രീമിയം നിങ്ങളുടെ എല്ലാ ചാറ്റും ലോക്ക് ചെയ്യുന്നു, കൂടാതെ ഓരോന്നിനെയും പിൻ എന്നതിന് പകരം നിങ്ങളുടെ വിരലടയാളമോ മുഖമോ ഉപയോഗിച്ച് തുറക്കാൻ അനുവദിക്കുന്നു.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'നിങ്ങളുടെ വാലറ്റ് ഉപയോഗിച്ച് $amount അടയ്ക്കുക';
+  }
+
+  @override
+  String get premiumTapToCopyAddress => 'മിന്നൽ വിലാസം പകർത്താൻ ടാപ്പുചെയ്യുക';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'ഫിംഗർപ്രിൻ്റ് അൺലോക്ക് ഒരു പ്രീമിയം ഫീച്ചറാണ്. എന്തായാലും, നിങ്ങൾ സജ്ജമാക്കിയ കോഡ് ഈ ഒരു ചാറ്റിന് മാത്രമുള്ളതാണ്.';
+
+  @override
+  String get thisChat => 'ഈ ചാറ്റ്';
+
+  @override
+  String get directP2pEncrypted =>
+      'നേരിട്ടുള്ള P2P · എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്‌തു';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'നേരിട്ടുള്ള P2P · $step ഘട്ടത്തിൽ നിർത്തി';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'നേരിട്ടുള്ള P2P · $total-ൻ്റെ $step ഘട്ടം';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'ഐഡൻ്റിറ്റി';
+
+  @override
+  String get handshakeStepPeer => 'സമപ്രായക്കാരൻ';
+
+  @override
+  String get handshakeStepOffer => 'ഓഫർ';
+
+  @override
+  String get handshakeStepAnswer => 'ഉത്തരം';
+
+  @override
+  String get handshakeStepIce => 'ഐസിഇ';
+
+  @override
+  String get handshakeStepSecure => 'സുരക്ഷിതം';
+
+  @override
+  String get traceIdentityReady => 'ഐഡൻ്റിറ്റി തയ്യാറാണ്';
+
+  @override
+  String get tracePeerReady => 'പിയർ കണക്ഷൻ തയ്യാറാണ്';
+
+  @override
+  String get traceChannelOpen => 'ഡാറ്റ ചാനൽ ഓപ്പൺ';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'ഓഫർ $username-ലേക്ക് അയച്ചു';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'ഹസ്തദാനം പരാജയപ്പെട്ടു, പുനർനിർമ്മാണം';
+
+  @override
+  String get traceOfferReceived => 'ഓഫർ ലഭിച്ചു';
+
+  @override
+  String get traceAnswerSent => 'ഉത്തരം അയച്ചു';
+
+  @override
+  String get traceAnswerApplying => 'ഉത്തരം ലഭിച്ചു, പ്രയോഗിക്കുന്നു';
+
+  @override
+  String get traceAnswerApplied => 'ഉത്തരം പ്രയോഗിച്ചു';
+
+  @override
+  String get traceCandidateReceived => 'സ്ഥാനാർത്ഥി ലഭിച്ചു';
+
+  @override
+  String get reportValidationTooShort =>
+      'കുറഞ്ഞത് 10 അക്ഷരങ്ങളിൽ പ്രശ്നം വിവരിക്കുക.';
+
+  @override
+  String get reportValidationTooLong =>
+      'വിവരണം 4000 പ്രതീകങ്ങളിൽ താഴെയായി സൂക്ഷിക്കുക.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'ആ ഉപയോക്തൃനാമത്തിൽ അനുവദനീയമല്ലാത്ത പ്രതീകങ്ങൾ അടങ്ങിയിരിക്കുന്നു.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'നിങ്ങൾക്ക് പരമാവധി 4 സ്ക്രീൻഷോട്ടുകൾ അറ്റാച്ചുചെയ്യാം.';
+
+  @override
+  String get reportValidationEmpty => 'ഒന്നും റിപ്പോർട്ട് ചെയ്യാനില്ല.';
+
+  @override
+  String get proofValidationEmpty => 'സമർപ്പിക്കാൻ ഒന്നുമില്ല.';
+
+  @override
+  String get proofValidationAmountMissing => 'നിങ്ങൾ അടച്ച തുക നൽകുക.';
+
+  @override
+  String get proofValidationAmountBelowMin =>
+      'ഏറ്റവും കുറഞ്ഞ പേയ്‌മെൻ്റ് \$5 USD ആണ്.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'ആ തുക വളരെ വലുതാണ്.';
+
+  @override
+  String get proofValidationAmountInvalid => 'ആ തുക സാധുവായ സംഖ്യയല്ല.';
+
+  @override
+  String get proofValidationMethodMissing =>
+      'നിങ്ങൾ എങ്ങനെ പണമടച്ചുവെന്ന് തിരഞ്ഞെടുക്കുക.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'നിങ്ങളുടെ രസീതിൽ നിന്ന് ഇടപാട് റഫറൻസ് നൽകുക.';
+
+  @override
+  String get proofValidationReferenceTooLong => 'ആ പരാമർശം വളരെ നീണ്ടതാണ്.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'കുറിപ്പ് 500 അക്ഷരങ്ങളിൽ താഴെ സൂക്ഷിക്കുക.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'ഈ ചാറ്റ് നിങ്ങളുടെ ഫിംഗർപ്രിൻ്റ് അല്ലെങ്കിൽ ഫേസ് അൺലോക്ക് ഉപയോഗിച്ച് ലോക്ക് ചെയ്തിരിക്കുന്നു, ആ പരിശോധന വിജയിച്ചില്ല. ലോക്ക് ഇല്ലാതെ പ്രവേശിക്കണമെങ്കിൽ ക്രമീകരണങ്ങളിൽ ലോക്ക് ഓഫ് ചെയ്യുക.';
 }

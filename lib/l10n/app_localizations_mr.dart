@@ -968,4 +968,143 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'ही विनंती स्वीकारण्यासाठी सर्व्हरपर्यंत पोहोचता आले नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.';
+
+  @override
+  String get premiumYourLightningWallet => 'तुमचे लाइटनिंग वॉलेट';
+
+  @override
+  String get premiumActivationWindow => '24-48 तास (विकेंड वगळून)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'तुमचे मोफत खाते आधीच एक चॅट लॉक करते. प्रीमियम तुमच्याकडे असलेल्या प्रत्येक चॅटला लॉक करते आणि प्रत्येकाला पिनऐवजी तुमच्या फिंगरप्रिंटने किंवा चेहऱ्याने उघडू देते.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'तुमच्या वॉलेटने $amount भरा';
+  }
+
+  @override
+  String get premiumTapToCopyAddress =>
+      'लाइटनिंग पत्ता कॉपी करण्यासाठी टॅप करा';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'फिंगरप्रिंट अनलॉक एक प्रीमियम वैशिष्ट्य आहे. कोणत्याही प्रकारे, तुम्ही सेट केलेला कोड फक्त या एका चॅटचा आहे.';
+
+  @override
+  String get thisChat => 'या गप्पा';
+
+  @override
+  String get directP2pEncrypted => 'डायरेक्ट P2P · एंड-टू-एंड एनक्रिप्टेड';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'थेट P2P · $step पायरीवर थांबले';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'डायरेक्ट P2P · $total ची $step पायरी';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'ओळख';
+
+  @override
+  String get handshakeStepPeer => 'समवयस्क';
+
+  @override
+  String get handshakeStepOffer => 'ऑफर';
+
+  @override
+  String get handshakeStepAnswer => 'उत्तर द्या';
+
+  @override
+  String get handshakeStepIce => 'ICE';
+
+  @override
+  String get handshakeStepSecure => 'सुरक्षित';
+
+  @override
+  String get traceIdentityReady => 'ओळख तयार आहे';
+
+  @override
+  String get tracePeerReady => 'पीअर कनेक्शन तयार आहे';
+
+  @override
+  String get traceChannelOpen => 'डेटा चॅनल उघडा';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'ऑफर $username वर पाठवली';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'हस्तांदोलन अयशस्वी, पुनर्बांधणी';
+
+  @override
+  String get traceOfferReceived => 'ऑफर प्राप्त झाली';
+
+  @override
+  String get traceAnswerSent => 'उत्तर पाठवले';
+
+  @override
+  String get traceAnswerApplying => 'उत्तर मिळाले आणि लागू केले जात आहे';
+
+  @override
+  String get traceAnswerApplied => 'उत्तर लागू केले';
+
+  @override
+  String get traceCandidateReceived => 'उमेदवार प्राप्त';
+
+  @override
+  String get reportValidationTooShort =>
+      'कृपया समस्येचे किमान 10 वर्णांमध्ये वर्णन करा.';
+
+  @override
+  String get reportValidationTooLong => 'कृपया वर्णन 4000 वर्णांखाली ठेवा.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'त्या वापरकर्तानावामध्ये अनुमती नसलेले वर्ण आहेत.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'तुम्ही जास्तीत जास्त 4 स्क्रीनशॉट संलग्न करू शकता.';
+
+  @override
+  String get reportValidationEmpty => 'तक्रार करण्यासाठी काहीही नाही.';
+
+  @override
+  String get proofValidationEmpty => 'सबमिट करण्यासाठी काहीही नाही.';
+
+  @override
+  String get proofValidationAmountMissing => 'तुम्ही दिलेली रक्कम एंटर करा.';
+
+  @override
+  String get proofValidationAmountBelowMin => 'किमान पेमेंट \$5 USD आहे.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'ती रक्कम खूप मोठी आहे.';
+
+  @override
+  String get proofValidationAmountInvalid => 'ती रक्कम वैध संख्या नाही.';
+
+  @override
+  String get proofValidationMethodMissing => 'तुम्ही कसे पैसे दिले ते निवडा.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'तुमच्या पावतीवरून व्यवहाराचा संदर्भ एंटर करा.';
+
+  @override
+  String get proofValidationReferenceTooLong => 'तो संदर्भ खूप मोठा आहे.';
+
+  @override
+  String get proofValidationNoteTooLong => 'कृपया नोट 500 वर्णांखाली ठेवा.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'हे चॅट तुमच्या फिंगरप्रिंटने किंवा फेस अनलॉकने लॉक केले आहे आणि तो चेक पास झाला नाही. तुम्हाला त्याशिवाय आत जाण्याची आवश्यकता असल्यास सेटिंग्जमध्ये लॉक बंद करा.';
 }

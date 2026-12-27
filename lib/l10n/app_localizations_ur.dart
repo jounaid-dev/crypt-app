@@ -976,4 +976,147 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'یہ درخواست قبول کرنے کے لیے سرور تک رسائی نہیں ہو سکی۔ اپنا رابطہ چیک کریں اور دوبارہ کوشش کریں۔';
+
+  @override
+  String get premiumYourLightningWallet => 'آپ کا بجلی کا پرس';
+
+  @override
+  String get premiumActivationWindow => '24-48 گھنٹے (ویک اینڈ کو چھوڑ کر)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'آپ کا مفت اکاؤنٹ پہلے ہی ایک چیٹ کو لاک کر دیتا ہے۔ پریمیم آپ کی ہر چیٹ کو لاک کرتا ہے، اور ہر ایک کو پن کے بجائے آپ کے فنگر پرنٹ یا چہرے سے کھولنے دیتا ہے۔';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'اپنے بٹوے سے $amount ادا کریں۔';
+  }
+
+  @override
+  String get premiumTapToCopyAddress =>
+      'لائٹننگ ایڈریس کاپی کرنے کے لیے تھپتھپائیں۔';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'فنگر پرنٹ انلاک ایک پریمیم خصوصیت ہے۔ کسی بھی طرح سے، آپ کا سیٹ کردہ کوڈ صرف اس ایک چیٹ سے تعلق رکھتا ہے۔';
+
+  @override
+  String get thisChat => 'یہ بات چیت';
+
+  @override
+  String get directP2pEncrypted => 'ڈائریکٹ P2P · اینڈ ٹو اینڈ انکرپٹڈ';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'براہ راست P2P · $step قدم پر رک گیا۔';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'براہ راست P2P · $total کا $step مرحلہ';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'شناخت';
+
+  @override
+  String get handshakeStepPeer => 'پیر';
+
+  @override
+  String get handshakeStepOffer => 'پیشکش';
+
+  @override
+  String get handshakeStepAnswer => 'جواب دیں۔';
+
+  @override
+  String get handshakeStepIce => 'ICE';
+
+  @override
+  String get handshakeStepSecure => 'محفوظ';
+
+  @override
+  String get traceIdentityReady => 'شناخت تیار ہے';
+
+  @override
+  String get tracePeerReady => 'ہم مرتبہ کنکشن تیار ہے';
+
+  @override
+  String get traceChannelOpen => 'ڈیٹا چینل کھلا ہے۔';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'پیشکش $username کو بھیجی گئی۔';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'مصافحہ ناکام، دوبارہ تعمیر';
+
+  @override
+  String get traceOfferReceived => 'پیشکش موصول';
+
+  @override
+  String get traceAnswerSent => 'جواب بھیجا گیا';
+
+  @override
+  String get traceAnswerApplying => 'جواب موصول ہوا اور لاگو کیا جا رہا ہے۔';
+
+  @override
+  String get traceAnswerApplied => 'جواب لاگو';
+
+  @override
+  String get traceCandidateReceived => 'امیدوار موصول';
+
+  @override
+  String get reportValidationTooShort =>
+      'براہ کرم مسئلہ کو کم از کم 10 حروف میں بیان کریں۔';
+
+  @override
+  String get reportValidationTooLong =>
+      'براہ کرم تفصیل کو 4000 حروف سے کم رکھیں۔';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'اس صارف نام میں ایسے حروف شامل ہیں جن کی اجازت نہیں ہے۔';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'آپ زیادہ سے زیادہ 4 اسکرین شاٹس منسلک کر سکتے ہیں۔';
+
+  @override
+  String get reportValidationEmpty => 'رپورٹ کرنے کے لیے کچھ نہیں۔';
+
+  @override
+  String get proofValidationEmpty => 'جمع کرانے کے لیے کچھ نہیں۔';
+
+  @override
+  String get proofValidationAmountMissing =>
+      'آپ نے جو رقم ادا کی ہے وہ درج کریں۔';
+
+  @override
+  String get proofValidationAmountBelowMin => 'کم از کم ادائیگی \$5 USD ہے۔';
+
+  @override
+  String get proofValidationAmountTooLarge => 'یہ رقم بہت زیادہ ہے۔';
+
+  @override
+  String get proofValidationAmountInvalid => 'یہ رقم درست نمبر نہیں ہے۔';
+
+  @override
+  String get proofValidationMethodMissing =>
+      'منتخب کریں کہ آپ نے کیسے ادائیگی کی۔';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'اپنی رسید سے لین دین کا حوالہ درج کریں۔';
+
+  @override
+  String get proofValidationReferenceTooLong => 'وہ حوالہ بہت طویل ہے۔';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'براہ کرم نوٹ کو 500 حروف سے کم رکھیں۔';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'یہ چیٹ آپ کے فنگر پرنٹ یا فیس ان لاک کے ساتھ مقفل ہے، اور وہ چیک پاس نہیں ہوا۔ اگر آپ کو اس کے بغیر اندر جانے کی ضرورت ہو تو سیٹنگز میں لاک آف کر دیں۔';
 }

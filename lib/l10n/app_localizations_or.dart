@@ -981,4 +981,146 @@ class AppLocalizationsOr extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'ଏହି ଅନୁରୋଧ ଗ୍ରହଣ କରିବା ପାଇଁ ସର୍ଭରକୁ ପହଞ୍ଚାଯାଇପାରିଲା ନାହିଁ। ଆପଣଙ୍କ ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
+
+  @override
+  String get premiumYourLightningWallet => 'ତୁମର ବଜ୍ର ୱାଲେଟ୍ |';
+
+  @override
+  String get premiumActivationWindow => '24-48 ଘଣ୍ଟା (ସପ୍ତାହ ଶେଷକୁ ବାଦ ଦେଇ)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'ତୁମର ମାଗଣା ଆକାଉଣ୍ଟ ପୂର୍ବରୁ ଗୋଟିଏ ଚାଟ୍ ଲକ୍ କରିସାରିଛି | ପ୍ରିମିୟମ୍ ଆପଣଙ୍କ ପାଖରେ ଥିବା ପ୍ରତ୍ୟେକ ଚାଟ୍କୁ ଲକ୍ କରେ, ଏବଂ ପ୍ରତ୍ୟେକଙ୍କୁ PIN ପରିବର୍ତ୍ତେ ଆପଣଙ୍କର ଫିଙ୍ଗର ପ୍ରିଣ୍ଟ କିମ୍ବା ମୁହଁ ସହିତ ଖୋଲିବାକୁ ଦିଏ |';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'ଦେୟ ଦିଅ |$amountତୁମର ୱାଲେଟ୍ ସହିତ |';
+  }
+
+  @override
+  String get premiumTapToCopyAddress =>
+      'ବଜ୍ର ଠିକଣା କପି କରିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ |';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'ଫିଙ୍ଗର ପ୍ରିଣ୍ଟ ଅନଲକ୍ ହେଉଛି ଏକ ପ୍ରିମିୟମ୍ ବ feature ଶିଷ୍ଟ୍ୟ | ଯେକ way ଣସି ଉପାୟରେ, ଆପଣ ସେଟ୍ କରିଥିବା କୋଡ୍ କେବଳ ଏହି ଚାଟ୍ ର ଅଟେ |';
+
+  @override
+  String get thisChat => 'ଏହି ଚାଟ୍';
+
+  @override
+  String get directP2pEncrypted => 'ସିଧାସଳଖ P2P · end-to-end ଏନକ୍ରିପ୍ଟ ହୋଇଛି |';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'ସିଧାସଳଖ P2P · ଷ୍ଟେପ୍ ରେ ଅଟକି ଗଲା |$step';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'ସିଧାସଳଖ P2P · ଷ୍ଟେପ୍ |$stepର$total';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'ପରିଚୟ';
+
+  @override
+  String get handshakeStepPeer => 'ସାଥୀ';
+
+  @override
+  String get handshakeStepOffer => 'ଅଫର୍';
+
+  @override
+  String get handshakeStepAnswer => 'ଉତ୍ତର';
+
+  @override
+  String get handshakeStepIce => 'ICE';
+
+  @override
+  String get handshakeStepSecure => 'ସୁରକ୍ଷିତ';
+
+  @override
+  String get traceIdentityReady => 'ପରିଚୟ ପ୍ରସ୍ତୁତ';
+
+  @override
+  String get tracePeerReady => 'ସାଥୀ ସଂଯୋଗ ପ୍ରସ୍ତୁତ |';
+
+  @override
+  String get traceChannelOpen => 'ଡାଟା ଚ୍ୟାନେଲ୍ ଖୋଲନ୍ତୁ |';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'ପଠାଯାଇଥିବା ଅଫର୍$username';
+  }
+
+  @override
+  String get traceHandshakeFailed =>
+      'ହ୍ୟାଣ୍ଡସେକ ବିଫଳ ହେଲା, ପୁନ build ନିର୍ମାଣ |';
+
+  @override
+  String get traceOfferReceived => 'ଅଫର ଗ୍ରହଣ';
+
+  @override
+  String get traceAnswerSent => 'ଉତ୍ତର ପଠାଯାଇଛି';
+
+  @override
+  String get traceAnswerApplying => 'ଉତ୍ତର ଗ୍ରହଣ ଏବଂ ପ୍ରୟୋଗ କରାଯାଏ |';
+
+  @override
+  String get traceAnswerApplied => 'ଉତ୍ତର ପ୍ରୟୋଗ ହୋଇଛି |';
+
+  @override
+  String get traceCandidateReceived => 'ପ୍ରାର୍ଥୀ ଗ୍ରହଣ';
+
+  @override
+  String get reportValidationTooShort =>
+      'ଦୟାକରି ଅତିକମରେ 10 ଅକ୍ଷରରେ ସମସ୍ୟା ବର୍ଣ୍ଣନା କରନ୍ତୁ |';
+
+  @override
+  String get reportValidationTooLong =>
+      'ଦୟାକରି ବର୍ଣ୍ଣନାକୁ 4000 ଅକ୍ଷର ତଳେ ରଖନ୍ତୁ |';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'ସେହି ଉପଯୋଗକର୍ତ୍ତା ନାମ ଅକ୍ଷର ଧାରଣ କରେ ଯାହା ଅନୁମତିପ୍ରାପ୍ତ ନୁହେଁ |';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'ଆପଣ ସର୍ବାଧିକ 4 ଟି ସ୍କ୍ରିନସଟ୍ ସଂଲଗ୍ନ କରିପାରିବେ |';
+
+  @override
+  String get reportValidationEmpty => 'ରିପୋର୍ଟ କରିବାକୁ କିଛି ନାହିଁ |';
+
+  @override
+  String get proofValidationEmpty => 'ଦାଖଲ କରିବାକୁ କିଛି ନାହିଁ |';
+
+  @override
+  String get proofValidationAmountMissing => 'ଆପଣ ଦେଇଥିବା ରାଶି ପ୍ରବେଶ କରନ୍ତୁ |';
+
+  @override
+  String get proofValidationAmountBelowMin => 'ସର୍ବନିମ୍ନ ଦେୟ ହେଉଛି \$ 5 USD |';
+
+  @override
+  String get proofValidationAmountTooLarge => 'ସେହି ପରିମାଣ ବହୁତ ବଡ ଅଟେ |';
+
+  @override
+  String get proofValidationAmountInvalid =>
+      'ସେହି ପରିମାଣ ଏକ ବ valid ଧ ସଂଖ୍ୟା ନୁହେଁ |';
+
+  @override
+  String get proofValidationMethodMissing => 'ଆପଣ କିପରି ଦେୟ ଦେଇଛନ୍ତି ବାଛନ୍ତୁ |';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'ତୁମର ରସିଦରୁ କାରବାର ରେଫରେନ୍ସ ପ୍ରବେଶ କର |';
+
+  @override
+  String get proofValidationReferenceTooLong => 'ସେହି ସନ୍ଦର୍ଭ ବହୁତ ଲମ୍ବା ଅଟେ |';
+
+  @override
+  String get proofValidationNoteTooLong => 'ଦୟାକରି 500 ଅକ୍ଷର ତଳେ ନୋଟ୍ ରଖନ୍ତୁ |';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'ଏହି ଚାଟ୍ ଆପଣଙ୍କ ଫିଙ୍ଗର ପ୍ରିଣ୍ଟ କିମ୍ବା ଫେସ୍ ଅନଲକ୍ ସହିତ ଲକ୍ ହୋଇଛି, ଏବଂ ସେହି ଚେକ୍ ପାସ୍ ହୋଇନାହିଁ | ଯଦି ଆପଣ ଏହା ବିନା ଭିତରକୁ ଯିବା ଆବଶ୍ୟକ କରନ୍ତି ତେବେ ସେଟିଂସମୂହରେ ଲକ୍ ବନ୍ଦ କରନ୍ତୁ |';
 }

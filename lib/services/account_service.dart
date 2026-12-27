@@ -161,7 +161,6 @@ class AccountService {
       publicSigningKey: publicSigningKey,
       encryptedIdentity: backupPackage,
       passwordSalt: base64Encode(salt),
-      passwordHash: hash,
     );
 
     _flags.invalidate();
@@ -222,16 +221,20 @@ class AccountService {
     final savedHash = prefs.getString(_passwordHashKey);
     final savedSalt = prefs.getString(_passwordSaltKey);
 
-    // Local account.
+    // Local account. A failed local check falls through to the server backup
+    // instead of failing outright, so a stale local hash cannot lock the user
+    // out after Supabase Auth has already accepted the password.
     if (savedUsername != null &&
         savedHash != null &&
         savedSalt != null &&
-        savedUsername == username) {
-      return await _passwordService.verifyPassword(
+        savedUsername.toLowerCase() == username.trim().toLowerCase()) {
+      final localOk = await _passwordService.verifyPassword(
         password: password,
         storedHash: savedHash,
         storedSalt: savedSalt,
       );
+
+      if (localOk) return true;
     }
 
     // New-device / remote account.

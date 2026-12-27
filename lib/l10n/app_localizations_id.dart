@@ -625,7 +625,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsSectionPrivacy => 'Privasi dan keamanan';
 
   @override
-  String get settingsSectionPremium => 'Premium';
+  String get settingsSectionPremium => 'Premi';
 
   @override
   String get settingsSectionHelp => 'Bantuan dan hukum';
@@ -809,7 +809,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String premiumAmountHelper(String amount) {
-    return 'Minimum $amount.';
+    return 'Minimal $amount.';
   }
 
   @override
@@ -829,7 +829,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get premiumTableFree => 'Gratis';
 
   @override
-  String get premiumTablePremium => 'Premium';
+  String get premiumTablePremium => 'Premi';
 
   @override
   String get premiumTableEncrypted => 'Pesan peer-to-peer terenkripsi';
@@ -978,4 +978,149 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'Tidak dapat menghubungi server untuk menerima permintaan ini. Periksa koneksi Anda dan coba lagi.';
+
+  @override
+  String get premiumYourLightningWallet => 'dompet Lightning Anda';
+
+  @override
+  String get premiumActivationWindow =>
+      '24-48 jam (tidak termasuk akhir pekan)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'Akun gratis Anda sudah mengunci satu obrolan. Premium mengunci setiap obrolan yang Anda lakukan, dan memungkinkan setiap obrolan dibuka dengan sidik jari atau wajah Anda, bukan PIN.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'Bayar $amount dengan dompet Anda';
+  }
+
+  @override
+  String get premiumTapToCopyAddress => 'Ketuk untuk menyalin alamat Lightning';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'Buka kunci sidik jari adalah fitur premium. Apa pun yang terjadi, kode yang Anda tetapkan hanya milik satu obrolan ini.';
+
+  @override
+  String get thisChat => 'obrolan ini';
+
+  @override
+  String get directP2pEncrypted => 'P2P langsung · terenkripsi ujung ke ujung';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'P2P Langsung · berhenti pada langkah $step';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'P2P Langsung · langkah $step dari $total';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'Identitas';
+
+  @override
+  String get handshakeStepPeer => 'Rekan';
+
+  @override
+  String get handshakeStepOffer => 'Penawaran';
+
+  @override
+  String get handshakeStepAnswer => 'Jawaban';
+
+  @override
+  String get handshakeStepIce => 'ES';
+
+  @override
+  String get handshakeStepSecure => 'Aman';
+
+  @override
+  String get traceIdentityReady => 'identitas sudah siap';
+
+  @override
+  String get tracePeerReady => 'koneksi rekan siap';
+
+  @override
+  String get traceChannelOpen => 'SALURAN DATA TERBUKA';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'penawaran dikirim ke $username';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'jabat tangan gagal, membangun kembali';
+
+  @override
+  String get traceOfferReceived => 'penawaran diterima';
+
+  @override
+  String get traceAnswerSent => 'jawaban terkirim';
+
+  @override
+  String get traceAnswerApplying => 'jawaban diterima dan diterapkan';
+
+  @override
+  String get traceAnswerApplied => 'jawaban diterapkan';
+
+  @override
+  String get traceCandidateReceived => 'kandidat diterima';
+
+  @override
+  String get reportValidationTooShort =>
+      'Harap jelaskan masalahnya setidaknya dalam 10 karakter.';
+
+  @override
+  String get reportValidationTooLong =>
+      'Harap simpan deskripsi di bawah 4000 karakter.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'Nama pengguna tersebut mengandung karakter yang tidak diperbolehkan.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'Anda dapat melampirkan maksimal 4 tangkapan layar.';
+
+  @override
+  String get reportValidationEmpty => 'Tidak ada yang perlu dilaporkan.';
+
+  @override
+  String get proofValidationEmpty => 'Tidak ada yang perlu diserahkan.';
+
+  @override
+  String get proofValidationAmountMissing =>
+      'Masukkan jumlah yang Anda bayarkan.';
+
+  @override
+  String get proofValidationAmountBelowMin =>
+      'Pembayaran minimum adalah \$5 USD.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'Jumlah tersebut terlalu besar.';
+
+  @override
+  String get proofValidationAmountInvalid =>
+      'Jumlah tersebut bukanlah angka yang valid.';
+
+  @override
+  String get proofValidationMethodMissing => 'Pilih cara Anda membayar.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'Masukkan referensi transaksi dari tanda terima Anda.';
+
+  @override
+  String get proofValidationReferenceTooLong =>
+      'Referensi itu terlalu panjang.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'Harap simpan catatan di bawah 500 karakter.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'Obrolan ini dikunci dengan sidik jari atau face unlock Anda, dan pemeriksaan tersebut tidak lolos. Matikan kunci di Pengaturan jika Anda perlu masuk tanpa kunci tersebut.';
 }

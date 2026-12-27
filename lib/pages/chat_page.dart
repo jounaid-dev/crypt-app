@@ -2349,14 +2349,35 @@ class _ChatPageState extends State<ChatPage> {
   // ============================================================
 
   /// The six handshake steps, as labelled on screen.
-  static const List<String> _handshakeStepLabels = [
-    "Identity",
-    "Peer",
-    "Offer",
-    "Answer",
-    "ICE",
-    "Secure",
+  List<String> _handshakeStepLabels(AppLocalizations l10n) => <String>[
+    l10n.handshakeStepIdentity,
+    l10n.handshakeStepPeer,
+    l10n.handshakeStepOffer,
+    l10n.handshakeStepAnswer,
+    l10n.handshakeStepIce,
+    l10n.handshakeStepSecure,
   ];
+
+  /// Turns the diagnostic trace text into localized text for the panel.
+  String _localizedTraceDetail(AppLocalizations l10n, String detail) {
+    if (detail == "peer connection ready") return l10n.tracePeerReady;
+    if (detail == "DATA CHANNEL OPEN") return l10n.traceChannelOpen;
+    if (detail == "handshake failed, rebuilding") {
+      return l10n.traceHandshakeFailed;
+    }
+    if (detail == "offer received") return l10n.traceOfferReceived;
+    if (detail == "answer sent") return l10n.traceAnswerSent;
+    if (detail == "answer received and being applied") {
+      return l10n.traceAnswerApplying;
+    }
+    if (detail == "answer applied") return l10n.traceAnswerApplied;
+    if (detail == "candidate received") return l10n.traceCandidateReceived;
+    if (detail.startsWith("offer sent to ")) {
+      return l10n.traceOfferSent(detail.substring("offer sent to ".length));
+    }
+    if (detail.startsWith("identity=")) return l10n.traceIdentityReady;
+    return detail;
+  }
 
   /// Draws the direct-connection progress that [_trace] records.
   ///
@@ -2372,16 +2393,16 @@ class _ChatPageState extends State<ChatPage> {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         color: Colors.green.withValues(alpha: 0.10),
-        child: const Row(
+        child: Row(
           children: [
-            Icon(Icons.verified_user, size: 14, color: Colors.green),
-            SizedBox(width: 6),
+            const Icon(Icons.verified_user, size: 14, color: Colors.green),
+            const SizedBox(width: 6),
             Expanded(
               child: Text(
-                "Direct P2P · end-to-end encrypted",
+                l10n.directP2pEncrypted,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                   color: Colors.green,
@@ -2399,7 +2420,10 @@ class _ChatPageState extends State<ChatPage> {
 
     final detail = failed
         ? l10n.connectionFailedDetails
-        : (_traceDetails[_highestStep] ?? l10n.connectingP2p);
+        : _localizedTraceDetail(
+            l10n,
+            _traceDetails[_highestStep] ?? l10n.connectingP2p,
+          );
 
     return Container(
       width: double.infinity,
@@ -2415,8 +2439,8 @@ class _ChatPageState extends State<ChatPage> {
               Expanded(
                 child: Text(
                   failed
-                      ? "Direct P2P · stopped at step $_highestStep"
-                      : "Direct P2P · step $_highestStep of 6",
+                      ? l10n.directP2pStoppedAtStep(_highestStep)
+                      : l10n.directP2pStepOf(_highestStep, 6),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -2430,7 +2454,7 @@ class _ChatPageState extends State<ChatPage> {
           ),
           const SizedBox(height: 8),
           Row(
-            children: List.generate(_handshakeStepLabels.length, (index) {
+            children: List.generate(_handshakeStepLabels(l10n).length, (index) {
               final number = index + 1;
               final reached = number <= _highestStep;
               final isStop = failed && number == _highestStep;
@@ -2473,7 +2497,7 @@ class _ChatPageState extends State<ChatPage> {
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      _handshakeStepLabels[index],
+                      _handshakeStepLabels(l10n)[index],
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 8, color: color),

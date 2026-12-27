@@ -621,7 +621,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settingsSectionPrivacy => 'Privacy en veiligheid';
 
   @override
-  String get settingsSectionPremium => 'Premium';
+  String get settingsSectionPremium => 'Premie';
 
   @override
   String get settingsSectionHelp => 'Hulp en juridisch';
@@ -805,7 +805,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String premiumAmountHelper(String amount) {
-    return 'Minimum $amount.';
+    return 'Minimale $amount.';
   }
 
   @override
@@ -825,7 +825,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get premiumTableFree => 'Gratis';
 
   @override
-  String get premiumTablePremium => 'Premium';
+  String get premiumTablePremium => 'Premie';
 
   @override
   String get premiumTableEncrypted => 'Gecodeerde peer-to-peer-berichten';
@@ -851,7 +851,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get premiumTableIncluded => 'Inbegrepen';
 
   @override
-  String get premiumTableOneChat => '1 chat';
+  String get premiumTableOneChat => '1 gesprek';
 
   @override
   String get premiumTableUnlimited => 'Onbeperkt';
@@ -976,4 +976,147 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'De server was niet bereikbaar om dit verzoek te accepteren. Controleer je verbinding en probeer het opnieuw.';
+
+  @override
+  String get premiumYourLightningWallet => 'uw Lightning-portemonnee';
+
+  @override
+  String get premiumActivationWindow => '24-48 uur (exclusief weekenden)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'Je gratis account vergrendelt al één chat. Premium vergrendelt elke chat die je hebt en laat elke chat openen met je vingerafdruk of gezicht in plaats van met een pincode.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'Betaal $amount met uw portemonnee';
+  }
+
+  @override
+  String get premiumTapToCopyAddress =>
+      'Tik om het Lightning-adres te kopiëren';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'Ontgrendeling met vingerafdruk is een premiumfunctie. Hoe dan ook, de code die je instelt, hoort alleen bij deze ene chat.';
+
+  @override
+  String get thisChat => 'dit praatje';
+
+  @override
+  String get directP2pEncrypted => 'Directe P2P · end-to-end gecodeerd';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'Directe P2P · gestopt bij stap $step';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'Directe P2P · stap $step van $total';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'Identiteit';
+
+  @override
+  String get handshakeStepPeer => 'Gesprekspartner';
+
+  @override
+  String get handshakeStepOffer => 'Aanbieding';
+
+  @override
+  String get handshakeStepAnswer => 'Antwoord';
+
+  @override
+  String get handshakeStepIce => 'IJS';
+
+  @override
+  String get handshakeStepSecure => 'Veilig';
+
+  @override
+  String get traceIdentityReady => 'identiteit klaar';
+
+  @override
+  String get tracePeerReady => 'peer-verbinding gereed';
+
+  @override
+  String get traceChannelOpen => 'DATAKANAAL OPEN';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'aanbieding verzonden naar $username';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'handdruk mislukt, wederopbouw';
+
+  @override
+  String get traceOfferReceived => 'aanbod ontvangen';
+
+  @override
+  String get traceAnswerSent => 'antwoord verzonden';
+
+  @override
+  String get traceAnswerApplying => 'antwoord ontvangen en toegepast';
+
+  @override
+  String get traceAnswerApplied => 'antwoord toegepast';
+
+  @override
+  String get traceCandidateReceived => 'kandidaat ontvangen';
+
+  @override
+  String get reportValidationTooShort =>
+      'Beschrijf het probleem in minimaal 10 tekens.';
+
+  @override
+  String get reportValidationTooLong =>
+      'Houd de beschrijving onder de 4000 tekens.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'Die gebruikersnaam bevat tekens die niet zijn toegestaan.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'Je kunt maximaal 4 screenshots bijvoegen.';
+
+  @override
+  String get reportValidationEmpty => 'Niets te melden.';
+
+  @override
+  String get proofValidationEmpty => 'Niets om in te dienen.';
+
+  @override
+  String get proofValidationAmountMissing =>
+      'Voer het bedrag in dat u heeft betaald.';
+
+  @override
+  String get proofValidationAmountBelowMin =>
+      'De minimale betaling is \$ 5 USD.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'Dat bedrag is te groot.';
+
+  @override
+  String get proofValidationAmountInvalid => 'Dat bedrag is geen geldig getal.';
+
+  @override
+  String get proofValidationMethodMissing => 'Kies hoe u betaald heeft.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'Voer de transactiereferentie uit uw kassabon in.';
+
+  @override
+  String get proofValidationReferenceTooLong => 'Die verwijzing is te lang.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'Houd de notitie kleiner dan 500 tekens.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'Deze chat is vergrendeld met je vingerafdruk of gezichtsontgrendeling, en die controle is niet geslaagd. Schakel het slot uit in Instellingen als u zonder slot naar binnen wilt.';
 }

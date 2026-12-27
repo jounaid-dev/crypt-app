@@ -958,4 +958,145 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'Could not reach the server to accept this request. Check your connection and try again.';
+
+  @override
+  String get premiumYourLightningWallet => 'your Lightning wallet';
+
+  @override
+  String get premiumActivationWindow => '24-48 hours (excluding weekends)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'Your free account already locks one chat. Premium locks every chat you have, and lets each one open with your fingerprint or face instead of a PIN.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'Pay $amount with your wallet';
+  }
+
+  @override
+  String get premiumTapToCopyAddress => 'Tap to copy the Lightning address';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'Fingerprint unlock is a premium feature. Either way, the code you set belongs to this one chat only.';
+
+  @override
+  String get thisChat => 'this chat';
+
+  @override
+  String get directP2pEncrypted => 'Direct P2P · end-to-end encrypted';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'Direct P2P · stopped at step $step';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'Direct P2P · step $step of $total';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'Identity';
+
+  @override
+  String get handshakeStepPeer => 'Peer';
+
+  @override
+  String get handshakeStepOffer => 'Offer';
+
+  @override
+  String get handshakeStepAnswer => 'Answer';
+
+  @override
+  String get handshakeStepIce => 'ICE';
+
+  @override
+  String get handshakeStepSecure => 'Secure';
+
+  @override
+  String get traceIdentityReady => 'identity ready';
+
+  @override
+  String get tracePeerReady => 'peer connection ready';
+
+  @override
+  String get traceChannelOpen => 'DATA CHANNEL OPEN';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'offer sent to $username';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'handshake failed, rebuilding';
+
+  @override
+  String get traceOfferReceived => 'offer received';
+
+  @override
+  String get traceAnswerSent => 'answer sent';
+
+  @override
+  String get traceAnswerApplying => 'answer received and being applied';
+
+  @override
+  String get traceAnswerApplied => 'answer applied';
+
+  @override
+  String get traceCandidateReceived => 'candidate received';
+
+  @override
+  String get reportValidationTooShort =>
+      'Please describe the problem in at least 10 characters.';
+
+  @override
+  String get reportValidationTooLong =>
+      'Please keep the description under 4000 characters.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'That username contains characters that are not allowed.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'You can attach at most 4 screenshots.';
+
+  @override
+  String get reportValidationEmpty => 'Nothing to report.';
+
+  @override
+  String get proofValidationEmpty => 'Nothing to submit.';
+
+  @override
+  String get proofValidationAmountMissing => 'Enter the amount you paid.';
+
+  @override
+  String get proofValidationAmountBelowMin => 'The minimum payment is \$5 USD.';
+
+  @override
+  String get proofValidationAmountTooLarge => 'That amount is too large.';
+
+  @override
+  String get proofValidationAmountInvalid =>
+      'That amount is not a valid number.';
+
+  @override
+  String get proofValidationMethodMissing => 'Choose how you paid.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'Enter the transaction reference from your receipt.';
+
+  @override
+  String get proofValidationReferenceTooLong => 'That reference is too long.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'Please keep the note under 500 characters.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'This chat is locked with your fingerprint or face unlock, and that check did not pass. Turn the lock off in Settings if you need to get in without it.';
 }

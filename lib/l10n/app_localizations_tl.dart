@@ -84,7 +84,7 @@ class AppLocalizationsTl extends AppLocalizations {
       'Nabigo ang koneksyon. Kailangang online ang parehong device at bukas ang CRYPT upang makakonekta.';
 
   @override
-  String get gallery => 'Gallery';
+  String get gallery => 'Galeriya';
 
   @override
   String get alignQrCode => 'I-ALIGN ANG QR CODE';
@@ -375,7 +375,7 @@ class AppLocalizationsTl extends AppLocalizations {
   }
 
   @override
-  String get defaultUser => 'User';
+  String get defaultUser => 'Gumagamit';
 
   @override
   String get createAccount => 'Gumawa ng Account';
@@ -477,10 +477,10 @@ class AppLocalizationsTl extends AppLocalizations {
       'Gusto mo bang i-lock ang silid ng pag-uusap na ito gamit ang Fingerprint Biometrics ng aparato o ang karaniwang 4-Digit PIN code?';
 
   @override
-  String get fourDigitPin => '4-Digit PIN';
+  String get fourDigitPin => '4-Digit na PIN';
 
   @override
-  String get fingerprintUnlock => 'Fingerprint 🔓';
+  String get fingerprintUnlock => 'Pag-print ng daliri 🔓';
 
   @override
   String get supportSoloDeveloper => 'Suportahan ang isang Solo Developer';
@@ -640,7 +640,7 @@ class AppLocalizationsTl extends AppLocalizations {
   String get settingsSectionAdministration => 'Pangangasiwa';
 
   @override
-  String get settingsSectionAccount => 'Account';
+  String get settingsSectionAccount => 'Akawnt';
 
   @override
   String get settingsProtectTitle =>
@@ -864,7 +864,7 @@ class AppLocalizationsTl extends AppLocalizations {
   String get premiumTableIncluded => 'Kasama';
 
   @override
-  String get premiumTableOneChat => '1 chat';
+  String get premiumTableOneChat => '1 usapan';
 
   @override
   String get premiumTableUnlimited => 'Walang limitasyon';
@@ -989,4 +989,151 @@ class AppLocalizationsTl extends AppLocalizations {
   @override
   String get conversationRequestFailedSignaling =>
       'Hindi maabot ang server para tanggapin ang kahilingang ito. Suriin ang iyong koneksyon at subukan ulit.';
+
+  @override
+  String get premiumYourLightningWallet => 'iyong Lightning wallet';
+
+  @override
+  String get premiumActivationWindow =>
+      '24-48 na oras (hindi kasama ang katapusan ng linggo)';
+
+  @override
+  String get premiumLockLimitMessage =>
+      'Ang iyong libreng account ay nakakandado na ng isang chat. Nila-lock ng Premium ang bawat chat na mayroon ka, at hinahayaan ang bawat isa na magbukas gamit ang iyong fingerprint o mukha sa halip na isang PIN.';
+
+  @override
+  String premiumPayWithWallet(String amount) {
+    return 'Magbayad ng $amount gamit ang iyong wallet';
+  }
+
+  @override
+  String get premiumTapToCopyAddress =>
+      'I-tap para kopyahin ang Lightning address';
+
+  @override
+  String get fingerprintPremiumNote =>
+      'Ang pag-unlock ng fingerprint ay isang premium na tampok. Sa alinmang paraan, ang code na iyong itinakda ay kabilang sa isang chat na ito lamang.';
+
+  @override
+  String get thisChat => 'itong chat';
+
+  @override
+  String get directP2pEncrypted => 'Direktang P2P · end-to-end na naka-encrypt';
+
+  @override
+  String directP2pStoppedAtStep(int step) {
+    return 'Direktang P2P · huminto sa hakbang na $step';
+  }
+
+  @override
+  String directP2pStepOf(int step, int total) {
+    return 'Direktang P2P · hakbang $step ng $total';
+  }
+
+  @override
+  String get handshakeStepIdentity => 'Pagkakakilanlan';
+
+  @override
+  String get handshakeStepPeer => 'Kapares';
+
+  @override
+  String get handshakeStepOffer => 'Alok';
+
+  @override
+  String get handshakeStepAnswer => 'Sagot';
+
+  @override
+  String get handshakeStepIce => 'ICE';
+
+  @override
+  String get handshakeStepSecure => 'Ligtas';
+
+  @override
+  String get traceIdentityReady => 'handa na ang pagkakakilanlan';
+
+  @override
+  String get tracePeerReady => 'handa na ang koneksyon ng peer';
+
+  @override
+  String get traceChannelOpen => 'BUKSAN ANG DATA CHANNEL';
+
+  @override
+  String traceOfferSent(String username) {
+    return 'ipinadala ang alok sa $username';
+  }
+
+  @override
+  String get traceHandshakeFailed => 'nabigo ang pagkakamay, muling pagtatayo';
+
+  @override
+  String get traceOfferReceived => 'natanggap na alok';
+
+  @override
+  String get traceAnswerSent => 'ipinadala ang sagot';
+
+  @override
+  String get traceAnswerApplying => 'sagot na natanggap at inilalapat';
+
+  @override
+  String get traceAnswerApplied => 'inilapat ang sagot';
+
+  @override
+  String get traceCandidateReceived => 'natanggap ng kandidato';
+
+  @override
+  String get reportValidationTooShort =>
+      'Pakilarawan ang problema sa hindi bababa sa 10 character.';
+
+  @override
+  String get reportValidationTooLong =>
+      'Mangyaring panatilihin ang paglalarawan sa ilalim ng 4000 character.';
+
+  @override
+  String get reportValidationInvalidUsername =>
+      'Ang username na iyon ay naglalaman ng mga character na hindi pinapayagan.';
+
+  @override
+  String get reportValidationTooManyScreenshots =>
+      'Maaari kang mag-attach ng hindi hihigit sa 4 na screenshot.';
+
+  @override
+  String get reportValidationEmpty => 'Walang dapat iulat.';
+
+  @override
+  String get proofValidationEmpty => 'Walang isusumite.';
+
+  @override
+  String get proofValidationAmountMissing =>
+      'Ilagay ang halaga na iyong binayaran.';
+
+  @override
+  String get proofValidationAmountBelowMin =>
+      'Ang minimum na pagbabayad ay \$5 USD.';
+
+  @override
+  String get proofValidationAmountTooLarge =>
+      'Masyadong malaki ang halagang iyon.';
+
+  @override
+  String get proofValidationAmountInvalid =>
+      'Ang halagang iyon ay hindi wastong numero.';
+
+  @override
+  String get proofValidationMethodMissing => 'Piliin kung paano ka nagbayad.';
+
+  @override
+  String get proofValidationReferenceMissing =>
+      'Ilagay ang sanggunian ng transaksyon mula sa iyong resibo.';
+
+  @override
+  String get proofValidationReferenceTooLong =>
+      'Masyadong mahaba ang reference na iyon.';
+
+  @override
+  String get proofValidationNoteTooLong =>
+      'Mangyaring panatilihin ang tala sa ilalim ng 500 mga character.';
+
+  @override
+  String get chatLockBiometricFailed =>
+      'Naka-lock ang chat na ito gamit ang iyong fingerprint o face unlock, at hindi pumasa ang check na iyon. I-off ang lock sa Mga Setting kung kailangan mong makapasok nang wala ito.';
 }

@@ -149,10 +149,9 @@ void main() {
     await showPinDialog(tester);
 
     // Letters are filtered out rather than written back to the controller.
+    // The four surviving digits also auto-submit the dialog, so it closes
+    // without a tap on OK. This test only checks that typing does not throw.
     await tester.enterText(find.byType(TextField), 'ab12cd3456');
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
 
     expect(find.byType(AlertDialog), findsNothing);
