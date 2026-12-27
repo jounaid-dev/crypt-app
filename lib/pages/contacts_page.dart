@@ -9,6 +9,7 @@ import '../services/contact_service.dart';
 import '../services/conversation_service.dart';
 import '../services/conversation_id_service.dart';
 import '../services/account_service.dart';
+import '../services/cloud_identity_service.dart';
 
 import 'chat_page.dart';
 import 'my_identity_page.dart';
@@ -41,6 +42,120 @@ class _ContactsPageState extends State<ContactsPage> {
     setState(() {
       contacts = fetchedContacts;
     });
+  }
+
+  Future<void> addContactByUsername() async {
+    final l10n = AppLocalizations.of(context)!;
+    final controller = TextEditingController();
+
+    final query = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.addContact),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: InputDecoration(
+            hintText: l10n.addContactByUsernameHint,
+          ),
+          onSubmitted: (value) => Navigator.of(dialogContext).pop(value),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(controller.text),
+            child: Text(l10n.addContact),
+          ),
+        ],
+      ),
+    );
+
+    controller.dispose();
+
+    final username = query?.trim() ?? '';
+
+    if (username.isEmpty) return;
+
+    try {
+      final identity = await CloudIdentityService().getPublicIdentity(username);
+
+      if (identity == null) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.contactNotFound)),
+        );
+        return;
+      }
+
+      final peerUsername = identity['username']?.toString() ?? username;
+      final peerPublicKey = identity['public_key']?.toString() ?? '';
+      final peerSigningKey = identity['public_signing_key']?.toString() ?? '';
+
+      if (peerPublicKey.isEmpty || peerSigningKey.isEmpty) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.contactEncryptionKeyMissing)),
+        );
+        return;
+      }
+
+      final myPublicKey = await accountService.getPublicEncryptionKey();
+
+      if (myPublicKey == null || myPublicKey.isEmpty) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.publicEncryptionKeyMissing)),
+        );
+        return;
+      }
+
+      await contactService.addContact(
+        Contact(
+          username: peerUsername,
+          publicSigningKey: peerSigningKey,
+          publicEncryptionKey: peerPublicKey,
+        ),
+      );
+
+      final existing = await conversationService.getConversations();
+      final hasConversation = existing.any(
+        (c) => c.username.toLowerCase() == peerUsername.toLowerCase(),
+      );
+
+      if (!hasConversation) {
+        await conversationService.addConversation(
+          Conversation(
+            id: ConversationIdService.generate(
+              myPublicEncryptionKey: myPublicKey,
+              peerPublicEncryptionKey: peerPublicKey,
+            ),
+            username: peerUsername,
+            publicEncryptionKey: peerPublicKey,
+            publicSigningKey: peerSigningKey,
+            createdAt: DateTime.now(),
+            lastMessageAt: DateTime.now(),
+            lastMessage: "",
+            unreadCount: 0,
+            verified: true,
+          ),
+        );
+      }
+
+      await loadContacts();
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.newContact(peerUsername))),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.contactNotFound)),
+      );
+    }
   }
 
   String initials(String username) {
@@ -162,6 +277,13 @@ class _ContactsPageState extends State<ContactsPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.contacts),
+        actions: [
+          IconButton(
+            tooltip: l10n.addContact,
+            onPressed: addContactByUsername,
+            icon: const Icon(Icons.person_add_alt_1),
+          ),
+        ],
       ),
 
       floatingActionButton: FloatingActionButton(

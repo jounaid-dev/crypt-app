@@ -586,6 +586,99 @@ class SignalingService {
   }
 
   // ============================================================
+  // CALL SIGNALING
+  //
+  // The signaling server already forwards offer, answer and candidate
+  // frames. Call frames reuse those three types with kind=call and a callId,
+  // so no server change is needed and chat signaling ignores them.
+  // ============================================================
+
+  void sendCallOffer({
+    required String target,
+    required RTCSessionDescription offer,
+    required String callId,
+    required bool video,
+  }) {
+    _send({
+      "type": "offer",
+      "sender": _currentUsername,
+      "target": target,
+      "payload": {
+        "kind": "call",
+        "action": "invite",
+        "callId": callId,
+        "video": video,
+        "sdp": offer.sdp,
+        "type": offer.type,
+        "sid": "call_$callId",
+      },
+    });
+  }
+
+  void sendCallAnswer({
+    required String target,
+    required RTCSessionDescription answer,
+    required String callId,
+  }) {
+    _send({
+      "type": "answer",
+      "sender": _currentUsername,
+      "target": target,
+      "payload": {
+        "kind": "call",
+        "action": "answer",
+        "callId": callId,
+        "sdp": answer.sdp,
+        "type": answer.type,
+        "sid": "call_$callId",
+      },
+    });
+  }
+
+  void sendCallCandidate({
+    required String target,
+    required RTCIceCandidate candidate,
+    required String callId,
+  }) {
+    _send({
+      "type": "candidate",
+      "sender": _currentUsername,
+      "target": target,
+      "payload": {
+        "kind": "call",
+        "action": "candidate",
+        "callId": callId,
+        "candidate": candidate.candidate,
+        "sdpMid": candidate.sdpMid,
+        "sdpMLineIndex": candidate.sdpMLineIndex,
+        "sid": "call_$callId",
+      },
+    });
+  }
+
+  /// Ends, rejects or cancels a call. Sent as an offer frame with an empty
+  /// SDP so the existing server forwards it like any other call control.
+  void sendCallControl({
+    required String target,
+    required String callId,
+    required String action,
+  }) {
+    _send({
+      "type": "offer",
+      "sender": _currentUsername,
+      "target": target,
+      "payload": {
+        "kind": "call",
+        "action": action,
+        "callId": callId,
+        "sid": "call_$callId",
+        "type": "offer",
+        "sdp": "",
+      },
+    });
+  }
+
+  // ============================================================
   // INTERNAL SEND
   // ============================================================
 

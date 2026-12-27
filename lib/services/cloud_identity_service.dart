@@ -38,9 +38,7 @@ class CloudIdentityService {
     // stored as two rows and the second insert would violate the
     // unique users_auth_user_id_idx. Merging on the Supabase user
     // keeps exactly one row per account whatever the spelling.
-    await _supabase
-        .from('users')
-        .upsert(
+    await _supabase.from('users').upsert(
       {
         'username': username.trim(),
         'public_id': publicId,
@@ -74,12 +72,37 @@ class CloudIdentityService {
     return result == true;
   }
 
+  /// Looks up another account's public identity by username so a contact can
+  /// be added without direct read access to public.users.
+  ///
+  /// Returns only username, public_key and public_signing_key. Private
+  /// material is never returned by get_public_identity().
+  Future<Map<String, dynamic>?> getPublicIdentity(
+    String username,
+  ) async {
+    final cleanUsername = username.trim();
+
+    if (cleanUsername.isEmpty) {
+      return null;
+    }
+
+    final response = await _supabase.rpc(
+      'get_public_identity',
+      params: {'lookup_username': cleanUsername},
+    );
+
+    if (response is List && response.isNotEmpty) {
+      return Map<String, dynamic>.from(response.first as Map);
+    }
+
+    return null;
+  }
+
   /// Reads another account's public identity so this device can restore it.
   ///
-  /// Reads the public_identity view rather than the users table, so
-  /// password_hash and password_salt can never be read by a client. The
-  /// password itself is verified by Supabase Auth in ServerAuthService, which
-  /// means nothing here needs password material at all.
+  /// Only the signed-in owner can read their encrypted identity backup. The
+  /// RPC filters on auth.uid(), so no username parameter is needed and no
+  /// other account's data can be requested.
   Future<Map<String, dynamic>?> getUser(
     String username,
   ) async {
@@ -89,9 +112,6 @@ class CloudIdentityService {
       return null;
     }
 
-    // Only the signed-in owner can read their encrypted identity backup. The
-    // RPC filters on auth.uid(), so no username parameter is needed and no
-    // other account's data can be requested.
     final response = await _supabase.rpc('get_my_identity');
 
     if (response is List && response.isNotEmpty) {

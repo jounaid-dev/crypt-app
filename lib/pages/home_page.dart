@@ -17,6 +17,8 @@ import '../services/account_service.dart';
 import '../services/account_flags_service.dart';
 import '../services/session_service.dart';
 import '../services/qr_validation_code_service.dart';
+import '../services/call_service.dart';
+import 'call_page.dart';
 import '../main.dart';
 
 class HomePage extends StatefulWidget {
@@ -104,6 +106,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   bool _isHandlingConversationRequest = false;
 
+  bool _showingIncomingCall = false;
+
   // ============================================================
   // INIT
   // ============================================================
@@ -121,6 +125,71 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     loadConversations();
 
     _initializeSignaling();
+
+    CallService.instance.addListener(_onCallStateChanged);
+  }
+
+  // ============================================================
+  // INCOMING CALL
+  // ============================================================
+
+  void _onCallStateChanged() {
+    final call = CallService.instance;
+
+    if (call.phase != CallPhase.incoming || _showingIncomingCall) return;
+    if (!mounted) return;
+
+    _showingIncomingCall = true;
+
+    final peer = call.peerUsername ?? '';
+    final isVideo = call.isVideo;
+
+    unawaited(_presentIncomingCall(peer, isVideo));
+  }
+
+  Future<void> _presentIncomingCall(String peer, bool isVideo) async {
+    final call = CallService.instance;
+
+    try {
+      final accepted = await showDialog<bool>(
+        context: context,
+        barrierDismissible: false,
+        builder: (dialogContext) => AlertDialog(
+          title: Text('Incoming ${isVideo ? 'video' : 'voice'} call'),
+          content: Text(peer),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: const Text('Decline'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: const Text('Accept'),
+            ),
+          ],
+        ),
+      );
+
+      if (accepted == true) {
+        await call.accept();
+
+        if (!mounted) return;
+
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => CallPage(
+              peerUsername: peer,
+              isVideo: isVideo,
+            ),
+          ),
+        );
+      } else {
+        await call.reject();
+      }
+    } finally {
+      _showingIncomingCall = false;
+    }
   }
 
   // ============================================================
@@ -160,6 +229,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           debugPrint("[Home] Signaling stream error: $error");
         },
       );
+
+      await CallService.instance.ensureListening();
 
       debugPrint("[Home] Signaling listener ready.");
     } catch (e, stack) {
@@ -863,6 +934,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
     _signalingSubscription?.cancel();
     _signalingSubscription = null;
+
+    CallService.instance.removeListener(_onCallStateChanged);
 
     _searchController.dispose();
 

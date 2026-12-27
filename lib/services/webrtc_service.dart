@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 
@@ -5,6 +7,27 @@ class WebRTCService {
   WebRTCService._();
 
   static final WebRTCService instance = WebRTCService._();
+
+  /// Free STUN servers used for direct P2P connections (chat and calls).
+  ///
+  /// STUN is enough when both devices can reach each other. On strict mobile
+  /// or office networks a TURN relay is required; see the call notes.
+  static const List<Map<String, dynamic>> iceServers = <Map<String, dynamic>>[
+    {
+      "urls": [
+        "stun:stun.l.google.com:19302",
+        "stun:stun1.l.google.com:19302",
+        "stun:stun2.l.google.com:19302",
+        "stun:stun3.l.google.com:19302",
+      ],
+    },
+    {
+      "urls": [
+        "stun:stun.cloudflare.com:3478",
+        "stun:stun.nextcloud.com:443",
+      ],
+    },
+  ];
 
   RTCPeerConnection? peerConnection;
   RTCDataChannel? dataChannel;
@@ -24,16 +47,20 @@ class WebRTCService {
 
   bool _isRemoteDescriptionSet = false;
 
+  /// Data channel frames larger than this are split into chunks. Media
+  /// messages (photos and voice notes) can be much larger than the safe SCTP
+  /// message size on some Android devices.
+  static const int _maxChunkChars = 12000;
+
+  // Handshake id for this connection, see SignalingService.
+  String? handshakeId;
+
+  /// Partial incoming chunked messages, keyed by transfer id.
+  final Map<String, List<String?>> _chunkAssemblies = <String, List<String?>>{};
+
+  int _chunkCounter = 0;
+
   /// The initialization currently running, if any.
-  ///
-  /// ChatPage's connect() and an offer that arrives while it is starting can
-  /// both reach initialize() at the same moment. Each call used to run the
-  /// whole setup on its own, so one of them disposed the connection the other
-  /// had just built, and the answer could end up created on a peer connection
-  /// that was already replaced. The answer was then valid for a connection
-  /// nobody was using, so the two devices exchanged an offer, an answer and
-  /// candidates and still never connected. A second caller now waits for the
-  /// attempt that is already running.
   Future<void>? _initializing;
 
   Future<void> initialize() {
@@ -57,8 +84,7 @@ class WebRTCService {
   Future<void> _initializeOnce() async {
     // Candidates for the offer that is about to be applied can arrive before
     // this connection exists. dispose() clears the queue, so carry them over
-    // instead of throwing them away: the other device only gathers each
-    // candidate once, and a missing route can make the handshake fail.
+    // instead of throwing them away.
     final List<RTCIceCandidate> pendingCandidates =
         List<RTCIceCandidate>.of(_remoteCandidateQueue);
 
@@ -73,26 +99,7 @@ class WebRTCService {
     _isRemoteDescriptionSet = false;
 
     peerConnection = await createPeerConnection({
-      // Several independent STUN servers, including one on port 443, so a
-      // restrictive mobile or office network still gets a reflexive address
-      // to offer. With only one provider a blocked STUN host left both devices
-      // gathering nothing and the handshake timed out.
-      "iceServers": [
-        {
-          "urls": [
-            "stun:stun.l.google.com:19302",
-            "stun:stun1.l.google.com:19302",
-            "stun:stun2.l.google.com:19302",
-            "stun:stun3.l.google.com:19302",
-          ],
-        },
-        {
-          "urls": [
-            "stun:stun.cloudflare.com:3478",
-            "stun:stun.nextcloud.com:443",
-          ],
-        },
-      ],
+      "iceServers": iceServers,
       "iceTransportPolicy": "all",
       "bundlePolicy": "balanced",
       "rtcpMuxPolicy": "require",
@@ -104,10 +111,6 @@ class WebRTCService {
         "=== ICE Connection State: $state ===",
       );
 
-      // Only report a real ICE failure.
-      //
-      // "disconnected" can sometimes recover by itself,
-      // so we do NOT trigger the retry there.
       if (state ==
           RTCIceConnectionState.RTCIceConnectionStateFailed) {
         debugPrint(
@@ -179,8 +182,51 @@ class WebRTCService {
         "=== Received P2P Message ===",
       );
 
-      onMessage?.call(message.text);
+      _handleIncomingFrame(message.text);
     };
+  }
+
+  void _handleIncomingFrame(String frame) {
+    if (!frame.startsWith("C1|")) {
+      onMessage?.call(frame);
+      return;
+    }
+
+    try {
+      final parts = frame.split("|");
+
+      if (parts.length < 5) return;
+
+      final id = parts[1];
+      final index = int.tryParse(parts[2]);
+      final total = int.tryParse(parts[3]);
+
+      if (index == null || total == null || total <= 0) return;
+
+      // The chunk data itself can contain no '|' because it is base64.
+      final data = parts.sublist(4).join("|");
+
+      final assembly = _chunkAssemblies.putIfAbsent(
+        id,
+        () => List<String?>.filled(total, null),
+      );
+
+      if (assembly.length != total || index < 0 || index >= total) return;
+
+      assembly[index] = data;
+
+      if (assembly.any((element) => element == null)) {
+        return;
+      }
+
+      _chunkAssemblies.remove(id);
+
+      final joined = assembly.join();
+      final bytes = base64Decode(joined);
+      onMessage?.call(utf8.decode(bytes));
+    } catch (e) {
+      debugPrint("=== P2P chunk receive failed: $e ===");
+    }
   }
 
   Future<RTCSessionDescription> createOffer() async {
@@ -188,19 +234,16 @@ class WebRTCService {
       await initialize();
     }
 
-    final init = RTCDataChannelInit()
-      ..ordered = true;
+    final init = RTCDataChannelInit()..ordered = true;
 
-    dataChannel =
-        await peerConnection!.createDataChannel(
+    dataChannel = await peerConnection!.createDataChannel(
       "crypt",
       init,
     );
 
     _bindDataChannelListeners();
 
-    final offer =
-        await peerConnection!.createOffer();
+    final offer = await peerConnection!.createOffer();
 
     await peerConnection!.setLocalDescription(
       offer,
@@ -240,8 +283,7 @@ class WebRTCService {
       );
     }
 
-    final answer =
-        await peerConnection!.createAnswer();
+    final answer = await peerConnection!.createAnswer();
 
     await peerConnection!.setLocalDescription(
       answer,
@@ -275,10 +317,6 @@ class WebRTCService {
   Future<void> addCandidate(
     RTCIceCandidate candidate,
   ) async {
-    // A candidate can arrive before the offer that creates the connection.
-    // Dropping it here was permanent: the sender never repeats a candidate,
-    // so the missing route could make the handshake fail for good. Hold it
-    // until there is a connection and a remote description to apply it to.
     if (peerConnection == null) {
       debugPrint(
         "=== Queuing Remote ICE Candidate (no connection yet) ===",
@@ -323,8 +361,7 @@ class WebRTCService {
   Future<void> _drainCandidateQueue() async {
     if (peerConnection == null) return;
 
-    for (final candidate
-        in List<RTCIceCandidate>.from(
+    for (final candidate in List<RTCIceCandidate>.from(
       _remoteCandidateQueue,
     )) {
       try {
@@ -346,7 +383,7 @@ class WebRTCService {
         RTCDataChannelState.RTCDataChannelOpen;
   }
 
-  void sendMessage(String text) {
+  Future<void> sendMessage(String text) async {
     final channel = dataChannel;
 
     if (channel == null) {
@@ -364,9 +401,27 @@ class WebRTCService {
       return;
     }
 
-    channel.send(
-      RTCDataChannelMessage(text),
-    );
+    if (text.length <= _maxChunkChars) {
+      await channel.send(
+        RTCDataChannelMessage(text),
+      );
+    } else {
+      final encoded = base64Encode(utf8.encode(text));
+
+      final total = (encoded.length / _maxChunkChars).ceil();
+      final id = "${DateTime.now().microsecondsSinceEpoch}_${_chunkCounter++}";
+
+      for (int i = 0; i < total; i++) {
+        final start = i * _maxChunkChars;
+        final end = (start + _maxChunkChars).clamp(0, encoded.length);
+
+        await channel.send(
+          RTCDataChannelMessage(
+            "C1|$id|$i|$total|${encoded.substring(start, end)}",
+          ),
+        );
+      }
+    }
 
     debugPrint(
       "=== P2P MESSAGE SENT ===",
@@ -386,6 +441,7 @@ class WebRTCService {
       peerConnection = null;
 
       _remoteCandidateQueue.clear();
+      _chunkAssemblies.clear();
       _isRemoteDescriptionSet = false;
     }
   }

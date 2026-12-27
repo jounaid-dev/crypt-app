@@ -17,6 +17,9 @@ class Conversation {
 
   final bool verified;
 
+  /// Disappearing message timer in seconds. 0 means off.
+  final int disappearingSeconds;
+
   const Conversation({
     required this.id,
     required this.username,
@@ -27,6 +30,7 @@ class Conversation {
     required this.lastMessage,
     required this.unreadCount,
     required this.verified,
+    this.disappearingSeconds = 0,
   });
 
   Map<String, dynamic> toJson() {
@@ -36,11 +40,11 @@ class Conversation {
       "publicSigningKey": publicSigningKey,
       "publicEncryptionKey": publicEncryptionKey,
       "createdAt": createdAt.toIso8601String(),
-      "lastMessageAt":
-          lastMessageAt.toIso8601String(),
+      "lastMessageAt": lastMessageAt.toIso8601String(),
       "lastMessage": lastMessage,
       "unreadCount": unreadCount,
       "verified": verified,
+      "disappearingSeconds": disappearingSeconds,
     };
   }
 
@@ -50,22 +54,19 @@ class Conversation {
     return Conversation(
       id: json["id"],
       username: json["username"],
-      publicSigningKey:
-          json["publicSigningKey"],
-      publicEncryptionKey:
-          json["publicEncryptionKey"],
+      publicSigningKey: json["publicSigningKey"],
+      publicEncryptionKey: json["publicEncryptionKey"],
       createdAt: DateTime.parse(
         json["createdAt"],
       ),
       lastMessageAt: DateTime.parse(
         json["lastMessageAt"],
       ),
-      lastMessage:
-          json["lastMessage"] ?? "",
-      unreadCount:
-          json["unreadCount"] ?? 0,
-      verified:
-          json["verified"] ?? false,
+      lastMessage: json["lastMessage"] ?? "",
+      unreadCount: json["unreadCount"] ?? 0,
+      verified: json["verified"] ?? false,
+      disappearingSeconds:
+          (json["disappearingSeconds"] as num?)?.toInt() ?? 0,
     );
   }
 
@@ -79,30 +80,21 @@ class Conversation {
     String? lastMessage,
     int? unreadCount,
     bool? verified,
+    int? disappearingSeconds,
   }) {
     return Conversation(
       id: id ?? this.id,
       username: username ?? this.username,
-      publicSigningKey:
-          publicSigningKey ??
-              this.publicSigningKey,
+      publicSigningKey: publicSigningKey ?? this.publicSigningKey,
       publicEncryptionKey:
-          publicEncryptionKey ??
-              this.publicEncryptionKey,
-      createdAt:
-          createdAt ?? this.createdAt,
-      lastMessageAt:
-          lastMessageAt ??
-              this.lastMessageAt,
-      lastMessage:
-          lastMessage ??
-              this.lastMessage,
-      unreadCount:
-          unreadCount ??
-              this.unreadCount,
-      verified:
-          verified ??
-              this.verified,
+          publicEncryptionKey ?? this.publicEncryptionKey,
+      createdAt: createdAt ?? this.createdAt,
+      lastMessageAt: lastMessageAt ?? this.lastMessageAt,
+      lastMessage: lastMessage ?? this.lastMessage,
+      unreadCount: unreadCount ?? this.unreadCount,
+      verified: verified ?? this.verified,
+      disappearingSeconds:
+          disappearingSeconds ?? this.disappearingSeconds,
     );
   }
 }

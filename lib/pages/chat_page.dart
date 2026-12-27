@@ -1,8 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart';
 import 'package:crypt_messenger/l10n/app_localizations.dart';
 import 'package:uuid/uuid.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart' hide MessageType;
@@ -18,6 +23,9 @@ import '../services/webrtc_service.dart';
 import '../services/session_service.dart';
 import '../services/key_exchange_service.dart';
 import '../services/signature_service.dart';
+import '../services/conversation_service.dart';
+import '../services/call_service.dart';
+import 'call_page.dart';
 import '../main.dart';
 
 class ChatPage extends StatefulWidget {
@@ -49,6 +57,34 @@ class _ChatPageState extends State<ChatPage> {
   final EncryptionService _encryptionService = EncryptionService();
 
   final SignatureService _signatureService = SignatureService();
+
+  final ImagePicker _imagePicker = ImagePicker();
+
+  final AudioRecorder _recorder = AudioRecorder();
+
+  final AudioPlayer _audioPlayer = AudioPlayer();
+
+  final ConversationService _conversationService = ConversationService();
+
+  StreamSubscription<void>? _audioCompleteSubscription;
+
+  String? _playingMessageId;
+
+  bool _isRecording = false;
+  DateTime? _recordStartedAt;
+  Timer? _recordTimer;
+  Duration _recordElapsed = Duration.zero;
+
+  String? _replyToId;
+
+  String _searchQuery = '';
+  bool _isSearching = false;
+  final TextEditingController _searchController = TextEditingController();
+
+  int _disappearingSeconds = 0;
+  Timer? _disappearingTimer;
+
+  final Map<String, Uint8List> _imageCache = <String, Uint8List>{};
 
   RTCDataChannelState _channelState = RTCDataChannelState.RTCDataChannelClosed;
 
@@ -216,11 +252,228 @@ class _ChatPageState extends State<ChatPage> {
   void initState() {
     super.initState();
 
+    _disappearingSeconds = widget.conversation.disappearingSeconds;
+
     _scrollController.addListener(_handleScroll);
+
+    _audioCompleteSubscription = _audioPlayer.onPlayerComplete.listen((_) {
+      if (mounted && !_disposed) {
+        setState(() {
+          _playingMessageId = null;
+        });
+      }
+    });
 
     _loadMessages();
     _connect();
     _startAutoReconnect();
+    _startDisappearingTimer();
+  }
+
+  // ============================================================
+  // DISAPPEARING MESSAGES
+  // ============================================================
+
+  void _startDisappearingTimer() {
+    _disappearingTimer?.cancel();
+    _disappearingTimer = Timer.periodic(const Duration(seconds: 10), (_) {
+      if (!_disposed && mounted) {
+        unawaited(_purgeExpiredMessages());
+      }
+    });
+  }
+
+  Future<void> _purgeExpiredMessages() async {
+    final now = DateTime.now();
+
+    try {
+      final all = await _messageService.getMessages(widget.conversation.id);
+
+      final expired = all
+          .where(
+            (m) => m.expiresAt != null && !m.expiresAt!.isAfter(now),
+          )
+          .toList();
+
+      if (expired.isEmpty) return;
+
+      final expiredIds = expired.map((m) => m.id).toSet();
+
+      for (final message in expired) {
+        await _messageService.deleteMessage(message);
+        _pendingMessages.remove(message.id);
+        _decryptedTexts.remove(message.id);
+        _imageCache.remove(message.id);
+        _failedDecryptions.remove(message.id);
+        _decryptingMessageIds.remove(message.id);
+      }
+
+      if (!mounted || _disposed) return;
+
+      setState(() {
+        _messages.removeWhere((m) => expiredIds.contains(m.id));
+        if (_replyToId != null && expiredIds.contains(_replyToId)) {
+          _replyToId = null;
+        }
+      });
+    } catch (e) {
+      debugPrint("[Disappearing] Purge failed: $e");
+    }
+  }
+
+  Future<void> _setDisappearingSeconds(int seconds) async {
+    setState(() {
+      _disappearingSeconds = seconds;
+    });
+
+    try {
+      await _conversationService.updateConversation(
+        widget.conversation.copyWith(disappearingSeconds: seconds),
+      );
+    } catch (e) {
+      debugPrint("[Disappearing] Could not save timer: $e");
+    }
+  }
+
+  Future<void> _showDisappearingDialog() async {
+    final l10n = AppLocalizations.of(context)!;
+
+    final options = <(int, String)>[
+      (0, l10n.disappearingOff),
+      (30, l10n.disappearing30s),
+      (300, l10n.disappearing5m),
+      (3600, l10n.disappearing1h),
+      (86400, l10n.disappearing1d),
+      (604800, l10n.disappearing7d),
+    ];
+
+    final selected = await showDialog<int>(
+      context: context,
+      builder: (dialogContext) => SimpleDialog(
+        title: Text(l10n.disappearingMessages),
+        children: options
+            .map(
+              (option) => SimpleDialogOption(
+                onPressed: () => Navigator.of(dialogContext).pop(option.$1),
+                child: Row(
+                  children: [
+                    Icon(
+                      _disappearingSeconds == option.$1
+                          ? Icons.radio_button_checked
+                          : Icons.radio_button_unchecked,
+                      size: 18,
+                    ),
+                    const SizedBox(width: 12),
+                    Text(option.$2),
+                  ],
+                ),
+              ),
+            )
+            .toList(),
+      ),
+    );
+
+    if (selected != null) {
+      await _setDisappearingSeconds(selected);
+    }
+  }
+
+  // ============================================================
+  // MEDIA HELPERS
+  // ============================================================
+
+  void _cacheMediaFor(Message message, String decryptedText) {
+    if (message.type != MessageType.image) return;
+
+    try {
+      final decoded = jsonDecode(decryptedText);
+      if (decoded is! Map) return;
+      final data = decoded["data"];
+      if (data is! String || data.isEmpty) return;
+      _imageCache[message.id] = base64Decode(data);
+    } catch (_) {}
+  }
+
+  Uint8List? _imageBytesFor(Message message) {
+    final cached = _imageCache[message.id];
+    if (cached != null) return cached;
+
+    final text = _decryptedTexts[message.id];
+    if (text == null) return null;
+
+    _cacheMediaFor(message, text);
+    return _imageCache[message.id];
+  }
+
+  int _voiceDurationMsFor(Message message) {
+    final text = _decryptedTexts[message.id];
+    if (text == null) return 0;
+
+    try {
+      final decoded = jsonDecode(text);
+      if (decoded is Map) {
+        final value = decoded["durationMs"];
+        if (value is num) return value.toInt();
+      }
+    } catch (_) {}
+
+    return 0;
+  }
+
+  Uint8List? _voiceBytesFor(Message message) {
+    final text = _decryptedTexts[message.id];
+    if (text == null) return null;
+
+    try {
+      final decoded = jsonDecode(text);
+      if (decoded is Map) {
+        final data = decoded["data"];
+        if (data is String && data.isNotEmpty) {
+          return base64Decode(data);
+        }
+      }
+    } catch (_) {}
+
+    return null;
+  }
+
+  String _mediaPreview(Message message, AppLocalizations l10n) {
+    switch (message.type) {
+      case MessageType.image:
+        return l10n.photoMessage;
+      case MessageType.voice:
+        return l10n.voiceMessage;
+      case MessageType.file:
+        return l10n.fileMessage;
+      case MessageType.text:
+        return _decryptedTexts[message.id] ?? '';
+    }
+  }
+
+  String _formatVoiceDuration(int milliseconds) {
+    final seconds = (milliseconds / 1000).round();
+    final m = seconds ~/ 60;
+    final s = (seconds % 60).toString().padLeft(2, '0');
+    return '$m:$s';
+  }
+
+  List<Message> get _visibleMessages {
+    final query = _searchQuery.trim().toLowerCase();
+    if (query.isEmpty) return _messages;
+
+    return _messages.where((message) {
+      final text = _decryptedTexts[message.id] ?? '';
+      if (message.type == MessageType.text) {
+        return text.toLowerCase().contains(query);
+      }
+      if (message.type == MessageType.image) {
+        return 'photo image'.contains(query) || text.toLowerCase().contains(query);
+      }
+      if (message.type == MessageType.voice) {
+        return 'voice audio'.contains(query) || text.toLowerCase().contains(query);
+      }
+      return text.toLowerCase().contains(query);
+    }).toList();
   }
 
   // ============================================================
@@ -267,6 +520,8 @@ class _ChatPageState extends State<ChatPage> {
         _hasMoreMessages = messages.length == _pageSize;
         _isLoading = false;
       });
+
+      unawaited(_purgeExpiredMessages());
 
       if (messages.isEmpty) {
         return;
@@ -328,6 +583,7 @@ class _ChatPageState extends State<ChatPage> {
 
         if (text != null) {
           _decryptedTexts[messages[i].id] = text;
+          _cacheMediaFor(messages[i], text);
           _failedDecryptions.remove(messages[i].id);
         } else {
           // Stop showing a spinner for a message that will never decrypt.
@@ -407,6 +663,7 @@ class _ChatPageState extends State<ChatPage> {
 
           if (text != null && !_disposed && mounted) {
             _decryptedTexts[message.id] = text;
+            _cacheMediaFor(message, text);
             _failedDecryptions.remove(message.id);
 
             decryptedInBatch++;
@@ -543,7 +800,7 @@ class _ChatPageState extends State<ChatPage> {
     try {
       final encoded = jsonEncode(payload);
 
-      _webrtc.sendMessage(encoded);
+      await _webrtc.sendMessage(encoded);
 
       return true;
     } catch (e) {
@@ -551,6 +808,23 @@ class _ChatPageState extends State<ChatPage> {
 
       return false;
     }
+  }
+
+  Map<String, dynamic> _buildMessagePacket(Message message) {
+    return <String, dynamic>{
+      "id": message.id,
+      "conversationId": message.conversationId,
+      "sender": message.sender,
+      "receiver": message.receiver,
+      "text": message.encryptedText,
+      "signature": message.signature,
+      "senderSigningPublicKey": message.senderSigningPublicKey,
+      "timestamp": message.timestamp.millisecondsSinceEpoch,
+      "kind": message.type.name,
+      if (message.replyToId != null) "replyToId": message.replyToId,
+      if (message.expiresAt != null)
+        "expiresAt": message.expiresAt!.millisecondsSinceEpoch,
+    };
   }
 
   // ============================================================
@@ -919,6 +1193,13 @@ class _ChatPageState extends State<ChatPage> {
         }
 
         try {
+          if (message.expiresAt != null &&
+              !message.expiresAt!.isAfter(DateTime.now())) {
+            _pendingMessages.remove(message.id);
+            await _messageService.deleteMessage(message);
+            continue;
+          }
+
           /*
            * IMPORTANT:
            *
@@ -933,16 +1214,10 @@ class _ChatPageState extends State<ChatPage> {
            * Therefore every retry represents the exact same
            * authenticated message.
            */
-          final sent = await _sendPayload({
-            "id": message.id,
-            "conversationId": message.conversationId,
-            "sender": message.sender,
-            "receiver": message.receiver,
-            "text": message.encryptedText,
-            "signature": message.signature,
-            "senderSigningPublicKey": message.senderSigningPublicKey,
-            "timestamp": message.timestamp.millisecondsSinceEpoch,
-          }, showConnectionError: false);
+          final sent = await _sendPayload(
+            _buildMessagePacket(message),
+            showConnectionError: false,
+          );
 
           if (sent) {
             debugPrint(
@@ -1110,6 +1385,12 @@ class _ChatPageState extends State<ChatPage> {
       }
 
       final payload = _parsePayload(data["payload"]);
+
+      // Call signaling shares the offer/answer/candidate frame types. It is
+      // handled by CallService and must not touch the chat connection.
+      if (payload["kind"]?.toString() == "call") {
+        return;
+      }
 
       switch (type) {
         case "offer":
@@ -1343,6 +1624,16 @@ class _ChatPageState extends State<ChatPage> {
 
       if (type == "gossip_blacklist") {
         await _handleIncomingGossip(payload["blacklist"]);
+        return;
+      }
+
+      if (type == "reaction") {
+        await _handleIncomingReaction(payload);
+        return;
+      }
+
+      if (type == "delete_message") {
+        await _handleIncomingDelete(payload);
         return;
       }
 
@@ -1638,6 +1929,25 @@ class _ChatPageState extends State<ChatPage> {
       // CREATE MESSAGE
       // --------------------------------------------------------
 
+      final kind = payload["kind"]?.toString();
+      final incomingType = MessageType.values.firstWhere(
+        (e) => e.name == kind,
+        orElse: () => MessageType.text,
+      );
+
+      final incomingReplyTo = payload["replyToId"]?.toString();
+
+      DateTime? incomingExpiresAt;
+      final rawExpiresAt = payload["expiresAt"];
+
+      if (rawExpiresAt is int) {
+        incomingExpiresAt = DateTime.fromMillisecondsSinceEpoch(rawExpiresAt);
+      } else if (_disappearingSeconds > 0) {
+        incomingExpiresAt = timestamp.add(
+          Duration(seconds: _disappearingSeconds),
+        );
+      }
+
       final message = Message(
         id: messageId,
         conversationId: conversationId,
@@ -1648,8 +1958,12 @@ class _ChatPageState extends State<ChatPage> {
         senderSigningPublicKey: incomingPubKeyBase64,
         timestamp: timestamp,
         outgoing: false,
-        type: MessageType.text,
+        type: incomingType,
         status: MessageStatus.delivered,
+        replyToId: incomingReplyTo == null || incomingReplyTo.isEmpty
+            ? null
+            : incomingReplyTo,
+        expiresAt: incomingExpiresAt,
       );
 
       // --------------------------------------------------------
@@ -1669,6 +1983,7 @@ class _ChatPageState extends State<ChatPage> {
 
         if (text != null && mounted && !_disposed) {
           _decryptedTexts[message.id] = text;
+          _cacheMediaFor(message, text);
           _failedDecryptions.remove(message.id);
         } else if (mounted && !_disposed) {
           _failedDecryptions.add(message.id);
@@ -1733,162 +2048,18 @@ class _ChatPageState extends State<ChatPage> {
     bool messageStored = false;
 
     try {
-      // --------------------------------------------------------
-      // SHARED KEY
-      // --------------------------------------------------------
-
       final sharedKey = await _getOrDeriveSharedKey();
-
-      // --------------------------------------------------------
-      // ENCRYPT
-      // --------------------------------------------------------
 
       final encrypted = await _encryptionService.encryptMessage(
         message: text,
         key: sharedKey,
       );
 
-      final messageId = _uuid.v4();
-
-      final timestampMs = DateTime.now().millisecondsSinceEpoch;
-
-      final senderId = _currentUsername ?? "";
-
-      final receiverId = widget.conversation.username;
-
-      if (senderId.isEmpty) {
-        throw Exception("Current username is unavailable.");
-      }
-
-      // --------------------------------------------------------
-      // SIGNING KEY
-      // --------------------------------------------------------
-
-      final password = SessionService.instance.password;
-
-      if (password == null) {
-        throw Exception("Identity locked.");
-      }
-
-      final signingKeyPair = await _accountService.getSigningKeyPair(password);
-
-      final senderPublicKey = await signingKeyPair.extractPublicKey();
-
-      final senderPubKeyBase64 = base64Encode(senderPublicKey.bytes);
-
-      // --------------------------------------------------------
-      // EXACT SIGNED PAYLOAD
-      // --------------------------------------------------------
-
-      final payloadToSign = <String, dynamic>{
-        "messageId": messageId,
-        "conversationId": widget.conversation.id,
-        "sender": senderId,
-        "receiver": receiverId,
-        "timestamp": timestampMs,
-        "content": encrypted,
-      };
-
-      final signature = await _signatureService.signMessage(
-        privateKey: signingKeyPair,
-        payloadData: payloadToSign,
-      );
-
-      // --------------------------------------------------------
-      // LOCAL MESSAGE
-      // --------------------------------------------------------
-
-      final newMessage = Message(
-        id: messageId,
-        conversationId: widget.conversation.id,
-        sender: senderId,
-        receiver: receiverId,
-        encryptedText: encrypted,
-        signature: signature,
-        senderSigningPublicKey: senderPubKeyBase64,
-        timestamp: DateTime.fromMillisecondsSinceEpoch(timestampMs),
-        outgoing: true,
+      messageStored = await _createAndSendMessage(
+        encrypted: encrypted,
         type: MessageType.text,
-        status: MessageStatus.pending,
+        localDecryptedText: text,
       );
-
-      // --------------------------------------------------------
-      // SAVE PENDING MESSAGE IMMEDIATELY
-      // --------------------------------------------------------
-      //
-      // This happens BEFORE P2P.
-      //
-      // If the connection is unavailable or the app closes,
-      // the exact same message can be retried later.
-      // --------------------------------------------------------
-
-      _pendingMessages[messageId] = newMessage;
-
-      _decryptedTexts[messageId] = text;
-
-      await _messageService.addMessage(newMessage);
-
-      messageStored = true;
-
-      // --------------------------------------------------------
-      // SHOW MESSAGE IMMEDIATELY
-      // --------------------------------------------------------
-
-      if (mounted && !_disposed) {
-        setState(() {
-          _messages.insert(0, newMessage);
-        });
-      }
-
-      // --------------------------------------------------------
-      // NOT CONNECTED YET
-      //
-      // The message is already saved as pending, so queue it instead of
-      // refusing to send. The outbox flushes it the moment the channel
-      // opens.
-      // --------------------------------------------------------
-
-      if (!_isP2PActive) {
-        debugPrint("[Message] $messageId queued until P2P is open.");
-
-        return;
-      }
-
-      // --------------------------------------------------------
-      // SEND
-      // --------------------------------------------------------
-
-      final sendSucceeded = await _sendPayload({
-        "id": messageId,
-        "conversationId": widget.conversation.id,
-        "sender": senderId,
-        "receiver": receiverId,
-        "text": encrypted,
-        "signature": signature,
-        "senderSigningPublicKey": senderPubKeyBase64,
-        "timestamp": timestampMs,
-      });
-
-      // --------------------------------------------------------
-      // SEND FAILED
-      // --------------------------------------------------------
-
-      if (!sendSucceeded) {
-        debugPrint(
-          "[Message] $messageId not sent. "
-          "Keeping it as pending.",
-        );
-
-        return;
-      }
-
-      debugPrint(
-        "[Message] $messageId sent. "
-        "Waiting for ACK...",
-      );
-
-      // A small confirmation tap, separate from the incoming-message impact.
-      HapticFeedback.selectionClick();
     } catch (e, stack) {
       debugPrint(
         "[ChatPage] Send message failed: "
@@ -1908,6 +2079,647 @@ class _ChatPageState extends State<ChatPage> {
           offset: text.length,
         );
       }
+    }
+  }
+
+  /// Signs, stores, shows and sends one encrypted message of any type.
+  Future<bool> _createAndSendMessage({
+    required String encrypted,
+    required MessageType type,
+    required String localDecryptedText,
+  }) async {
+    final messageId = _uuid.v4();
+
+    final timestampMs = DateTime.now().millisecondsSinceEpoch;
+
+    final senderId = _currentUsername ?? "";
+
+    final receiverId = widget.conversation.username;
+
+    if (senderId.isEmpty) {
+      throw Exception("Current username is unavailable.");
+    }
+
+    final password = SessionService.instance.password;
+
+    if (password == null) {
+      throw Exception("Identity locked.");
+    }
+
+    final signingKeyPair = await _accountService.getSigningKeyPair(password);
+
+    final senderPublicKey = await signingKeyPair.extractPublicKey();
+
+    final senderPubKeyBase64 = base64Encode(senderPublicKey.bytes);
+
+    final payloadToSign = <String, dynamic>{
+      "messageId": messageId,
+      "conversationId": widget.conversation.id,
+      "sender": senderId,
+      "receiver": receiverId,
+      "timestamp": timestampMs,
+      "content": encrypted,
+    };
+
+    final signature = await _signatureService.signMessage(
+      privateKey: signingKeyPair,
+      payloadData: payloadToSign,
+    );
+
+    final timestamp = DateTime.fromMillisecondsSinceEpoch(timestampMs);
+
+    final expiresAt = _disappearingSeconds > 0
+        ? timestamp.add(Duration(seconds: _disappearingSeconds))
+        : null;
+
+    final newMessage = Message(
+      id: messageId,
+      conversationId: widget.conversation.id,
+      sender: senderId,
+      receiver: receiverId,
+      encryptedText: encrypted,
+      signature: signature,
+      senderSigningPublicKey: senderPubKeyBase64,
+      timestamp: timestamp,
+      outgoing: true,
+      type: type,
+      status: MessageStatus.pending,
+      replyToId: _replyToId,
+      expiresAt: expiresAt,
+    );
+
+    _pendingMessages[messageId] = newMessage;
+
+    _decryptedTexts[messageId] = localDecryptedText;
+
+    _cacheMediaFor(newMessage, localDecryptedText);
+
+    await _messageService.addMessage(newMessage);
+
+    if (mounted && !_disposed) {
+      setState(() {
+        _messages.insert(0, newMessage);
+        _replyToId = null;
+      });
+    }
+
+    if (!_isP2PActive) {
+      debugPrint("[Message] $messageId queued until P2P is open.");
+      return true;
+    }
+
+    final sendSucceeded = await _sendPayload(_buildMessagePacket(newMessage));
+
+    if (!sendSucceeded) {
+      debugPrint(
+        "[Message] $messageId not sent. Keeping it as pending.",
+      );
+      return true;
+    }
+
+    HapticFeedback.selectionClick();
+    return true;
+  }
+
+  // ============================================================
+  // PHOTO MESSAGES
+  // ============================================================
+
+  Future<void> _showPhotoSourceSheet() async {
+    final l10n = AppLocalizations.of(context)!;
+
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.camera_alt_outlined),
+              title: Text(l10n.camera),
+              onTap: () => Navigator.of(sheetContext).pop(ImageSource.camera),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(l10n.gallery),
+              onTap: () => Navigator.of(sheetContext).pop(ImageSource.gallery),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    if (source != null) {
+      await _pickAndSendPhoto(source);
+    }
+  }
+
+  Future<void> _pickAndSendPhoto(ImageSource source) async {
+    final l10n = AppLocalizations.of(context)!;
+
+    try {
+      final picked = await _imagePicker.pickImage(
+        source: source,
+        maxWidth: 1280,
+        maxHeight: 1280,
+        imageQuality: 70,
+      );
+
+      if (picked == null) return;
+
+      final bytes = await picked.readAsBytes();
+
+      if (bytes.isEmpty) return;
+
+      final envelope = jsonEncode({
+        'type': 'image',
+        'data': base64Encode(bytes),
+      });
+
+      final sharedKey = await _getOrDeriveSharedKey();
+
+      final encrypted = await _encryptionService.encryptMessage(
+        message: envelope,
+        key: sharedKey,
+      );
+
+      await _createAndSendMessage(
+        encrypted: encrypted,
+        type: MessageType.image,
+        localDecryptedText: envelope,
+      );
+    } catch (e) {
+      debugPrint("[Photo] Send failed: $e");
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.photoSendFailed)),
+      );
+    }
+  }
+
+  // ============================================================
+  // VOICE MESSAGES
+  // ============================================================
+
+  Future<void> _toggleVoiceRecording() async {
+    if (_isRecording) {
+      await _stopVoiceRecordingAndSend();
+      return;
+    }
+
+    final l10n = AppLocalizations.of(context)!;
+
+    try {
+      final hasPermission = await _recorder.hasPermission(request: true);
+
+      if (!hasPermission) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.micPermissionDenied)),
+        );
+        return;
+      }
+
+      final dir = await getTemporaryDirectory();
+
+      final path =
+          '${dir.path}/crypt_voice_${DateTime.now().millisecondsSinceEpoch}.m4a';
+
+      await _recorder.start(
+        const RecordConfig(
+          encoder: AudioEncoder.aacLc,
+          bitRate: 64000,
+          sampleRate: 44100,
+          numChannels: 1,
+        ),
+        path: path,
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        _isRecording = true;
+        _recordStartedAt = DateTime.now();
+        _recordElapsed = Duration.zero;
+      });
+
+      _recordTimer?.cancel();
+      _recordTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (!mounted || !_isRecording || _recordStartedAt == null) return;
+
+        setState(() {
+          _recordElapsed = DateTime.now().difference(_recordStartedAt!);
+        });
+      });
+    } catch (e) {
+      debugPrint("[Voice] Recording failed: $e");
+
+      if (!mounted) return;
+
+      setState(() {
+        _isRecording = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.voiceRecordingFailed)),
+      );
+    }
+  }
+
+  Future<void> _stopVoiceRecordingAndSend() async {
+    final l10n = AppLocalizations.of(context)!;
+
+    _recordTimer?.cancel();
+    _recordTimer = null;
+
+    final elapsed = _recordStartedAt == null
+        ? _recordElapsed
+        : DateTime.now().difference(_recordStartedAt!);
+
+    String? path;
+
+    try {
+      path = await _recorder.stop();
+    } catch (_) {}
+
+    if (mounted) {
+      setState(() {
+        _isRecording = false;
+        _recordElapsed = Duration.zero;
+        _recordStartedAt = null;
+      });
+    }
+
+    if (path == null || path.isEmpty) return;
+
+    final file = File(path);
+
+    try {
+      final bytes = await file.readAsBytes();
+
+      if (bytes.isEmpty || elapsed.inMilliseconds < 500) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.voiceTooShort)),
+        );
+        return;
+      }
+
+      final envelope = jsonEncode({
+        'type': 'voice',
+        'data': base64Encode(bytes),
+        'durationMs': elapsed.inMilliseconds,
+      });
+
+      final sharedKey = await _getOrDeriveSharedKey();
+
+      final encrypted = await _encryptionService.encryptMessage(
+        message: envelope,
+        key: sharedKey,
+      );
+
+      await _createAndSendMessage(
+        encrypted: encrypted,
+        type: MessageType.voice,
+        localDecryptedText: envelope,
+      );
+    } catch (e) {
+      debugPrint("[Voice] Send failed: $e");
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.voiceRecordingFailed)),
+      );
+    } finally {
+      try {
+        if (await file.exists()) await file.delete();
+      } catch (_) {}
+    }
+  }
+
+  Future<void> _toggleVoicePlayback(Message message) async {
+    final l10n = AppLocalizations.of(context)!;
+
+    if (_playingMessageId == message.id) {
+      await _audioPlayer.stop();
+
+      if (mounted) {
+        setState(() {
+          _playingMessageId = null;
+        });
+      }
+      return;
+    }
+
+    final bytes = _voiceBytesFor(message);
+
+    if (bytes == null || bytes.isEmpty) return;
+
+    try {
+      final dir = await getTemporaryDirectory();
+
+      final file = File('${dir.path}/crypt_play_${message.id}.m4a');
+
+      await file.writeAsBytes(bytes, flush: true);
+
+      await _audioPlayer.stop();
+      await _audioPlayer.setSourceDeviceFile(file.path);
+      await _audioPlayer.resume();
+
+      if (mounted) {
+        setState(() {
+          _playingMessageId = message.id;
+        });
+      }
+    } catch (e) {
+      debugPrint("[Voice] Playback failed: $e");
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.voicePlaybackFailed)),
+      );
+    }
+  }
+
+  // ============================================================
+  // MESSAGE ACTIONS: COPY, REPLY, REACT, DELETE
+  // ============================================================
+
+  Future<void> _showMessageActions(Message message) async {
+    final l10n = AppLocalizations.of(context)!;
+
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (message.type == MessageType.text)
+              ListTile(
+                leading: const Icon(Icons.copy),
+                title: Text(l10n.copy),
+                onTap: () => Navigator.of(sheetContext).pop('copy'),
+              ),
+            ListTile(
+              leading: const Icon(Icons.reply),
+              title: Text(l10n.reply),
+              onTap: () => Navigator.of(sheetContext).pop('reply'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.emoji_emotions_outlined),
+              title: Text(l10n.react),
+              onTap: () => Navigator.of(sheetContext).pop('react'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.delete_outline),
+              title: Text(l10n.delete),
+              onTap: () => Navigator.of(sheetContext).pop('delete'),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    switch (action) {
+      case 'copy':
+        final text = _decryptedTexts[message.id];
+        if (text != null) {
+          await Clipboard.setData(ClipboardData(text: text));
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(l10n.copiedToClipboard)),
+            );
+          }
+        }
+        break;
+      case 'reply':
+        setState(() {
+          _replyToId = message.id;
+        });
+        break;
+      case 'react':
+        await _showReactionPicker(message);
+        break;
+      case 'delete':
+        await _deleteMessage(message);
+        break;
+    }
+  }
+
+  Future<void> _showReactionPicker(Message message) async {
+    const emojis = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
+
+    final emoji = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => SimpleDialog(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Wrap(
+              spacing: 8,
+              children: emojis
+                  .map(
+                    (e) => IconButton(
+                      iconSize: 28,
+                      onPressed: () => Navigator.of(dialogContext).pop(e),
+                      icon: Text(e),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (emoji != null) {
+      await _applyReaction(message, emoji);
+    }
+  }
+
+  Future<void> _applyReaction(Message message, String emoji) async {
+    final me = _currentUsername;
+
+    if (me == null || me.isEmpty) return;
+
+    final reactions = Map<String, String>.from(message.reactions);
+
+    if (reactions[me] == emoji) {
+      reactions.remove(me);
+    } else {
+      reactions[me] = emoji;
+    }
+
+    final updated = message.copyWith(reactions: reactions);
+
+    try {
+      await _messageService.updateMessage(updated);
+
+      if (mounted && !_disposed) {
+        setState(() {
+          final index = _messages.indexWhere((m) => m.id == message.id);
+          if (index != -1) _messages[index] = updated;
+        });
+      }
+
+      await _sendPayload({
+        "type": "reaction",
+        "id": message.id,
+        "emoji": reactions[me] ?? "",
+        "sender": me,
+      }, showConnectionError: false);
+    } catch (e) {
+      debugPrint("[Reaction] Failed: $e");
+    }
+  }
+
+  Future<void> _handleIncomingReaction(Map<String, dynamic> payload) async {
+    final id = payload["id"]?.toString();
+    final emoji = payload["emoji"]?.toString() ?? "";
+    final sender = payload["sender"]?.toString();
+
+    if (id == null || id.isEmpty) return;
+    if (sender != widget.conversation.username) return;
+
+    try {
+      final all = await _messageService.getMessages(widget.conversation.id);
+      final index = all.indexWhere((m) => m.id == id);
+
+      if (index == -1) return;
+
+      final reactions = Map<String, String>.from(all[index].reactions);
+
+      if (emoji.isEmpty) {
+        reactions.remove(sender);
+      } else {
+        reactions[sender!] = emoji;
+      }
+
+      final updated = all[index].copyWith(reactions: reactions);
+
+      await _messageService.updateMessage(updated);
+
+      if (mounted && !_disposed) {
+        setState(() {
+          final uiIndex = _messages.indexWhere((m) => m.id == id);
+          if (uiIndex != -1) _messages[uiIndex] = updated;
+        });
+      }
+    } catch (e) {
+      debugPrint("[Reaction] Incoming failed: $e");
+    }
+  }
+
+  Future<void> _deleteMessage(Message message) async {
+    try {
+      await _messageService.deleteMessage(message);
+
+      _pendingMessages.remove(message.id);
+      _decryptedTexts.remove(message.id);
+      _imageCache.remove(message.id);
+      _failedDecryptions.remove(message.id);
+
+      if (mounted && !_disposed) {
+        setState(() {
+          _messages.removeWhere((m) => m.id == message.id);
+          if (_replyToId == message.id) _replyToId = null;
+        });
+      }
+
+      await _sendPayload({
+        "type": "delete_message",
+        "id": message.id,
+        "sender": _currentUsername ?? "",
+      }, showConnectionError: false);
+    } catch (e) {
+      debugPrint("[Delete] Failed: $e");
+    }
+  }
+
+  Future<void> _handleIncomingDelete(Map<String, dynamic> payload) async {
+    final id = payload["id"]?.toString();
+    final sender = payload["sender"]?.toString();
+
+    if (id == null || id.isEmpty) return;
+    if (sender != widget.conversation.username) return;
+
+    try {
+      final all = await _messageService.getMessages(widget.conversation.id);
+      final index = all.indexWhere((m) => m.id == id);
+
+      if (index == -1) return;
+
+      await _messageService.deleteMessage(all[index]);
+
+      _pendingMessages.remove(id);
+      _decryptedTexts.remove(id);
+      _imageCache.remove(id);
+      _failedDecryptions.remove(id);
+
+      if (mounted && !_disposed) {
+        setState(() {
+          _messages.removeWhere((m) => m.id == id);
+          if (_replyToId == id) _replyToId = null;
+        });
+      }
+    } catch (e) {
+      debugPrint("[Delete] Incoming failed: $e");
+    }
+  }
+
+  // ============================================================
+  // VOICE AND VIDEO CALLS
+  // ============================================================
+
+  Future<void> _startCall(bool video) async {
+    final l10n = AppLocalizations.of(context)!;
+    final call = CallService.instance;
+
+    if (call.isActive) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.callInProgress)),
+      );
+      return;
+    }
+
+    try {
+      await call.ensureListening();
+
+      await call.startCall(
+        username: widget.conversation.username,
+        video: video,
+      );
+
+      if (!call.isActive || !mounted) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(call.errorMessage ?? l10n.callFailed)),
+          );
+        }
+        return;
+      }
+
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => CallPage(
+            peerUsername: widget.conversation.username,
+            isVideo: video,
+          ),
+        ),
+      );
+    } catch (e) {
+      debugPrint("[Call] Start failed: $e");
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.callFailed)),
+      );
     }
   }
 
@@ -2310,6 +3122,20 @@ class _ChatPageState extends State<ChatPage> {
     _pendingRetryTimer?.cancel();
     _pendingRetryTimer = null;
 
+    _disappearingTimer?.cancel();
+    _disappearingTimer = null;
+
+    _recordTimer?.cancel();
+    _recordTimer = null;
+
+    _audioCompleteSubscription?.cancel();
+    _audioCompleteSubscription = null;
+
+    unawaited(_audioPlayer.dispose());
+    unawaited(_recorder.dispose());
+
+    _searchController.dispose();
+
     _isPendingRetryRunning = false;
 
     _webrtc.onMessage = null;
@@ -2533,45 +3359,479 @@ class _ChatPageState extends State<ChatPage> {
     );
   }
 
+  // ============================================================
+  // MESSAGE BUBBLE
+  // ============================================================
+
+  String _replyPreviewText(String? id, AppLocalizations l10n) {
+    if (id == null) return '';
+
+    final index = _messages.indexWhere((m) => m.id == id);
+
+    if (index == -1) return l10n.replyUnavailable;
+
+    final message = _messages[index];
+    final preview = _mediaPreview(message, l10n);
+
+    return preview.isEmpty ? l10n.replyUnavailable : preview;
+  }
+
+  Widget _buildReactionRow(Message message) {
+    final counts = <String, int>{};
+
+    for (final emoji in message.reactions.values) {
+      counts[emoji] = (counts[emoji] ?? 0) + 1;
+    }
+
+    if (counts.isEmpty) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Wrap(
+        spacing: 4,
+        runSpacing: 4,
+        children: counts.entries
+            .map(
+              (entry) => Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 6,
+                  vertical: 2,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.black26,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  entry.value > 1
+                      ? '${entry.key} ${entry.value}'
+                      : entry.key,
+                  style: const TextStyle(fontSize: 12, color: Colors.white),
+                ),
+              ),
+            )
+            .toList(),
+      ),
+    );
+  }
+
+  void _showFullImage(Uint8List bytes) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => Dialog(
+        backgroundColor: Colors.black,
+        insetPadding: const EdgeInsets.all(8),
+        child: Stack(
+          children: [
+            InteractiveViewer(
+              child: Center(
+                child: Image.memory(bytes, fit: BoxFit.contain),
+              ),
+            ),
+            Positioned(
+              top: 4,
+              right: 4,
+              child: IconButton(
+                icon: const Icon(Icons.close, color: Colors.white),
+                onPressed: () => Navigator.of(dialogContext).pop(),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMessageBubble(Message message, AppLocalizations l10n) {
+    final decryptedText = _decryptedTexts[message.id];
+    final isPlaying = _playingMessageId == message.id;
+    final imageBytes =
+        message.type == MessageType.image ? _imageBytesFor(message) : null;
+
+    return Align(
+      alignment:
+          message.outgoing ? Alignment.centerRight : Alignment.centerLeft,
+      child: GestureDetector(
+        onLongPress: () => _showMessageActions(message),
+        child: Container(
+          margin: const EdgeInsets.symmetric(vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          constraints: BoxConstraints(
+            maxWidth: MediaQuery.of(context).size.width * 0.78,
+          ),
+          decoration: BoxDecoration(
+            color: message.outgoing ? Colors.blueAccent : Colors.grey.shade800,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (message.replyToId != null)
+                Container(
+                  margin: const EdgeInsets.only(bottom: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.black26,
+                    borderRadius: BorderRadius.circular(8),
+                    border: const Border(
+                      left: BorderSide(color: Colors.white54, width: 2),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.reply,
+                        size: 12,
+                        color: Colors.white70,
+                      ),
+                      const SizedBox(width: 4),
+                      Flexible(
+                        child: Text(
+                          _replyPreviewText(message.replyToId, l10n),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 11,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              if (_failedDecryptions.contains(message.id))
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.lock_outline,
+                      size: 14,
+                      color: Colors.white70,
+                    ),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        l10n.decryptionError,
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              else if (decryptedText == null)
+                const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
+                )
+              else if (message.type == MessageType.image)
+                imageBytes == null
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : GestureDetector(
+                        onTap: () => _showFullImage(imageBytes),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: Image.memory(
+                            imageBytes,
+                            width: 220,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) => const Text(
+                              'Photo',
+                              style: TextStyle(color: Colors.white70),
+                            ),
+                          ),
+                        ),
+                      )
+              else if (message.type == MessageType.voice)
+                InkWell(
+                  onTap: () => _toggleVoicePlayback(message),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        isPlaying ? Icons.stop_circle : Icons.play_circle_fill,
+                        color: Colors.white,
+                        size: 34,
+                      ),
+                      const SizedBox(width: 8),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.voiceMessage,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          Text(
+                            _formatVoiceDuration(_voiceDurationMsFor(message)),
+                            style: const TextStyle(
+                              color: Colors.white70,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                )
+              else
+                Text(
+                  decryptedText,
+                  style: const TextStyle(color: Colors.white),
+                ),
+              _buildReactionRow(message),
+              if (message.outgoing) ...[
+                const SizedBox(height: 2),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (message.expiresAt != null) ...[
+                      const Icon(
+                        Icons.timer_outlined,
+                        size: 12,
+                        color: Colors.white70,
+                      ),
+                      const SizedBox(width: 3),
+                    ],
+                    Icon(
+                      message.status == MessageStatus.read ||
+                              message.status == MessageStatus.delivered
+                          ? Icons.done_all
+                          : Icons.done,
+                      size: 14,
+                      color: message.status == MessageStatus.read
+                          ? Colors.lightBlueAccent
+                          : Colors.white70,
+                    ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildReplyBanner(AppLocalizations l10n) {
+    if (_replyToId == null) return const SizedBox.shrink();
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      color: Colors.black26,
+      child: Row(
+        children: [
+          const Icon(Icons.reply, size: 16),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  l10n.replyingTo,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                Text(
+                  _replyPreviewText(_replyToId, l10n),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            icon: const Icon(Icons.close, size: 18),
+            onPressed: () {
+              setState(() {
+                _replyToId = null;
+              });
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInputBar(AppLocalizations l10n) {
+    return SafeArea(
+      top: false,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _buildReplyBanner(l10n),
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: _isRecording
+                ? Row(
+                    children: [
+                      const Icon(Icons.fiber_manual_record, color: Colors.red),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          '${l10n.recording} ${_formatVoiceDuration(_recordElapsed.inMilliseconds)}',
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: l10n.stopRecording,
+                        icon: const Icon(Icons.send),
+                        onPressed: _toggleVoiceRecording,
+                      ),
+                    ],
+                  )
+                : Row(
+                    children: [
+                      IconButton(
+                        tooltip: l10n.photoMessage,
+                        icon: const Icon(Icons.photo_camera_outlined),
+                        onPressed: _showPhotoSourceSheet,
+                      ),
+                      IconButton(
+                        tooltip: l10n.voiceMessage,
+                        icon: const Icon(Icons.mic),
+                        onPressed: _toggleVoiceRecording,
+                      ),
+                      Expanded(
+                        child: TextField(
+                          controller: _messageController,
+                          textCapitalization: TextCapitalization.sentences,
+                          decoration: InputDecoration(
+                            hintText: l10n.typeMessage,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(24),
+                            ),
+                          ),
+                          onSubmitted: (_) => _sendMessage(),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      IconButton(
+                        icon: const Icon(Icons.send),
+                        onPressed: _sendMessage,
+                      ),
+                    ],
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          widget.conversation.username,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: Center(
-              child: Row(
+        title: _isSearching
+            ? TextField(
+                controller: _searchController,
+                autofocus: true,
+                decoration: InputDecoration(
+                  hintText: l10n.searchMessagesHint,
+                  border: InputBorder.none,
+                ),
+                onChanged: (value) {
+                  setState(() {
+                    _searchQuery = value;
+                  });
+                },
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
-                    _isP2PActive ? Icons.lock : Icons.lock_outline,
-                    size: 16,
-                    color: _isP2PActive
-                        ? Colors.green
-                        : _connectionFailed
-                        ? Colors.red
-                        : Colors.orange,
-                  ),
-                  const SizedBox(width: 5),
                   Text(
-                    _isP2PActive
-                        ? l10n.p2p
-                        : _connectionFailed
-                        ? l10n.connectionFailed
-                        : l10n.connecting,
-                    style: const TextStyle(fontSize: 12),
+                    widget.conversation.username,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        _isP2PActive ? Icons.lock : Icons.lock_outline,
+                        size: 12,
+                        color: _isP2PActive
+                            ? Colors.green
+                            : _connectionFailed
+                            ? Colors.red
+                            : Colors.orange,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        _isP2PActive
+                            ? l10n.p2p
+                            : _connectionFailed
+                            ? l10n.connectionFailed
+                            : l10n.connecting,
+                        style: const TextStyle(fontSize: 10),
+                      ),
+                    ],
                   ),
                 ],
               ),
+        actions: [
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            tooltip: l10n.searchMessagesHint,
+            icon: Icon(_isSearching ? Icons.close : Icons.search),
+            onPressed: () {
+              setState(() {
+                _isSearching = !_isSearching;
+                if (!_isSearching) {
+                  _searchController.clear();
+                  _searchQuery = '';
+                }
+              });
+            },
+          ),
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            tooltip: l10n.disappearingMessages,
+            icon: Icon(
+              _disappearingSeconds > 0
+                  ? Icons.timer
+                  : Icons.timer_outlined,
             ),
+            onPressed: _showDisappearingDialog,
+          ),
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            tooltip: l10n.voiceCall,
+            icon: const Icon(Icons.call),
+            onPressed: () => _startCall(false),
+          ),
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            tooltip: l10n.videoCall,
+            icon: const Icon(Icons.videocam),
+            onPressed: () => _startCall(true),
           ),
         ],
       ),
@@ -2603,101 +3863,25 @@ class _ChatPageState extends State<ChatPage> {
               children: [
                 _isLoading
                     ? const Center(child: CircularProgressIndicator())
-                    : _messages.isEmpty
-                    ? Center(child: Text(l10n.noMessagesYet))
-                    : ListView.builder(
-                    controller: _scrollController,
-                    reverse: true,
-                    padding: const EdgeInsets.all(12),
-                    itemCount: _messages.length,
-                    itemBuilder: (context, index) {
-                      final message = _messages[index];
-
-                      final decryptedText = _decryptedTexts[message.id];
-
-                      return Align(
-                        alignment: message.outgoing
-                            ? Alignment.centerRight
-                            : Alignment.centerLeft,
-                        child: Container(
-                          margin: const EdgeInsets.symmetric(vertical: 4),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 10,
-                          ),
-                          decoration: BoxDecoration(
-                            color: message.outgoing
-                                ? Colors.blueAccent
-                                : Colors.grey.shade800,
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              // ------------------------------------------
-                              // TEXT
-                              // ------------------------------------------
-                              if (decryptedText != null)
-                                Text(
-                                  decryptedText,
-                                  style: const TextStyle(color: Colors.white),
-                                )
-                              else if (_failedDecryptions.contains(message.id))
-                                Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    const Icon(
-                                      Icons.lock_outline,
-                                      size: 14,
-                                      color: Colors.white70,
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Flexible(
-                                      child: Text(
-                                        l10n.decryptionError,
-                                        style: const TextStyle(
-                                          color: Colors.white70,
-                                          fontSize: 12,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                )
-                              else
-                                const SizedBox(
-                                  width: 16,
-                                  height: 16,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: Colors.white,
-                                  ),
-                                ),
-
-                              // ------------------------------------------
-                              // STATUS
-                              // ------------------------------------------
-                              if (message.outgoing) ...[
-                                const SizedBox(height: 2),
-                                Icon(
-                                  message.status == MessageStatus.read
-                                      ? Icons.done_all
-                                      : message.status ==
-                                            MessageStatus.delivered
-                                      ? Icons.done_all
-                                      : Icons.done,
-                                  size: 14,
-                                  color: message.status == MessageStatus.read
-                                      ? Colors.lightBlueAccent
-                                      : Colors.white70,
-                                ),
-                              ],
-                            ],
-                          ),
+                    : _visibleMessages.isEmpty
+                    ? Center(
+                        child: Text(
+                          _messages.isEmpty
+                              ? l10n.noMessagesYet
+                              : l10n.noMessagesMatchSearch,
                         ),
-                      );
-                    },
-                  ),
+                      )
+                    : ListView.builder(
+                        controller: _scrollController,
+                        reverse: true,
+                        padding: const EdgeInsets.all(12),
+                        itemCount: _visibleMessages.length,
+                        itemBuilder: (context, index) {
+                          final message = _visibleMessages[index];
+
+                          return _buildMessageBubble(message, l10n);
+                        },
+                      ),
                 if (_showScrollToBottom)
                   Positioned(
                     right: 12,
@@ -2715,34 +3899,7 @@ class _ChatPageState extends State<ChatPage> {
           // ====================================================
           // INPUT
           // ====================================================
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _messageController,
-                      textCapitalization: TextCapitalization.sentences,
-                      decoration: InputDecoration(
-                        hintText: l10n.typeMessage,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(24),
-                        ),
-                      ),
-                      onSubmitted: (_) => _sendMessage(),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  IconButton(
-                    icon: const Icon(Icons.send),
-                    onPressed: _sendMessage,
-                  ),
-                ],
-              ),
-            ),
-          ),
+          _buildInputBar(l10n),
         ],
       ),
     );

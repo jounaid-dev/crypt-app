@@ -9,21 +9,31 @@ enum MessageStatus {
 enum MessageType {
   text,
   image,
+  voice,
   file,
 }
 
 class Message {
   final String id;
   final String conversationId;
-  final String sender; 
-  final String receiver; 
+  final String sender;
+  final String receiver;
   final String encryptedText;
-  final String signature;              
-  final String senderSigningPublicKey; 
+  final String signature;
+  final String senderSigningPublicKey;
   final DateTime timestamp;
   final bool outgoing;
   final MessageType type;
   final MessageStatus status;
+
+  /// Message id this message is replying to, if any.
+  final String? replyToId;
+
+  /// Reactions keyed by username, value is the emoji.
+  final Map<String, String> reactions;
+
+  /// When this message should disappear, if a disappearing timer was active.
+  final DateTime? expiresAt;
 
   const Message({
     required this.id,
@@ -37,6 +47,9 @@ class Message {
     required this.outgoing,
     required this.type,
     required this.status,
+    this.replyToId,
+    this.reactions = const <String, String>{},
+    this.expiresAt,
   });
 
   Map<String, dynamic> toJson() {
@@ -52,10 +65,25 @@ class Message {
       "outgoing": outgoing,
       "type": type.name,
       "status": status.name,
+      "replyToId": replyToId,
+      "reactions": reactions,
+      "expiresAt": expiresAt?.toIso8601String(),
     };
   }
 
   factory Message.fromJson(Map<String, dynamic> json) {
+    final rawReactions = json["reactions"];
+
+    final Map<String, String> decodedReactions = <String, String>{};
+
+    if (rawReactions is Map) {
+      rawReactions.forEach((key, value) {
+        if (key != null && value != null) {
+          decodedReactions[key.toString()] = value.toString();
+        }
+      });
+    }
+
     return Message(
       id: json["id"] ?? "",
       conversationId: json["conversationId"] ?? "",
@@ -74,6 +102,14 @@ class Message {
         (e) => e.name == json["status"],
         orElse: () => MessageStatus.sent,
       ),
+      replyToId: json["replyToId"] is String &&
+              (json["replyToId"] as String).isNotEmpty
+          ? json["replyToId"] as String
+          : null,
+      reactions: decodedReactions,
+      expiresAt: json["expiresAt"] is String
+          ? DateTime.tryParse(json["expiresAt"] as String)
+          : null,
     );
   }
 
@@ -89,6 +125,11 @@ class Message {
     bool? outgoing,
     MessageType? type,
     MessageStatus? status,
+    String? replyToId,
+    bool clearReplyTo = false,
+    Map<String, String>? reactions,
+    DateTime? expiresAt,
+    bool clearExpiresAt = false,
   }) {
     return Message(
       id: id ?? this.id,
@@ -97,11 +138,15 @@ class Message {
       receiver: receiver ?? this.receiver,
       encryptedText: encryptedText ?? this.encryptedText,
       signature: signature ?? this.signature,
-      senderSigningPublicKey: senderSigningPublicKey ?? this.senderSigningPublicKey,
+      senderSigningPublicKey:
+          senderSigningPublicKey ?? this.senderSigningPublicKey,
       timestamp: timestamp ?? this.timestamp,
       outgoing: outgoing ?? this.outgoing,
       type: type ?? this.type,
       status: status ?? this.status,
+      replyToId: clearReplyTo ? null : (replyToId ?? this.replyToId),
+      reactions: reactions ?? this.reactions,
+      expiresAt: clearExpiresAt ? null : (expiresAt ?? this.expiresAt),
     );
   }
 }
