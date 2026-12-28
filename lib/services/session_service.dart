@@ -107,20 +107,4 @@ class SessionService {
     } catch (_) {}
   }
 
-  /// True when the remembered password is too old and must be typed again.
-  Future<bool> needsReverify() async {
-    try {
-      final lastStr = await _storage.read(key: _lastUnlockKey);
-
-      if (lastStr == null) return true;
-
-      final last = DateTime.tryParse(lastStr);
-
-      if (last == null) return true;
-
-      return DateTime.now().difference(last) >= _reverifyAfter;
-    } catch (_) {
-      return true;
-    }
-  }
 }
