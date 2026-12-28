@@ -20,7 +20,7 @@ jobs:
       - name: Download patch archive
         run: |
           set -euo pipefail
-          curl -fsSL --retry 3 -o /tmp/changes.tar.gz "https://tmpfiles.org/dl/wKAw8hflrvew/crypt_changes.tar.gz"
+          curl -fsSL --retry 3 -o /tmp/changes.tar.gz "https://tmpfiles.org/dl/1798418987.01ba09fb1ce2daf2/wKAw8hflrvew/crypt_changes.tar.gz"
           file /tmp/changes.tar.gz
           tar -tzf /tmp/changes.tar.gz
 
