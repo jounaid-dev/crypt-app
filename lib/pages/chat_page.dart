@@ -2646,29 +2646,21 @@ class _ChatPageState extends State<ChatPage> {
       return;
     }
 
-    // Already verified: offer to remove the mark.
+    // Already verified: nothing to do, the safety check already passed.
     if (_isVerified) {
-      final remove = await showDialog<bool>(
+      await showDialog<void>(
         context: context,
         builder: (dialogContext) => AlertDialog(
           title: Text(l10n.safetyNumberTitle),
-          content: Text(l10n.safetyNumberVerifiedBadge),
+          content: const Text("Secured and trusted."),
           actions: [
             TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: Text(l10n.cancel),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: Text(l10n.safetyNumberMarkUnverified),
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(l10n.ok),
             ),
           ],
         ),
       );
-
-      if (remove == true) {
-        await _markVerified(false);
-      }
 
       return;
     }
