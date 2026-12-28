@@ -966,5 +966,12 @@
   "signalingServerInvalidUrl": "Enter a valid WebSocket address that starts with ws:// or wss://.",
   "resetToDefault": "Reset to default",
   "saveSettings": "Save",
+  "safetyNumberTitle": "Safety number",
+  "safetyNumberExplanation": "Compare this number with the other person in person or over a trusted channel. If it matches, nobody is in the middle of your chat. If it does not match, do not trust this chat.",
+  "safetyNumberVerifiedBadge": "Verified contact",
+  "safetyNumberUnverifiedBadge": "Not verified",
+  "safetyNumberMarkVerified": "Mark as verified",
+  "safetyNumberMarkUnverified": "Remove verification",
+  "safetyNumberUnavailable": "Could not build the safety number.",
   "callSettingsSaved": "Call settings saved."
 }

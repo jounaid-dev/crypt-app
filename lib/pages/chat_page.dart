@@ -25,6 +25,7 @@ import '../services/key_exchange_service.dart';
 import '../services/signature_service.dart';
 import '../services/conversation_service.dart';
 import '../services/call_service.dart';
+import '../services/safety_number_service.dart';
 import 'call_page.dart';
 import '../main.dart';
 
@@ -73,6 +74,13 @@ class _ChatPageState extends State<ChatPage> {
   StreamSubscription<void>? _audioCompleteSubscription;
 
   String? _playingMessageId;
+
+  /// Plain-text copy of the voice note currently being played. It is deleted
+  /// as soon as playback ends, another note starts, or the chat closes.
+  String? _playbackTempPath;
+
+  /// Whether the user confirmed the contact's safety number.
+  late bool _isVerified;
 
   bool _isRecording = false;
   DateTime? _recordStartedAt;
@@ -138,6 +146,11 @@ class _ChatPageState extends State<ChatPage> {
 
   SecretKey? _cachedSharedKey;
   Future<SecretKey>? _sharedKeyDerivation;
+
+  /// Key derived the old way (raw X25519 output), kept only to decrypt
+  /// messages written before the HKDF step was added.
+  SecretKey? _cachedLegacySharedKey;
+  Future<SecretKey>? _legacyKeyDerivation;
 
   // ============================================================
   // MESSAGE STATE
@@ -258,9 +271,13 @@ class _ChatPageState extends State<ChatPage> {
 
     _disappearingSeconds = widget.conversation.disappearingSeconds;
 
+    _isVerified = widget.conversation.verified;
+
     _scrollController.addListener(_handleScroll);
 
     _audioCompleteSubscription = _audioPlayer.onPlayerComplete.listen((_) {
+      unawaited(_deletePlaybackTempFile());
+
       if (mounted && !_disposed) {
         setState(() {
           _playingMessageId = null;
@@ -725,11 +742,24 @@ class _ChatPageState extends State<ChatPage> {
   // DECRYPT ONE MESSAGE
   // ============================================================
 
-  Future<String?> _decryptWithKey(Message message, SecretKey sharedKey) async {
+    Future<String?> _decryptWithKey(Message message, SecretKey sharedKey) async {
     try {
       return await _encryptionService.decryptMessage(
         encryptedMessage: message.encryptedText,
         key: sharedKey,
+      );
+    } catch (_) {
+      // Not the current key. The message may have been written by an older
+      // build that used the raw X25519 secret as the AES key, so try that key
+      // before treating the message as unreadable.
+    }
+
+    try {
+      final legacyKey = await _getOrDeriveLegacySharedKey();
+
+      return await _encryptionService.decryptMessage(
+        encryptedMessage: message.encryptedText,
+        key: legacyKey,
       );
     } catch (e) {
       debugPrint(
@@ -775,6 +805,40 @@ class _ChatPageState extends State<ChatPage> {
     } finally {
       if (identical(_sharedKeyDerivation, derivation)) {
         _sharedKeyDerivation = null;
+      }
+    }
+  }
+
+  Future<SecretKey> _getOrDeriveLegacySharedKey() async {
+    if (_cachedLegacySharedKey != null) {
+      return _cachedLegacySharedKey!;
+    }
+
+    final derivationInProgress = _legacyKeyDerivation;
+    if (derivationInProgress != null) {
+      return derivationInProgress;
+    }
+
+    final password = SessionService.instance.password;
+
+    if (password == null) {
+      throw Exception("Identity locked.");
+    }
+
+    final derivation = _keyExchangeService.deriveLegacySharedKey(
+      password: password,
+      peerPublicKey: widget.conversation.publicEncryptionKey,
+    );
+
+    _legacyKeyDerivation = derivation;
+
+    try {
+      final sharedKey = await derivation;
+      _cachedLegacySharedKey = sharedKey;
+      return sharedKey;
+    } finally {
+      if (identical(_legacyKeyDerivation, derivation)) {
+        _legacyKeyDerivation = null;
       }
     }
   }
@@ -1627,7 +1691,7 @@ class _ChatPageState extends State<ChatPage> {
       // --------------------------------------------------------
 
       if (type == "gossip_blacklist") {
-        await _handleIncomingGossip(payload["blacklist"]);
+        await _handleIncomingGossip(payload);
         return;
       }
 
@@ -2419,11 +2483,47 @@ class _ChatPageState extends State<ChatPage> {
     }
   }
 
+  Future<void> _deletePlaybackTempFile() async {
+    final path = _playbackTempPath;
+    _playbackTempPath = null;
+
+    if (path == null || path.isEmpty) return;
+
+    try {
+      final file = File(path);
+      if (await file.exists()) await file.delete();
+    } catch (_) {}
+  }
+
+  /// Removes plain-text voice copies this chat may have left in the temporary
+  /// folder, for example if the app was closed during playback.
+  Future<void> _cleanupLeftoverTempMedia() async {
+    await _deletePlaybackTempFile();
+
+    try {
+      final dir = await getTemporaryDirectory();
+
+      await for (final entity in dir.list()) {
+        if (entity is! File) continue;
+
+        final name = entity.uri.pathSegments.last;
+
+        if (name.startsWith('crypt_play_') ||
+            name.startsWith('crypt_voice_')) {
+          try {
+            await entity.delete();
+          } catch (_) {}
+        }
+      }
+    } catch (_) {}
+  }
+
   Future<void> _toggleVoicePlayback(Message message) async {
     final l10n = AppLocalizations.of(context)!;
 
     if (_playingMessageId == message.id) {
       await _audioPlayer.stop();
+      await _deletePlaybackTempFile();
 
       if (mounted) {
         setState(() {
@@ -2438,13 +2538,17 @@ class _ChatPageState extends State<ChatPage> {
     if (bytes == null || bytes.isEmpty) return;
 
     try {
+      await _audioPlayer.stop();
+      await _deletePlaybackTempFile();
+
       final dir = await getTemporaryDirectory();
 
       final file = File('${dir.path}/crypt_play_${message.id}.m4a');
 
       await file.writeAsBytes(bytes, flush: true);
 
-      await _audioPlayer.stop();
+      _playbackTempPath = file.path;
+
       await _audioPlayer.setSourceDeviceFile(file.path);
       await _audioPlayer.resume();
 
@@ -2454,6 +2558,9 @@ class _ChatPageState extends State<ChatPage> {
         });
       }
     } catch (e) {
+      await _audioPlayer.stop().catchError((_) {});
+      await _deletePlaybackTempFile();
+
       debugPrint("[Voice] Playback failed: $e");
 
       if (!mounted) return;
@@ -2461,6 +2568,114 @@ class _ChatPageState extends State<ChatPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.voicePlaybackFailed)),
       );
+    }
+  }
+
+  // ============================================================
+  // SAFETY NUMBER / CONTACT VERIFICATION
+  //
+  // The signaling server is not trusted, so a person in the middle could try
+  // to hand each side different public keys. Comparing the safety number in
+  // person confirms both phones hold the same keys. Marking the contact as
+  // verified is only a local note after that comparison.
+  // ============================================================
+
+  Future<void> _showSafetyNumberDialog() async {
+    final l10n = AppLocalizations.of(context)!;
+
+    final myUsername = _currentUsername ?? await _accountService.getUsername() ?? "";
+    final mySigningKey = await _accountService.getPublicSigningKey() ?? "";
+    final myEncryptionKey = await _accountService.getPublicEncryptionKey() ?? "";
+
+    if (!mounted) return;
+
+    if (myUsername.isEmpty ||
+        mySigningKey.isEmpty ||
+        myEncryptionKey.isEmpty ||
+        widget.conversation.publicSigningKey.isEmpty ||
+        widget.conversation.publicEncryptionKey.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.safetyNumberUnavailable)),
+      );
+      return;
+    }
+
+    final safetyNumber = SafetyNumberService.generate(
+      myUsername: myUsername,
+      mySigningKey: mySigningKey,
+      myEncryptionKey: myEncryptionKey,
+      peerUsername: widget.conversation.username,
+      peerSigningKey: widget.conversation.publicSigningKey,
+      peerEncryptionKey: widget.conversation.publicEncryptionKey,
+    );
+
+    final action = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.safetyNumberTitle),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.safetyNumberExplanation),
+              const SizedBox(height: 16),
+              Center(
+                child: SelectableText(
+                  safetyNumber,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontFamily: 'monospace',
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    height: 1.5,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Center(
+                child: Text(
+                  _isVerified
+                      ? l10n.safetyNumberVerifiedBadge
+                      : l10n.safetyNumberUnverifiedBadge,
+                  style: TextStyle(
+                    color: _isVerified ? Colors.green : Colors.orange,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop('toggle'),
+            child: Text(
+              _isVerified
+                  ? l10n.safetyNumberMarkUnverified
+                  : l10n.safetyNumberMarkVerified,
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (action == 'toggle') {
+      final nextValue = !_isVerified;
+
+      await _conversationService.updateConversation(
+        widget.conversation.copyWith(verified: nextValue),
+      );
+
+      if (mounted && !_disposed) {
+        setState(() {
+          _isVerified = nextValue;
+        });
+      }
     }
   }
 
@@ -2560,6 +2775,76 @@ class _ChatPageState extends State<ChatPage> {
     }
   }
 
+  // ============================================================
+  // SIGNED CONTROL MESSAGES
+  //
+  // Reactions, deletes and blacklist sync travel over the same data channel
+  // as chat messages. Each one is signed with the sender's Ed25519 key and
+  // carries a timestamp, so the peer can reject a forged or old copy.
+  // ============================================================
+
+  static const int _maxControlAgeMs = 5 * 60 * 1000;
+  static const int _maxControlFutureMs = 60 * 1000;
+
+  Future<Map<String, dynamic>> _signControlPayload(
+    Map<String, dynamic> fields,
+  ) async {
+    final password = SessionService.instance.password;
+
+    if (password == null) {
+      throw Exception("Identity locked.");
+    }
+
+    final signingKeyPair = await _accountService.getSigningKeyPair(password);
+
+    final publicKey = await signingKeyPair.extractPublicKey();
+
+    final signature = await _signatureService.signMessage(
+      privateKey: signingKeyPair,
+      payloadData: fields,
+    );
+
+    return <String, dynamic>{
+      ...fields,
+      "senderSigningPublicKey": base64Encode(publicKey.bytes),
+      "signature": signature,
+    };
+  }
+
+  bool _isControlTimestampFresh(Object? rawTimestamp) {
+    if (rawTimestamp is! int) return false;
+
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final age = now - rawTimestamp;
+
+    return age >= -_maxControlFutureMs && age <= _maxControlAgeMs;
+  }
+
+  Future<bool> _verifyControlPayload({
+    required Map<String, dynamic> payload,
+    required Map<String, dynamic> fields,
+  }) async {
+    final publicKey = payload["senderSigningPublicKey"]?.toString() ?? "";
+    final signature = payload["signature"]?.toString() ?? "";
+
+    if (publicKey.isEmpty || signature.isEmpty) return false;
+
+    if (publicKey != widget.conversation.publicSigningKey) return false;
+
+    try {
+      return await _signatureService.verifyMessage(
+        base64Signature: signature,
+        payloadData: fields,
+        senderPublicKey: SimplePublicKey(
+          base64Decode(publicKey),
+          type: KeyPairType.ed25519,
+        ),
+      );
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<void> _applyReaction(Message message, String emoji) async {
     final me = _currentUsername;
 
@@ -2585,12 +2870,15 @@ class _ChatPageState extends State<ChatPage> {
         });
       }
 
-      await _sendPayload({
+      final signed = await _signControlPayload(<String, dynamic>{
         "type": "reaction",
         "id": message.id,
         "emoji": reactions[me] ?? "",
         "sender": me,
-      }, showConnectionError: false);
+        "timestamp": DateTime.now().millisecondsSinceEpoch,
+      });
+
+      await _sendPayload(signed, showConnectionError: false);
     } catch (e) {
       debugPrint("[Reaction] Failed: $e");
     }
@@ -2600,9 +2888,31 @@ class _ChatPageState extends State<ChatPage> {
     final id = payload["id"]?.toString();
     final emoji = payload["emoji"]?.toString() ?? "";
     final sender = payload["sender"]?.toString();
+    final timestamp = payload["timestamp"];
 
     if (id == null || id.isEmpty) return;
     if (sender != widget.conversation.username) return;
+
+    if (!_isControlTimestampFresh(timestamp)) {
+      debugPrint("[Security] Rejected stale reaction.");
+      return;
+    }
+
+    final verified = await _verifyControlPayload(
+      payload: payload,
+      fields: <String, dynamic>{
+        "type": "reaction",
+        "id": id,
+        "emoji": emoji,
+        "sender": sender,
+        "timestamp": timestamp,
+      },
+    );
+
+    if (!verified) {
+      debugPrint("[Security] Rejected unsigned reaction.");
+      return;
+    }
 
     try {
       final all = await _messageService.getMessages(widget.conversation.id);
@@ -2649,11 +2959,18 @@ class _ChatPageState extends State<ChatPage> {
         });
       }
 
-      await _sendPayload({
-        "type": "delete_message",
-        "id": message.id,
-        "sender": _currentUsername ?? "",
-      }, showConnectionError: false);
+      final me = _currentUsername ?? "";
+
+      if (me.isNotEmpty) {
+        final signed = await _signControlPayload(<String, dynamic>{
+          "type": "delete_message",
+          "id": message.id,
+          "sender": me,
+          "timestamp": DateTime.now().millisecondsSinceEpoch,
+        });
+
+        await _sendPayload(signed, showConnectionError: false);
+      }
     } catch (e) {
       debugPrint("[Delete] Failed: $e");
     }
@@ -2662,9 +2979,30 @@ class _ChatPageState extends State<ChatPage> {
   Future<void> _handleIncomingDelete(Map<String, dynamic> payload) async {
     final id = payload["id"]?.toString();
     final sender = payload["sender"]?.toString();
+    final timestamp = payload["timestamp"];
 
     if (id == null || id.isEmpty) return;
     if (sender != widget.conversation.username) return;
+
+    if (!_isControlTimestampFresh(timestamp)) {
+      debugPrint("[Security] Rejected stale delete request.");
+      return;
+    }
+
+    final verified = await _verifyControlPayload(
+      payload: payload,
+      fields: <String, dynamic>{
+        "type": "delete_message",
+        "id": id,
+        "sender": sender,
+        "timestamp": timestamp,
+      },
+    );
+
+    if (!verified) {
+      debugPrint("[Security] Rejected unsigned delete request.");
+      return;
+    }
 
     try {
       final all = await _messageService.getMessages(widget.conversation.id);
@@ -2990,21 +3328,58 @@ class _ChatPageState extends State<ChatPage> {
 
   Future<void> _syncGossipBlacklist() async {
     try {
+      final me = _currentUsername;
+
+      if (me == null || me.isEmpty) return;
+
       final blacklist = await _messageService.getBlacklist();
 
       if (blacklist.isEmpty) return;
 
-      await _sendPayload({
+      final signed = await _signControlPayload(<String, dynamic>{
         "type": "gossip_blacklist",
         "blacklist": blacklist,
-      }, showConnectionError: false);
+        "sender": me,
+        "timestamp": DateTime.now().millisecondsSinceEpoch,
+      });
+
+      await _sendPayload(signed, showConnectionError: false);
     } catch (e) {
       debugPrint("[Gossip] Sync failed: $e");
     }
   }
 
-  Future<void> _handleIncomingGossip(dynamic incomingData) async {
+  Future<void> _handleIncomingGossip(Map<String, dynamic> payload) async {
+    final incomingData = payload["blacklist"];
+    final sender = payload["sender"]?.toString();
+    final timestamp = payload["timestamp"];
+
     if (incomingData is! List) {
+      return;
+    }
+
+    if (sender != widget.conversation.username) {
+      debugPrint("[Security] Rejected gossip from unexpected sender.");
+      return;
+    }
+
+    if (!_isControlTimestampFresh(timestamp)) {
+      debugPrint("[Security] Rejected stale gossip.");
+      return;
+    }
+
+    final verified = await _verifyControlPayload(
+      payload: payload,
+      fields: <String, dynamic>{
+        "type": "gossip_blacklist",
+        "blacklist": incomingData,
+        "sender": sender,
+        "timestamp": timestamp,
+      },
+    );
+
+    if (!verified) {
+      debugPrint("[Security] Rejected unsigned gossip.");
       return;
     }
 
@@ -3168,6 +3543,8 @@ class _ChatPageState extends State<ChatPage> {
     unawaited(_audioPlayer.dispose());
     unawaited(_recorder.dispose());
 
+    unawaited(_cleanupLeftoverTempMedia());
+
     _searchController.dispose();
 
     _isPendingRetryRunning = false;
@@ -3196,6 +3573,8 @@ class _ChatPageState extends State<ChatPage> {
 
     _cachedSharedKey = null;
     _sharedKeyDerivation = null;
+    _cachedLegacySharedKey = null;
+    _legacyKeyDerivation = null;
 
     _scrollController.dispose();
 
@@ -3831,6 +4210,17 @@ class _ChatPageState extends State<ChatPage> {
                 ],
               ),
         actions: [
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            tooltip: l10n.safetyNumberTitle,
+            icon: Icon(
+              _isVerified
+                  ? Icons.verified_user
+                  : Icons.verified_user_outlined,
+              color: _isVerified ? Colors.green : null,
+            ),
+            onPressed: _showSafetyNumberDialog,
+          ),
           IconButton(
             visualDensity: VisualDensity.compact,
             tooltip: l10n.searchMessagesHint,

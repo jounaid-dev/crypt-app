@@ -139,7 +139,7 @@ class _ContactsPageState extends State<ContactsPage> {
             lastMessageAt: DateTime.now(),
             lastMessage: "",
             unreadCount: 0,
-            verified: true,
+            verified: false,
           ),
         );
       }
@@ -242,7 +242,7 @@ class _ContactsPageState extends State<ContactsPage> {
         lastMessageAt: DateTime.now(),
         lastMessage: "",
         unreadCount: 0,
-        verified: true,
+        verified: false,
       );
 
       await conversationService.addConversation(

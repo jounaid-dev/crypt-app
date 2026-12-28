@@ -176,6 +176,13 @@ class _ScanQrPageState extends State<ScanQrPage> {
               .findConversationByPublicKey(peerEncryptionKey);
 
       if (existingConversation != null) {
+        // The QR code is the trust anchor. A new code with the same username
+        // but different keys must not silently replace the stored contact.
+        if (existingConversation.publicSigningKey.isNotEmpty &&
+            existingConversation.publicSigningKey != peerSigningKey) {
+          throw Exception("Contact signing key changed.");
+        }
+
         final updatedConversation = Conversation(
           id: conversationId,
           username: peerUsername,

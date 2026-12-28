@@ -1,11 +1,17 @@
 import 'dart:async';
+import 'dart:convert';
 
+import 'package:cryptography/cryptography.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:uuid/uuid.dart';
 
 import 'account_service.dart';
+import 'contact_service.dart';
+import 'conversation_service.dart';
+import 'session_service.dart';
 import 'signaling_service.dart';
+import 'signature_service.dart';
 import 'webrtc_service.dart';
 
 enum CallPhase { idle, incoming, outgoing, connecting, connected }
@@ -27,6 +33,9 @@ class CallService extends ChangeNotifier {
   final SignalingService _signaling = SignalingService.instance;
   final AccountService _accountService = AccountService();
   final Uuid _uuid = const Uuid();
+  final SignatureService _signatureService = SignatureService();
+  final ContactService _contactService = ContactService();
+  final ConversationService _conversationService = ConversationService();
 
   CallPhase phase = CallPhase.idle;
   String? peerUsername;
@@ -113,11 +122,14 @@ class CallService extends ChangeNotifier {
     try {
       await ensureListening();
 
+      final me = await _accountService.getUsername();
+
+      if (me == null || me.trim().isEmpty) {
+        throw StateError('Current username is unavailable.');
+      }
+
       if (!_signaling.isConnected) {
-        final me = await _accountService.getUsername();
-        if (me != null && me.isNotEmpty) {
-          await _signaling.connect(me);
-        }
+        await _signaling.connect(me);
       }
 
       await _initRenderers();
@@ -128,11 +140,33 @@ class CallService extends ChangeNotifier {
 
       await _peerConnection!.setLocalDescription(offer);
 
+      // Sign the offer (SDP) with this account's Ed25519 key. The SDP carries
+      // the DTLS fingerprint of the call, so the receiver can check that the
+      // media comes from the contact it trusts and not from someone in the
+      // middle who changed the fingerprint in transit.
+      final signature = await _signCallFields(
+        _callSignFields(
+          action: 'invite',
+          callId: callId!,
+          sender: me,
+          receiver: username,
+          sdp: offer.sdp ?? '',
+          sdpType: offer.type ?? 'offer',
+          video: video,
+        ),
+      );
+
+      if (signature == null) {
+        throw StateError('Call signing is not available.');
+      }
+
       _signaling.sendCallOffer(
         target: username,
         offer: offer,
         callId: callId!,
         video: video,
+        signature: signature.signature,
+        senderSigningPublicKey: signature.publicKey,
       );
 
       _startRingTimer('cancel');
@@ -142,6 +176,126 @@ class CallService extends ChangeNotifier {
     } catch (e) {
       errorMessage = _friendlyError(e);
       await _cleanup(stopRemoteControl: true);
+    }
+  }
+
+  // ============================================================
+  // CALL IDENTITY BINDING
+  //
+  // Call setup shares the signaling server with chat setup, and that server
+  // is not trusted. The invite and the answer therefore carry an Ed25519
+  // signature from the caller over the call id and the SDP (which contains
+  // the DTLS fingerprint). Incoming calls are only accepted from a contact
+  // with a known signing key, and the signature must verify against that key.
+  // ============================================================
+
+  Map<String, dynamic> _callSignFields({
+    required String action,
+    required String callId,
+    required String sender,
+    required String receiver,
+    required String sdp,
+    required String sdpType,
+    bool? video,
+  }) {
+    return <String, dynamic>{
+      'kind': 'call',
+      'action': action,
+      'callId': callId,
+      'sender': sender,
+      'receiver': receiver,
+      'sdp': sdp,
+      'type': sdpType,
+      'video': ?video,
+    };
+  }
+
+  Future<({String signature, String publicKey})?> _signCallFields(
+    Map<String, dynamic> fields,
+  ) async {
+    final password = SessionService.instance.password;
+
+    if (password == null) return null;
+
+    try {
+      final keyPair = await _accountService.getSigningKeyPair(password);
+      final publicKey = await keyPair.extractPublicKey();
+      final signature = await _signatureService.signMessage(
+        privateKey: keyPair,
+        payloadData: fields,
+      );
+
+      return (
+        signature: signature,
+        publicKey: base64Encode(publicKey.bytes),
+      );
+    } catch (e) {
+      debugPrint('[Call] Could not sign call payload: $e');
+      return null;
+    }
+  }
+
+  /// The signing key this device already trusts for [username], taken from
+  /// the contact list or the conversation list. Null means unknown person.
+  Future<String?> _trustedSigningKeyFor(String username) async {
+    final clean = username.trim().toLowerCase();
+
+    try {
+      final contacts = await _contactService.getContacts();
+
+      for (final contact in contacts) {
+        if (contact.username.trim().toLowerCase() == clean &&
+            contact.publicSigningKey.isNotEmpty) {
+          return contact.publicSigningKey;
+        }
+      }
+    } catch (_) {}
+
+    try {
+      final conversations = await _conversationService.getConversations();
+
+      for (final conversation in conversations) {
+        if (conversation.username.trim().toLowerCase() == clean &&
+            conversation.publicSigningKey.isNotEmpty) {
+          return conversation.publicSigningKey;
+        }
+      }
+    } catch (_) {}
+
+    return null;
+  }
+
+  Future<bool> _verifyCallFields({
+    required Map<String, dynamic> payload,
+    required Map<String, dynamic> fields,
+    required String sender,
+  }) async {
+    final trustedKey = await _trustedSigningKeyFor(sender);
+
+    if (trustedKey == null) {
+      debugPrint('[Call] Rejected call signal from unknown user: $sender');
+      return false;
+    }
+
+    final publicKey = payload['senderSigningPublicKey']?.toString() ?? '';
+    final signature = payload['signature']?.toString() ?? '';
+
+    if (publicKey.isEmpty || signature.isEmpty || publicKey != trustedKey) {
+      debugPrint('[Call] Rejected call signal with wrong or missing key.');
+      return false;
+    }
+
+    try {
+      return await _signatureService.verifyMessage(
+        base64Signature: signature,
+        payloadData: fields,
+        senderPublicKey: SimplePublicKey(
+          base64Decode(publicKey),
+          type: KeyPairType.ed25519,
+        ),
+      );
+    } catch (_) {
+      return false;
     }
   }
 
@@ -176,10 +330,33 @@ class CallService extends ChangeNotifier {
 
       await _peerConnection!.setLocalDescription(answer);
 
+      final me = await _accountService.getUsername();
+
+      if (me == null || me.trim().isEmpty) {
+        throw StateError('Current username is unavailable.');
+      }
+
+      final signature = await _signCallFields(
+        _callSignFields(
+          action: 'answer',
+          callId: callId!,
+          sender: me,
+          receiver: peerUsername!,
+          sdp: answer.sdp ?? '',
+          sdpType: answer.type ?? 'answer',
+        ),
+      );
+
+      if (signature == null) {
+        throw StateError('Call signing is not available.');
+      }
+
       _signaling.sendCallAnswer(
         target: peerUsername!,
         answer: answer,
         callId: callId!,
+        signature: signature.signature,
+        senderSigningPublicKey: signature.publicKey,
       );
     } catch (e) {
       errorMessage = _friendlyError(e);
@@ -397,6 +574,29 @@ class CallService extends ChangeNotifier {
 
           if (sdp.isEmpty) return;
 
+          final myUsername = await _accountService.getUsername();
+
+          if (myUsername == null || myUsername.trim().isEmpty) return;
+
+          final verified = await _verifyCallFields(
+            payload: payload,
+            fields: _callSignFields(
+              action: 'invite',
+              callId: incomingCallId,
+              sender: sender,
+              receiver: myUsername,
+              sdp: sdp,
+              sdpType: offerType,
+              video: payload['video'] == true,
+            ),
+            sender: sender,
+          );
+
+          if (!verified) {
+            debugPrint('[Call] Ignored unverified call invite from $sender');
+            return;
+          }
+
           peerUsername = sender;
           callId = incomingCallId;
           isVideo = payload['video'] == true;
@@ -416,6 +616,11 @@ class CallService extends ChangeNotifier {
         }
 
         if (action == 'end' || action == 'cancel' || action == 'reject') {
+          if (sender != peerUsername) {
+            debugPrint('[Call] Ignored call control from unexpected sender.');
+            return;
+          }
+
           if (incomingCallId == callId) {
             await _remoteEnded(action);
           }
@@ -428,6 +633,33 @@ class CallService extends ChangeNotifier {
         final answerType = payload['type']?.toString() ?? 'answer';
 
         if (sdp.isEmpty || _peerConnection == null) return;
+
+        if (sender != peerUsername || incomingCallId != callId) {
+          debugPrint('[Call] Ignored answer from unexpected sender.');
+          return;
+        }
+
+        final myUsername = await _accountService.getUsername();
+
+        if (myUsername == null || myUsername.trim().isEmpty) return;
+
+        final verifiedAnswer = await _verifyCallFields(
+          payload: payload,
+          fields: _callSignFields(
+            action: 'answer',
+            callId: incomingCallId,
+            sender: sender,
+            receiver: myUsername,
+            sdp: sdp,
+            sdpType: answerType,
+          ),
+          sender: sender,
+        );
+
+        if (!verifiedAnswer) {
+          debugPrint('[Call] Ignored unverified call answer from $sender');
+          return;
+        }
 
         await _peerConnection!.setRemoteDescription(
           RTCSessionDescription(sdp, answerType),
@@ -451,6 +683,11 @@ class CallService extends ChangeNotifier {
         final candidate = payload['candidate']?.toString();
 
         if (candidate == null || candidate.isEmpty) return;
+
+        if (sender != peerUsername || incomingCallId != callId) {
+          debugPrint('[Call] Ignored candidate from unexpected sender.');
+          return;
+        }
 
         final ice = RTCIceCandidate(
           candidate,
@@ -573,6 +810,10 @@ class CallService extends ChangeNotifier {
         text.contains('notallowed') ||
         text.contains('denied')) {
       return 'Microphone or camera permission was refused.';
+    }
+
+    if (text.contains('signing')) {
+      return 'Could not verify your identity to start the call.';
     }
 
     return 'Could not start the call.';

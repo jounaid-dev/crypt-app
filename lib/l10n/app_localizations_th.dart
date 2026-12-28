@@ -1105,4 +1105,206 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get chatLockBiometricFailed =>
       'แชทนี้ถูกล็อคด้วยลายนิ้วมือหรือการปลดล็อคด้วยใบหน้า และการตรวจสอบนั้นไม่ผ่าน ปิดการล็อกในการตั้งค่า หากคุณจำเป็นต้องเข้าโดยไม่ใช้มัน';
+
+  @override
+  String get addContactByUsernameHint => 'Enter username';
+
+  @override
+  String get contactNotFound => 'User not found.';
+
+  @override
+  String get photoMessage => 'Photo';
+
+  @override
+  String get fileMessage => 'File';
+
+  @override
+  String get camera => 'Camera';
+
+  @override
+  String get voiceMessage => 'Voice message';
+
+  @override
+  String get recording => 'Recording...';
+
+  @override
+  String get stopRecording => 'Stop and send';
+
+  @override
+  String get photoSendFailed => 'Could not send the photo.';
+
+  @override
+  String get micPermissionDenied => 'Microphone permission was refused.';
+
+  @override
+  String get voiceRecordingFailed => 'Could not record the voice message.';
+
+  @override
+  String get voiceTooShort => 'Voice message is too short.';
+
+  @override
+  String get voicePlaybackFailed => 'Could not play this voice message.';
+
+  @override
+  String get reply => 'Reply';
+
+  @override
+  String get react => 'React';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get copiedToClipboard => 'Copied to clipboard.';
+
+  @override
+  String get replyingTo => 'Replying to';
+
+  @override
+  String get replyUnavailable => 'Original message unavailable';
+
+  @override
+  String get searchMessagesHint => 'Search in chat';
+
+  @override
+  String get noMessagesMatchSearch => 'No messages match your search';
+
+  @override
+  String get disappearingMessages => 'Disappearing messages';
+
+  @override
+  String get disappearingOff => 'Off';
+
+  @override
+  String get disappearing30s => '30 seconds';
+
+  @override
+  String get disappearing5m => '5 minutes';
+
+  @override
+  String get disappearing1h => '1 hour';
+
+  @override
+  String get disappearing1d => '1 day';
+
+  @override
+  String get disappearing7d => '7 days';
+
+  @override
+  String get voiceCall => 'Voice call';
+
+  @override
+  String get videoCall => 'Video call';
+
+  @override
+  String get callInProgress => 'A call is already active.';
+
+  @override
+  String get callFailed => 'Could not start the call.';
+
+  @override
+  String get callNoAnswer => 'No answer.';
+
+  @override
+  String get callDeclined => 'Call declined.';
+
+  @override
+  String get mediaTooLarge =>
+      'File is too large. Use a smaller photo or a shorter voice message.';
+
+  @override
+  String get settingsSectionNetwork => 'Calls and connection';
+
+  @override
+  String get turnServerTitle => 'Use a TURN relay';
+
+  @override
+  String get turnServerSubtitle =>
+      'Helps calls connect on mobile data and strict Wi-Fi. Off by default.';
+
+  @override
+  String get turnServerDetailsTitle => 'TURN server';
+
+  @override
+  String get turnServerNotConfigured => 'Not configured';
+
+  @override
+  String get turnServerDialogTitle => 'TURN server';
+
+  @override
+  String get turnServerExplanation =>
+      'A TURN server relays call audio and video when two phones cannot connect directly. Use your own relay. The free STUN servers stay active either way.';
+
+  @override
+  String get turnServerUrlsLabel => 'Server address';
+
+  @override
+  String get turnServerUrlsHint => 'turn:your-server.example:3478';
+
+  @override
+  String get turnServerUsernameLabel => 'Username (optional)';
+
+  @override
+  String get turnServerPasswordLabel => 'Password (optional)';
+
+  @override
+  String get turnServerInvalidUrl =>
+      'Enter a valid TURN address that starts with turn: or turns:.';
+
+  @override
+  String get signalingServerTitle => 'Signaling server';
+
+  @override
+  String get signalingServerDefaultNote => 'Default server';
+
+  @override
+  String get signalingServerDialogTitle => 'Signaling server';
+
+  @override
+  String get signalingServerExplanation =>
+      'The signaling server passes connection setup messages between phones. Change it only if you run your own server.';
+
+  @override
+  String get signalingServerUrlLabel => 'WebSocket address';
+
+  @override
+  String get signalingServerUrlHint => 'wss://your-server.example/ws';
+
+  @override
+  String get signalingServerInvalidUrl =>
+      'Enter a valid WebSocket address that starts with ws:// or wss://.';
+
+  @override
+  String get resetToDefault => 'Reset to default';
+
+  @override
+  String get saveSettings => 'Save';
+
+  @override
+  String get safetyNumberTitle => 'Safety number';
+
+  @override
+  String get safetyNumberExplanation =>
+      'Compare this number with the other person in person or over a trusted channel. If it matches, nobody is in the middle of your chat. If it does not match, do not trust this chat.';
+
+  @override
+  String get safetyNumberVerifiedBadge => 'Verified contact';
+
+  @override
+  String get safetyNumberUnverifiedBadge => 'Not verified';
+
+  @override
+  String get safetyNumberMarkVerified => 'Mark as verified';
+
+  @override
+  String get safetyNumberMarkUnverified => 'Remove verification';
+
+  @override
+  String get safetyNumberUnavailable => 'Could not build the safety number.';
+
+  @override
+  String get callSettingsSaved => 'Call settings saved.';
 }

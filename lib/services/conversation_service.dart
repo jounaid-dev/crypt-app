@@ -4,14 +4,82 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/conversation.dart';
+import 'hive_storage_service.dart';
 
 class ConversationService {
   static const String _storageKey = "conversations";
 
-  Future<List<Conversation>> getConversations() async {
-    final prefs = await SharedPreferences.getInstance();
+  /// Reads the conversation list from the encrypted local store.
+  ///
+  /// The list used to live in SharedPreferences as plain text, which left
+  /// contact names and message previews readable on a device with root or a
+  /// backup copy. It now lives in the same AES-encrypted Hive box as the
+  /// messages. A list written by an older build is moved over once and the
+  /// plain-text copy is removed.
+  Future<List<String>> _readRawEntries() async {
+    // Older builds always wrote the list to SharedPreferences, so a non-empty
+    // plain-text copy there is the newest data. Move it into encrypted Hive
+    // storage and remove the plain-text copy.
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final legacy = prefs.getStringList(_storageKey) ?? [];
 
-    final data = prefs.getStringList(_storageKey) ?? [];
+      if (legacy.isNotEmpty) {
+        await _writeRawEntries(legacy);
+        await _clearPlaintextCopy();
+
+        return legacy;
+      }
+    } catch (e) {
+      debugPrint("[Conversations] Plain-text migration failed: $e");
+    }
+
+    final hiveString = HiveStorageService.getString(_storageKey);
+
+    if (hiveString != null && hiveString.isNotEmpty) {
+      try {
+        final decoded = jsonDecode(hiveString);
+
+        if (decoded is List) {
+          return decoded
+              .map((entry) => entry is String ? entry : jsonEncode(entry))
+              .toList();
+        }
+      } catch (e) {
+        debugPrint("[Conversations] Unreadable encrypted list: $e");
+      }
+    }
+
+    // The first-start migration in HiveStorageService may have copied the old
+    // SharedPreferences entry into Hive as a string list.
+    final hiveList = HiveStorageService.getStringList(_storageKey);
+
+    if (hiveList != null && hiveList.isNotEmpty) {
+      await _writeRawEntries(hiveList);
+      await _clearPlaintextCopy();
+
+      return hiveList;
+    }
+
+    return [];
+  }
+
+  Future<void> _writeRawEntries(List<String> entries) async {
+    await HiveStorageService.setString(_storageKey, jsonEncode(entries));
+  }
+
+  Future<void> _clearPlaintextCopy() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+
+      if (prefs.containsKey(_storageKey)) {
+        await prefs.remove(_storageKey);
+      }
+    } catch (_) {}
+  }
+
+  Future<List<Conversation>> getConversations() async {
+    final data = await _readRawEntries();
 
     // Decode defensively, one record at a time.
     //
@@ -61,12 +129,12 @@ class ConversationService {
   }
 
   Future<void> saveConversations(List<Conversation> conversations) async {
-    final prefs = await SharedPreferences.getInstance();
-
-    await prefs.setStringList(
-      _storageKey,
+    await _writeRawEntries(
       conversations.map((e) => jsonEncode(e.toJson())).toList(),
     );
+
+    // Remove any plain-text copy left by an older build.
+    await _clearPlaintextCopy();
   }
 
   Future<bool> addConversation(Conversation conversation) async {

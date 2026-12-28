@@ -907,6 +907,22 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       }
 
       // ========================================================
+      // PIN CHECK
+      //
+      // The signaling server is not trusted. An acceptance may not replace
+      // the signing key already stored for this contact, otherwise a person
+      // in the middle could swap in their own key.
+      // ========================================================
+
+      if (peerPublicSigningKey != null &&
+          peerPublicSigningKey.isNotEmpty &&
+          conversation.publicSigningKey.isNotEmpty &&
+          conversation.publicSigningKey != peerPublicSigningKey) {
+        debugPrint("[Security] Acceptance tried to change the signing key.");
+        return;
+      }
+
+      // ========================================================
       // UPDATE TRUSTED PEER IDENTITY
       // ========================================================
 

@@ -2092,6 +2092,396 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This chat is locked with your fingerprint or face unlock, and that check did not pass. Turn the lock off in Settings if you need to get in without it.'**
   String get chatLockBiometricFailed;
+
+  /// No description provided for @addContactByUsernameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter username'**
+  String get addContactByUsernameHint;
+
+  /// No description provided for @contactNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'User not found.'**
+  String get contactNotFound;
+
+  /// No description provided for @photoMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get photoMessage;
+
+  /// No description provided for @fileMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get fileMessage;
+
+  /// No description provided for @camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get camera;
+
+  /// No description provided for @voiceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice message'**
+  String get voiceMessage;
+
+  /// No description provided for @recording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording...'**
+  String get recording;
+
+  /// No description provided for @stopRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop and send'**
+  String get stopRecording;
+
+  /// No description provided for @photoSendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the photo.'**
+  String get photoSendFailed;
+
+  /// No description provided for @micPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone permission was refused.'**
+  String get micPermissionDenied;
+
+  /// No description provided for @voiceRecordingFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not record the voice message.'**
+  String get voiceRecordingFailed;
+
+  /// No description provided for @voiceTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice message is too short.'**
+  String get voiceTooShort;
+
+  /// No description provided for @voicePlaybackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not play this voice message.'**
+  String get voicePlaybackFailed;
+
+  /// No description provided for @reply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get reply;
+
+  /// No description provided for @react.
+  ///
+  /// In en, this message translates to:
+  /// **'React'**
+  String get react;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @copiedToClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard.'**
+  String get copiedToClipboard;
+
+  /// No description provided for @replyingTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to'**
+  String get replyingTo;
+
+  /// No description provided for @replyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Original message unavailable'**
+  String get replyUnavailable;
+
+  /// No description provided for @searchMessagesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in chat'**
+  String get searchMessagesHint;
+
+  /// No description provided for @noMessagesMatchSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages match your search'**
+  String get noMessagesMatchSearch;
+
+  /// No description provided for @disappearingMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Disappearing messages'**
+  String get disappearingMessages;
+
+  /// No description provided for @disappearingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get disappearingOff;
+
+  /// No description provided for @disappearing30s.
+  ///
+  /// In en, this message translates to:
+  /// **'30 seconds'**
+  String get disappearing30s;
+
+  /// No description provided for @disappearing5m.
+  ///
+  /// In en, this message translates to:
+  /// **'5 minutes'**
+  String get disappearing5m;
+
+  /// No description provided for @disappearing1h.
+  ///
+  /// In en, this message translates to:
+  /// **'1 hour'**
+  String get disappearing1h;
+
+  /// No description provided for @disappearing1d.
+  ///
+  /// In en, this message translates to:
+  /// **'1 day'**
+  String get disappearing1d;
+
+  /// No description provided for @disappearing7d.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get disappearing7d;
+
+  /// No description provided for @voiceCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice call'**
+  String get voiceCall;
+
+  /// No description provided for @videoCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Video call'**
+  String get videoCall;
+
+  /// No description provided for @callInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'A call is already active.'**
+  String get callInProgress;
+
+  /// No description provided for @callFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start the call.'**
+  String get callFailed;
+
+  /// No description provided for @callNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer.'**
+  String get callNoAnswer;
+
+  /// No description provided for @callDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Call declined.'**
+  String get callDeclined;
+
+  /// No description provided for @mediaTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'File is too large. Use a smaller photo or a shorter voice message.'**
+  String get mediaTooLarge;
+
+  /// No description provided for @settingsSectionNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls and connection'**
+  String get settingsSectionNetwork;
+
+  /// No description provided for @turnServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a TURN relay'**
+  String get turnServerTitle;
+
+  /// No description provided for @turnServerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps calls connect on mobile data and strict Wi-Fi. Off by default.'**
+  String get turnServerSubtitle;
+
+  /// No description provided for @turnServerDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TURN server'**
+  String get turnServerDetailsTitle;
+
+  /// No description provided for @turnServerNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Not configured'**
+  String get turnServerNotConfigured;
+
+  /// No description provided for @turnServerDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TURN server'**
+  String get turnServerDialogTitle;
+
+  /// No description provided for @turnServerExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'A TURN server relays call audio and video when two phones cannot connect directly. Use your own relay. The free STUN servers stay active either way.'**
+  String get turnServerExplanation;
+
+  /// No description provided for @turnServerUrlsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Server address'**
+  String get turnServerUrlsLabel;
+
+  /// No description provided for @turnServerUrlsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'turn:your-server.example:3478'**
+  String get turnServerUrlsHint;
+
+  /// No description provided for @turnServerUsernameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Username (optional)'**
+  String get turnServerUsernameLabel;
+
+  /// No description provided for @turnServerPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password (optional)'**
+  String get turnServerPasswordLabel;
+
+  /// No description provided for @turnServerInvalidUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid TURN address that starts with turn: or turns:.'**
+  String get turnServerInvalidUrl;
+
+  /// No description provided for @signalingServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Signaling server'**
+  String get signalingServerTitle;
+
+  /// No description provided for @signalingServerDefaultNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Default server'**
+  String get signalingServerDefaultNote;
+
+  /// No description provided for @signalingServerDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Signaling server'**
+  String get signalingServerDialogTitle;
+
+  /// No description provided for @signalingServerExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'The signaling server passes connection setup messages between phones. Change it only if you run your own server.'**
+  String get signalingServerExplanation;
+
+  /// No description provided for @signalingServerUrlLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'WebSocket address'**
+  String get signalingServerUrlLabel;
+
+  /// No description provided for @signalingServerUrlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'wss://your-server.example/ws'**
+  String get signalingServerUrlHint;
+
+  /// No description provided for @signalingServerInvalidUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid WebSocket address that starts with ws:// or wss://.'**
+  String get signalingServerInvalidUrl;
+
+  /// No description provided for @resetToDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to default'**
+  String get resetToDefault;
+
+  /// No description provided for @saveSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveSettings;
+
+  /// No description provided for @safetyNumberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety number'**
+  String get safetyNumberTitle;
+
+  /// No description provided for @safetyNumberExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare this number with the other person in person or over a trusted channel. If it matches, nobody is in the middle of your chat. If it does not match, do not trust this chat.'**
+  String get safetyNumberExplanation;
+
+  /// No description provided for @safetyNumberVerifiedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified contact'**
+  String get safetyNumberVerifiedBadge;
+
+  /// No description provided for @safetyNumberUnverifiedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Not verified'**
+  String get safetyNumberUnverifiedBadge;
+
+  /// No description provided for @safetyNumberMarkVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as verified'**
+  String get safetyNumberMarkVerified;
+
+  /// No description provided for @safetyNumberMarkUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove verification'**
+  String get safetyNumberMarkUnverified;
+
+  /// No description provided for @safetyNumberUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not build the safety number.'**
+  String get safetyNumberUnavailable;
+
+  /// No description provided for @callSettingsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Call settings saved.'**
+  String get callSettingsSaved;
 }
 
 class _AppLocalizationsDelegate

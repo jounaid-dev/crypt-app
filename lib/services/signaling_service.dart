@@ -628,6 +628,8 @@ class SignalingService {
     required RTCSessionDescription offer,
     required String callId,
     required bool video,
+    String? signature,
+    String? senderSigningPublicKey,
   }) {
     _send({
       "type": "offer",
@@ -641,6 +643,8 @@ class SignalingService {
         "sdp": offer.sdp,
         "type": offer.type,
         "sid": "call_$callId",
+        "signature": ?signature,
+        "senderSigningPublicKey": ?senderSigningPublicKey,
       },
     });
   }
@@ -649,6 +653,8 @@ class SignalingService {
     required String target,
     required RTCSessionDescription answer,
     required String callId,
+    String? signature,
+    String? senderSigningPublicKey,
   }) {
     _send({
       "type": "answer",
@@ -661,6 +667,8 @@ class SignalingService {
         "sdp": answer.sdp,
         "type": answer.type,
         "sid": "call_$callId",
+        "signature": ?signature,
+        "senderSigningPublicKey": ?senderSigningPublicKey,
       },
     });
   }

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'identity_service.dart';
@@ -9,17 +7,14 @@ class SessionService {
 
   static final SessionService instance = SessionService._();
 
-  /// Where the unlock password is kept between app launches.
+  /// Where older builds kept the unlock password between app launches.
   ///
-  /// FlutterSecureStorage is backed by the Android Keystore / iOS Keychain, so
-  /// the value is encrypted at rest by the OS and other apps cannot read it.
-  /// It is still the real password, which is why [lock] deletes it: signing out
-  /// must leave nothing behind.
-  ///
-  /// Without this, a returning user lands on HomePage with no password in
-  /// memory, every stored message fails to decrypt, and sending throws
-  /// "Identity locked." until they sign out and in again.
-  static const String _storedPasswordKey = "session_unlock_password";
+  /// The raw password is no longer stored on disk. Keeping the unlock password
+  /// meant anyone who could read the OS keystore entry had the account
+  /// password itself, not just the derived keys. The password now lives only
+  /// in memory for the current launch, and a returning user unlocks on the
+  /// UnlockPage once per cold start.
+  static const String _legacyStoredPasswordKey = "session_unlock_password";
 
   final FlutterSecureStorage _storage = const FlutterSecureStorage();
 
@@ -31,48 +26,41 @@ class SessionService {
 
   String? get password => _password;
 
-  /// Unlocks the session and remembers [password] for the next cold start.
+  /// Unlocks the session for this launch only.
   ///
-  /// A write failure is swallowed on purpose: a device whose keystore is
-  /// unavailable must still be able to sign in, it just will not keep the
-  /// session across a restart.
+  /// Any password left on disk by an older build is removed here so it does
+  /// not survive the upgrade.
   Future<void> remember(String password) async {
     unlock(password);
 
     try {
-      await _storage.write(key: _storedPasswordKey, value: password);
+      await _storage.delete(key: _legacyStoredPasswordKey);
     } catch (_) {
-      // Session stays memory-only for this launch.
+      // Nothing to clean up, or storage is unavailable.
     }
   }
 
   /// Reopens the stored session on a cold start.
   ///
-  /// Returns true when a password is available again. Safe to call more than
-  /// once: an in-memory password wins, so a rebuild never re-reads the
-  /// keystore and never re-runs PBKDF2.
+  /// Returns true only when a password is already in memory. The old stored
+  /// copy is deleted (if present) and false is returned, so startup shows the
+  /// UnlockPage and asks for the password again.
   Future<bool> restore() async {
     if (_password != null) {
       return true;
     }
 
     try {
-      final stored = await _storage.read(key: _storedPasswordKey);
+      final legacy = await _storage.read(key: _legacyStoredPasswordKey);
 
-      if (stored == null || stored.isEmpty) {
-        return false;
+      if (legacy != null && legacy.isNotEmpty) {
+        await _storage.delete(key: _legacyStoredPasswordKey);
       }
-
-      _password = stored;
-
-      // Deliberately not awaited: startup must not block on PBKDF2. The first
-      // real key use awaits the same derivation, which is already in flight.
-      unawaited(IdentityService.warmKeyCache(stored));
-
-      return true;
     } catch (_) {
-      return false;
+      // Never fail startup because of a storage cleanup problem.
     }
+
+    return false;
   }
 
   /// Ends the session and takes the derived keypairs out of memory.
@@ -87,9 +75,9 @@ class SessionService {
 
     IdentityService.clearKeyCache();
 
-    // A sign-out must not leave the password on the device either.
-    unawaited(
-      _storage.delete(key: _storedPasswordKey).catchError((_) {}),
-    );
+    // A sign-out must not leave a password on the device either.
+    try {
+      _storage.delete(key: _legacyStoredPasswordKey).ignore();
+    } catch (_) {}
   }
 }
