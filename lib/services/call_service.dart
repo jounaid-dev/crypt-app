@@ -50,6 +50,16 @@ class CallService extends ChangeNotifier {
   StreamSubscription<dynamic>? _signalSubscription;
   bool _ending = false;
 
+  Timer? _ringTimer;
+
+  /// How long an outgoing call rings, or an incoming call waits, before the
+  /// call is ended automatically.
+  static const Duration ringTimeout = Duration(seconds: 45);
+
+  /// Why the last call ended, shown once after the call page closes.
+  /// Values: 'no_answer' or 'declined'. Cleared when the next call starts.
+  String? endReason;
+
   bool get isActive => phase != CallPhase.idle;
 
   Future<void> ensureListening() async {
@@ -95,6 +105,7 @@ class CallService extends ChangeNotifier {
     isMuted = false;
     errorMessage = null;
     connectedAt = null;
+    endReason = null;
 
     phase = CallPhase.outgoing;
     notifyListeners();
@@ -123,6 +134,8 @@ class CallService extends ChangeNotifier {
         callId: callId!,
         video: video,
       );
+
+      _startRingTimer('cancel');
 
       phase = CallPhase.connecting;
       notifyListeners();
@@ -258,8 +271,11 @@ class CallService extends ChangeNotifier {
   }
 
   Future<void> _createPeerConnection() async {
+    final List<Map<String, dynamic>> iceServers =
+        await WebRTCService.resolveIceServers();
+
     _peerConnection = await createPeerConnection({
-      'iceServers': WebRTCService.iceServers,
+      'iceServers': iceServers,
       'iceTransportPolicy': 'all',
       'bundlePolicy': 'balanced',
       'rtcpMuxPolicy': 'require',
@@ -329,6 +345,9 @@ class CallService extends ChangeNotifier {
   void _markConnected() {
     if (phase == CallPhase.connected) return;
 
+    _ringTimer?.cancel();
+    _ringTimer = null;
+
     phase = CallPhase.connected;
     connectedAt ??= DateTime.now();
     notifyListeners();
@@ -389,6 +408,8 @@ class CallService extends ChangeNotifier {
           _pendingCandidates.clear();
           phase = CallPhase.incoming;
 
+          _startRingTimer('cancel');
+
           await ensureListening();
           notifyListeners();
           return;
@@ -396,7 +417,7 @@ class CallService extends ChangeNotifier {
 
         if (action == 'end' || action == 'cancel' || action == 'reject') {
           if (incomingCallId == callId) {
-            await _remoteEnded();
+            await _remoteEnded(action);
           }
           return;
         }
@@ -452,11 +473,54 @@ class CallService extends ChangeNotifier {
     }
   }
 
-  Future<void> _remoteEnded() async {
+  Future<void> _remoteEnded([String? action]) async {
+    if (phase == CallPhase.outgoing) {
+      if (action == 'reject') {
+        endReason = 'declined';
+      } else if (action == 'cancel') {
+        endReason = 'no_answer';
+      }
+    }
+
     await _cleanup();
   }
 
+  /// Ends a call that was never answered, and tells the other side.
+  void _startRingTimer(String timeoutAction) {
+    _ringTimer?.cancel();
+
+    _ringTimer = Timer(ringTimeout, () {
+      _ringTimer = null;
+
+      if (phase == CallPhase.connected || phase == CallPhase.idle) return;
+
+      final peer = peerUsername;
+      final id = callId;
+
+      if (peer != null && id != null) {
+        _signaling.sendCallControl(
+          target: peer,
+          callId: id,
+          action: timeoutAction,
+        );
+      }
+
+      if (phase == CallPhase.outgoing) {
+        endReason = 'no_answer';
+      }
+
+      unawaited(_cleanup());
+    });
+  }
+
+  void clearEndReason() {
+    endReason = null;
+  }
+
   Future<void> _cleanup({bool stopRemoteControl = false}) async {
+    _ringTimer?.cancel();
+    _ringTimer = null;
+
     if (_ending) return;
     _ending = true;
 

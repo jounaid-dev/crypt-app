@@ -60,6 +60,10 @@ class _ChatPageState extends State<ChatPage> {
 
   final ImagePicker _imagePicker = ImagePicker();
 
+  /// Upper limits so one message cannot fill the local chat database.
+  static const int _maxPhotoBytes = 8 * 1024 * 1024;
+  static const Duration _maxVoiceDuration = Duration(minutes: 5);
+
   final AudioRecorder _recorder = AudioRecorder();
 
   final AudioPlayer _audioPlayer = AudioPlayer();
@@ -2231,6 +2235,14 @@ class _ChatPageState extends State<ChatPage> {
 
       if (bytes.isEmpty) return;
 
+      if (bytes.length > _maxPhotoBytes) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.mediaTooLarge)),
+        );
+        return;
+      }
+
       final envelope = jsonEncode({
         'type': 'image',
         'data': base64Encode(bytes),
@@ -2309,8 +2321,15 @@ class _ChatPageState extends State<ChatPage> {
       _recordTimer = Timer.periodic(const Duration(seconds: 1), (_) {
         if (!mounted || !_isRecording || _recordStartedAt == null) return;
 
+        final elapsedNow = DateTime.now().difference(_recordStartedAt!);
+
+        if (elapsedNow >= _maxVoiceDuration) {
+          unawaited(_stopVoiceRecordingAndSend());
+          return;
+        }
+
         setState(() {
-          _recordElapsed = DateTime.now().difference(_recordStartedAt!);
+          _recordElapsed = elapsedNow;
         });
       });
     } catch (e) {
@@ -2712,6 +2731,21 @@ class _ChatPageState extends State<ChatPage> {
           ),
         ),
       );
+
+      if (!mounted) return;
+
+      final reason = call.endReason;
+      call.clearEndReason();
+
+      if (reason == 'no_answer' || reason == 'declined') {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              reason == 'declined' ? l10n.callDeclined : l10n.callNoAnswer,
+            ),
+          ),
+        );
+      }
     } catch (e) {
       debugPrint("[Call] Start failed: $e");
 

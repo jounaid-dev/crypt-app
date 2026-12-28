@@ -108,6 +108,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   bool _showingIncomingCall = false;
 
+  /// Context of the incoming call dialog, so a timeout or a cancel from the
+  /// caller can close it.
+  BuildContext? _incomingCallDialogContext;
+
   // ============================================================
   // INIT
   // ============================================================
@@ -136,6 +140,16 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   void _onCallStateChanged() {
     final call = CallService.instance;
 
+    // The caller gave up, or the ring timeout fired: close the dialog if it
+    // is still on screen.
+    if (call.phase == CallPhase.idle && _incomingCallDialogContext != null) {
+      final dialogContext = _incomingCallDialogContext;
+      _incomingCallDialogContext = null;
+      if (dialogContext != null && dialogContext.mounted) {
+        Navigator.of(dialogContext).pop(false);
+      }
+    }
+
     if (call.phase != CallPhase.incoming || _showingIncomingCall) return;
     if (!mounted) return;
 
@@ -154,26 +168,29 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       final accepted = await showDialog<bool>(
         context: context,
         barrierDismissible: false,
-        builder: (dialogContext) => AlertDialog(
-          title: Text('Incoming ${isVideo ? 'video' : 'voice'} call'),
-          content: Text(peer),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text('Decline'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text('Accept'),
-            ),
-          ],
-        ),
+        builder: (dialogContext) {
+          _incomingCallDialogContext = dialogContext;
+          return AlertDialog(
+            title: Text('Incoming ${isVideo ? 'video' : 'voice'} call'),
+            content: Text(peer),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: const Text('Decline'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: const Text('Accept'),
+              ),
+            ],
+          );
+        },
       );
 
-      if (accepted == true) {
+      if (accepted == true && call.phase == CallPhase.incoming) {
         await call.accept();
 
-        if (!mounted) return;
+        if (!mounted || !call.isActive) return;
 
         await Navigator.push(
           context,
@@ -188,6 +205,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         await call.reject();
       }
     } finally {
+      _incomingCallDialogContext = null;
       _showingIncomingCall = false;
     }
   }
