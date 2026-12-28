@@ -53,6 +53,7 @@ class CallService extends ChangeNotifier {
 
   RTCPeerConnection? _peerConnection;
   MediaStream? _localStream;
+  MediaStream? _remoteStream;
   RTCSessionDescription? _pendingOffer;
   final List<RTCIceCandidate> _pendingCandidates = <RTCIceCandidate>[];
 
@@ -499,10 +500,34 @@ class CallService extends ChangeNotifier {
       );
     };
 
-    pc.onTrack = (event) {
-      if (event.streams.isNotEmpty) {
-        remoteRenderer.srcObject = event.streams.first;
+    pc.onTrack = (event) async {
+      try {
+        // Some Android devices do not send the stream id with each track, so
+        // event.streams can be empty. In that case build our own remote stream
+        // from the incoming tracks. Without this the remote video stays black
+        // and no audio plays because no renderer is attached.
+        var stream = event.streams.isNotEmpty
+            ? event.streams.first
+            : _remoteStream;
+
+        if (stream == null) {
+          stream = await createLocalMediaStream('remote_${callId ?? 'call'}');
+        }
+
+        if (event.streams.isEmpty) {
+          final alreadyThere = stream.getTracks().any(
+            (track) => track.id == event.track.id,
+          );
+          if (!alreadyThere) {
+            await stream.addTrack(event.track);
+          }
+        }
+
+        _remoteStream = stream;
+        remoteRenderer.srcObject = stream;
         notifyListeners();
+      } catch (e) {
+        debugPrint('[Call] Could not attach remote track: $e');
       }
     };
 
@@ -824,6 +849,8 @@ class CallService extends ChangeNotifier {
         localRenderer.srcObject = null;
         remoteRenderer.srcObject = null;
       } catch (_) {}
+
+      _remoteStream = null;
 
       _pendingOffer = null;
       _pendingCandidates.clear();
