@@ -144,6 +144,8 @@ class CallService extends ChangeNotifier {
       // the DTLS fingerprint of the call, so the receiver can check that the
       // media comes from the contact it trusts and not from someone in the
       // middle who changed the fingerprint in transit.
+      final timestamp = DateTime.now().millisecondsSinceEpoch;
+
       final signature = await _signCallFields(
         _callSignFields(
           action: 'invite',
@@ -153,6 +155,7 @@ class CallService extends ChangeNotifier {
           sdp: offer.sdp ?? '',
           sdpType: offer.type ?? 'offer',
           video: video,
+          timestamp: timestamp,
         ),
       );
 
@@ -167,6 +170,7 @@ class CallService extends ChangeNotifier {
         video: video,
         signature: signature.signature,
         senderSigningPublicKey: signature.publicKey,
+        timestamp: timestamp,
       );
 
       _startRingTimer('cancel');
@@ -197,6 +201,7 @@ class CallService extends ChangeNotifier {
     required String sdp,
     required String sdpType,
     bool? video,
+    required int timestamp,
   }) {
     return <String, dynamic>{
       'kind': 'call',
@@ -207,7 +212,19 @@ class CallService extends ChangeNotifier {
       'sdp': sdp,
       'type': sdpType,
       'video': ?video,
+      'timestamp': timestamp,
     };
+  }
+
+  /// Rejects a signed call frame that is too old to be a live call (a replay
+  /// of an old invite or answer) or dated too far in the future.
+  static bool _isTimestampFresh(Object? rawTimestamp) {
+    if (rawTimestamp is! int) return false;
+
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final age = now - rawTimestamp;
+
+    return age >= -60000 && age <= 5 * 60 * 1000;
   }
 
   Future<({String signature, String publicKey})?> _signCallFields(
@@ -336,6 +353,8 @@ class CallService extends ChangeNotifier {
         throw StateError('Current username is unavailable.');
       }
 
+      final timestamp = DateTime.now().millisecondsSinceEpoch;
+
       final signature = await _signCallFields(
         _callSignFields(
           action: 'answer',
@@ -344,6 +363,7 @@ class CallService extends ChangeNotifier {
           receiver: peerUsername!,
           sdp: answer.sdp ?? '',
           sdpType: answer.type ?? 'answer',
+          timestamp: timestamp,
         ),
       );
 
@@ -357,6 +377,7 @@ class CallService extends ChangeNotifier {
         callId: callId!,
         signature: signature.signature,
         senderSigningPublicKey: signature.publicKey,
+        timestamp: timestamp,
       );
     } catch (e) {
       errorMessage = _friendlyError(e);
@@ -578,6 +599,13 @@ class CallService extends ChangeNotifier {
 
           if (myUsername == null || myUsername.trim().isEmpty) return;
 
+          final inviteTimestamp = payload['timestamp'];
+
+          if (!_isTimestampFresh(inviteTimestamp)) {
+            debugPrint('[Call] Ignored stale call invite from $sender');
+            return;
+          }
+
           final verified = await _verifyCallFields(
             payload: payload,
             fields: _callSignFields(
@@ -588,6 +616,7 @@ class CallService extends ChangeNotifier {
               sdp: sdp,
               sdpType: offerType,
               video: payload['video'] == true,
+              timestamp: inviteTimestamp as int,
             ),
             sender: sender,
           );
@@ -643,6 +672,13 @@ class CallService extends ChangeNotifier {
 
         if (myUsername == null || myUsername.trim().isEmpty) return;
 
+        final answerTimestamp = payload['timestamp'];
+
+        if (!_isTimestampFresh(answerTimestamp)) {
+          debugPrint('[Call] Ignored stale call answer from $sender');
+          return;
+        }
+
         final verifiedAnswer = await _verifyCallFields(
           payload: payload,
           fields: _callSignFields(
@@ -652,6 +688,7 @@ class CallService extends ChangeNotifier {
             receiver: myUsername,
             sdp: sdp,
             sdpType: answerType,
+            timestamp: answerTimestamp as int,
           ),
           sender: sender,
         );

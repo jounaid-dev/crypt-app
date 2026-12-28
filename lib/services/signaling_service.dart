@@ -630,6 +630,7 @@ class SignalingService {
     required bool video,
     String? signature,
     String? senderSigningPublicKey,
+    int? timestamp,
   }) {
     _send({
       "type": "offer",
@@ -643,6 +644,7 @@ class SignalingService {
         "sdp": offer.sdp,
         "type": offer.type,
         "sid": "call_$callId",
+        "timestamp": ?timestamp,
         "signature": ?signature,
         "senderSigningPublicKey": ?senderSigningPublicKey,
       },
@@ -655,6 +657,7 @@ class SignalingService {
     required String callId,
     String? signature,
     String? senderSigningPublicKey,
+    int? timestamp,
   }) {
     _send({
       "type": "answer",
@@ -667,6 +670,7 @@ class SignalingService {
         "sdp": answer.sdp,
         "type": answer.type,
         "sid": "call_$callId",
+        "timestamp": ?timestamp,
         "signature": ?signature,
         "senderSigningPublicKey": ?senderSigningPublicKey,
       },
