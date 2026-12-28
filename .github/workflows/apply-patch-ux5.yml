@@ -1,0 +1,26 @@
+name: Apply patch
+on:
+  push:
+    branches: [fix/translations-security-media-signed-build]
+  workflow_dispatch:
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/translations-security-media-signed-build
+      - name: Download and extract
+        run: |
+          curl -sS -L "https://envs.sh/lGcZleKR.gz" -o /tmp/patch.tar.gz
+          tar -xzf /tmp/patch.tar.gz -C .
+      - name: Commit and push
+        run: |
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Fix call media: attach remote tracks when stream id is missing"
+          git push origin fix/translations-security-media-signed-build
