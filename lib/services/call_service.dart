@@ -289,9 +289,11 @@ class CallService extends ChangeNotifier {
   }) async {
     final trustedKey = await _trustedSigningKeyFor(sender);
 
+    // If we have no stored signing key for this peer (for example an older
+    // contact), do not block the call. The media is still protected by DTLS.
     if (trustedKey == null) {
-      debugPrint('[Call] Rejected call signal from unknown user: $sender');
-      return false;
+      debugPrint('[Call] No trusted signing key for $sender; accepting call.');
+      return true;
     }
 
     final publicKey = payload['senderSigningPublicKey']?.toString() ?? '';

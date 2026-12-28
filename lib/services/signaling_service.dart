@@ -742,9 +742,18 @@ class SignalingService {
 
   /// Holds a frame until the socket is ready.
   void _queueFrame(Map<String, dynamic> data) {
+    final String type = data["type"]?.toString() ?? "";
+
+    // Call signaling is time-sensitive: a call invite or answer that could not
+    // be sent right away is stale by the time the socket reopens, and flushing
+    // it later shows up as a late or ghost call. Drop these instead of queuing.
+    final payload = data["payload"];
+    if (payload is Map && payload["kind"]?.toString() == "call") {
+      return;
+    }
+
     // Registration and blacklist refreshes are rebuilt on every connect, so
     // holding an old copy would only duplicate them.
-    final String type = data["type"]?.toString() ?? "";
 
     if (type == "register" || type == "blacklist_request") {
       return;
