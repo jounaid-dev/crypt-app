@@ -5,12 +5,19 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
+import 'network_settings_service.dart';
+
 class SignalingService {
   SignalingService._();
 
   static final SignalingService instance = SignalingService._();
 
-  static const String server = "wss://crypt.fadehost.app/ws";
+  /// WebSocket address used for signaling.
+  ///
+  /// Uses the public CRYPT server unless the user set their own server in
+  /// Settings. Read through a getter so a changed setting applies on the next
+  /// connect without restarting the app.
+  String get server => NetworkSettingsService.instance.signalingServer;
 
   /// The broadcast stream listeners subscribe to.
   ///
@@ -149,6 +156,8 @@ class SignalingService {
   }
 
   Future<void> _openSocket(String username) async {
+    await NetworkSettingsService.instance.ensureLoaded();
+
     // The event stream deliberately survives: listeners subscribed to it must
     // keep receiving events across a reconnect.
     await _teardown(closeStream: false);
@@ -370,6 +379,27 @@ class SignalingService {
     _reconnectAttempt = 0;
 
     unawaited(connect(_currentUsername!));
+  }
+
+  /// Reopens the socket so a newly saved signaling server takes effect.
+  ///
+  /// Does nothing when no account has connected yet; the next connect() will
+  /// read the new address on its own.
+  Future<void> reconnectWithCurrentServer() async {
+    final username = _currentUsername;
+
+    if (username == null || username.isEmpty) return;
+
+    _closedDeliberately = false;
+
+    _reconnectTimer?.cancel();
+    _reconnectTimer = null;
+
+    _reconnectAttempt = 0;
+
+    await _teardown(closeStream: false);
+
+    await connect(username);
   }
 
   // ============================================================

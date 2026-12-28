@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
@@ -24,6 +25,8 @@ import '../services/message_service.dart';
 import '../widgets/premium_widgets.dart';
 import '../widgets/pin_entry_dialog.dart';
 import '../services/session_service.dart';
+import '../services/network_settings_service.dart';
+import '../services/signaling_service.dart';
 import 'admin_access_page.dart';
 import 'admin_panel_page.dart';
 import 'report_page.dart';
@@ -96,6 +99,14 @@ class _SettingsPageState extends State<SettingsPage>
   bool _pendingProof = false;
   bool _isCountdownRunning = false;
 
+  // Optional call and connection settings: a user-supplied TURN relay and a
+  // user-supplied signaling server. Both stay off / default until changed.
+  bool _turnEnabled = false;
+  String _turnUrls = '';
+  String _turnUsername = '';
+  String _turnPassword = '';
+  String _signalingUrl = NetworkSettingsService.defaultSignalingServer;
+
   /// Persisted switch for "require the master password to open Settings".
   ///
   /// Absent means false. A user is never asked for a password to protect a
@@ -130,6 +141,7 @@ class _SettingsPageState extends State<SettingsPage>
     // prompt appeared.
     _bootstrapSettings();
     _loadCurrentLanguage();
+    _loadNetworkSettings();
   }
 
   /// Loads the protection preference, then applies the lock, then loads the
@@ -199,7 +211,11 @@ class _SettingsPageState extends State<SettingsPage>
   }
 
   Future<void> _refreshSettingsPreferences() async {
-    await Future.wait([_loadCurrentLanguage(), _loadThemeFromStorage()]);
+    await Future.wait([
+      _loadCurrentLanguage(),
+      _loadThemeFromStorage(),
+      _loadNetworkSettings(),
+    ]);
 
     if (!mounted) return;
 
@@ -1614,6 +1630,48 @@ class _SettingsPageState extends State<SettingsPage>
             ),
 
         // ======================================================
+        // CALLS AND CONNECTION
+        //
+        // Optional on purpose: free STUN and the public signaling server stay
+        // the default. A user who needs a relay on mobile data, or who runs a
+        // private server, can set it here.
+        // ======================================================
+        _SettingsSectionHeader(loc.settingsSectionNetwork),
+
+        SwitchListTile(
+          title: Text(loc.turnServerTitle),
+          subtitle: Text(loc.turnServerSubtitle),
+          value: _turnEnabled,
+          onChanged: (value) => _handleTurnEnabledChanged(value),
+        ),
+
+        ListTile(
+          leading: const Icon(Icons.dns_outlined),
+          title: Text(loc.turnServerDetailsTitle),
+          subtitle: Text(
+            _turnUrls.isEmpty ? loc.turnServerNotConfigured : _turnUrls,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => _editTurnSettings(),
+        ),
+
+        ListTile(
+          leading: const Icon(Icons.hub_outlined),
+          title: Text(loc.signalingServerTitle),
+          subtitle: Text(
+            NetworkSettingsService.instance.hasCustomSignalingServer
+                ? _signalingUrl
+                : '$_signalingUrl\n${loc.signalingServerDefaultNote}',
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => _editSignalingServer(),
+        ),
+
+        // ======================================================
         // PREMIUM
         //
         // The locked chats above are the only premium feature today, and the
@@ -1792,6 +1850,143 @@ class _SettingsPageState extends State<SettingsPage>
   }
 
   // ============================================================
+  // CALLS AND CONNECTION (TURN AND SIGNALING)
+  // ============================================================
+
+  Future<void> _loadNetworkSettings() async {
+    final net = NetworkSettingsService.instance;
+
+    await net.ensureLoaded();
+
+    if (!mounted) return;
+
+    setState(() {
+      _turnEnabled = net.turnEnabled;
+      _turnUrls = net.turnUrls.join(', ');
+      _turnUsername = net.turnUsername;
+      _turnPassword = net.turnPassword;
+      _signalingUrl = net.signalingServer;
+    });
+  }
+
+  void _showSettingsSnack(String message) {
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  Future<void> _handleTurnEnabledChanged(bool value) async {
+    final loc = AppLocalizations.of(context)!;
+    final net = NetworkSettingsService.instance;
+
+    // Turning TURN on for the first time needs an address, so open the dialog.
+    if (value && net.turnUrls.isEmpty) {
+      await _editTurnSettings(initialEnabled: true);
+      return;
+    }
+
+    try {
+      await net.setTurnConfig(
+        enabled: value,
+        urls: _turnUrls,
+        username: _turnUsername,
+        password: _turnPassword,
+      );
+    } catch (e) {
+      debugPrint("[Settings] Could not save TURN setting: $e");
+      _showSettingsSnack(loc.settingsSaveFailed);
+      return;
+    }
+
+    if (!mounted) return;
+
+    setState(() {
+      _turnEnabled = net.turnEnabled;
+    });
+  }
+
+  Future<void> _editTurnSettings({bool initialEnabled = false}) async {
+    final loc = AppLocalizations.of(context)!;
+
+    final result = await showDialog<_TurnSettingsResult>(
+      context: context,
+      builder: (_) => _TurnSettingsDialog(
+        enabled: initialEnabled || _turnEnabled,
+        urls: _turnUrls,
+        username: _turnUsername,
+        password: _turnPassword,
+      ),
+    );
+
+    if (result == null || !mounted) return;
+
+    final net = NetworkSettingsService.instance;
+
+    try {
+      await net.setTurnConfig(
+        enabled: result.enabled,
+        urls: result.urls,
+        username: result.username,
+        password: result.password,
+      );
+    } catch (e) {
+      debugPrint("[Settings] Could not save TURN settings: $e");
+      _showSettingsSnack(loc.settingsSaveFailed);
+      return;
+    }
+
+    if (!mounted) return;
+
+    setState(() {
+      _turnEnabled = net.turnEnabled;
+      _turnUrls = net.turnUrls.join(', ');
+      _turnUsername = net.turnUsername;
+      _turnPassword = net.turnPassword;
+    });
+
+    _showSettingsSnack(loc.callSettingsSaved);
+  }
+
+  Future<void> _editSignalingServer() async {
+    final loc = AppLocalizations.of(context)!;
+    final net = NetworkSettingsService.instance;
+
+    final result = await showDialog<String>(
+      context: context,
+      builder: (_) => _SignalingServerDialog(
+        currentUrl: net.hasCustomSignalingServer ? net.signalingServer : '',
+      ),
+    );
+
+    if (result == null || !mounted) return;
+
+    try {
+      if (result.isEmpty) {
+        await net.resetSignalingServer();
+      } else {
+        await net.setSignalingServer(result);
+      }
+    } catch (e) {
+      debugPrint("[Settings] Could not save signaling server: $e");
+      _showSettingsSnack(loc.settingsSaveFailed);
+      return;
+    }
+
+    if (!mounted) return;
+
+    setState(() {
+      _signalingUrl = net.signalingServer;
+    });
+
+    _showSettingsSnack(loc.callSettingsSaved);
+
+    // Apply the new address to an open connection right away.
+    unawaited(SignalingService.instance.reconnectWithCurrentServer());
+  }
+
+  // ============================================================
   // DISPOSE
   // ============================================================
 
@@ -1800,6 +1995,258 @@ class _SettingsPageState extends State<SettingsPage>
     WidgetsBinding.instance.removeObserver(this);
 
     super.dispose();
+  }
+}
+
+/// Result returned by the TURN settings dialog.
+class _TurnSettingsResult {
+  final bool enabled;
+  final String urls;
+  final String username;
+  final String password;
+
+  const _TurnSettingsResult({
+    required this.enabled,
+    required this.urls,
+    required this.username,
+    required this.password,
+  });
+}
+
+/// Dialog for the optional TURN relay. All fields are validated before the
+/// dialog closes, so an invalid address cannot be saved.
+class _TurnSettingsDialog extends StatefulWidget {
+  final bool enabled;
+  final String urls;
+  final String username;
+  final String password;
+
+  const _TurnSettingsDialog({
+    required this.enabled,
+    required this.urls,
+    required this.username,
+    required this.password,
+  });
+
+  @override
+  State<_TurnSettingsDialog> createState() => _TurnSettingsDialogState();
+}
+
+class _TurnSettingsDialogState extends State<_TurnSettingsDialog> {
+  late final TextEditingController _urlsController;
+  late final TextEditingController _usernameController;
+  late final TextEditingController _passwordController;
+  late bool _enabled;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _enabled = widget.enabled;
+    _urlsController = TextEditingController(text: widget.urls);
+    _usernameController = TextEditingController(text: widget.username);
+    _passwordController = TextEditingController(text: widget.password);
+  }
+
+  @override
+  void dispose() {
+    _urlsController.dispose();
+    _usernameController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    final loc = AppLocalizations.of(context)!;
+    final rawUrls = _urlsController.text;
+
+    if (_enabled && NetworkSettingsService.splitServerList(rawUrls).isEmpty) {
+      setState(() {
+        _error = loc.turnServerInvalidUrl;
+      });
+      return;
+    }
+
+    if (NetworkSettingsService.hasInvalidTurnUrl(rawUrls)) {
+      setState(() {
+        _error = loc.turnServerInvalidUrl;
+      });
+      return;
+    }
+
+    Navigator.of(context).pop(
+      _TurnSettingsResult(
+        enabled: _enabled,
+        urls: rawUrls,
+        username: _usernameController.text,
+        password: _passwordController.text,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+
+    return AlertDialog(
+      title: Text(loc.turnServerDialogTitle),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(loc.turnServerTitle),
+              value: _enabled,
+              onChanged: (value) {
+                setState(() {
+                  _enabled = value;
+                  _error = null;
+                });
+              },
+            ),
+            const SizedBox(height: 4),
+            Text(
+              loc.turnServerExplanation,
+              style: const TextStyle(fontSize: 13),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _urlsController,
+              keyboardType: TextInputType.url,
+              autocorrect: false,
+              decoration: InputDecoration(
+                labelText: loc.turnServerUrlsLabel,
+                hintText: loc.turnServerUrlsHint,
+                errorText: _error,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _usernameController,
+              autocorrect: false,
+              decoration: InputDecoration(
+                labelText: loc.turnServerUsernameLabel,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _passwordController,
+              obscureText: true,
+              autocorrect: false,
+              decoration: InputDecoration(
+                labelText: loc.turnServerPasswordLabel,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(loc.cancel),
+        ),
+        FilledButton(
+          onPressed: _save,
+          child: Text(loc.saveSettings),
+        ),
+      ],
+    );
+  }
+}
+
+/// Dialog for the optional signaling server. Pops with "" to reset to the
+/// default server, or with a validated ws:// / wss:// address to save it.
+class _SignalingServerDialog extends StatefulWidget {
+  final String currentUrl;
+
+  const _SignalingServerDialog({required this.currentUrl});
+
+  @override
+  State<_SignalingServerDialog> createState() => _SignalingServerDialogState();
+}
+
+class _SignalingServerDialogState extends State<_SignalingServerDialog> {
+  late final TextEditingController _controller;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.currentUrl);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    final loc = AppLocalizations.of(context)!;
+    final normalized = NetworkSettingsService.normalizeSignalingUrl(
+      _controller.text,
+    );
+
+    if (normalized == null) {
+      setState(() {
+        _error = loc.signalingServerInvalidUrl;
+      });
+      return;
+    }
+
+    Navigator.of(context).pop(normalized);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+
+    return AlertDialog(
+      title: Text(loc.signalingServerDialogTitle),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              loc.signalingServerExplanation,
+              style: const TextStyle(fontSize: 13),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _controller,
+              keyboardType: TextInputType.url,
+              autocorrect: false,
+              decoration: InputDecoration(
+                labelText: loc.signalingServerUrlLabel,
+                hintText: loc.signalingServerUrlHint,
+                errorText: _error,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(''),
+          child: Text(loc.resetToDefault),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(loc.cancel),
+        ),
+        FilledButton(
+          onPressed: _save,
+          child: Text(loc.saveSettings),
+        ),
+      ],
+    );
   }
 }
 

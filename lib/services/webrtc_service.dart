@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 
+import 'network_settings_service.dart';
+
 class WebRTCService {
   WebRTCService._();
 
@@ -11,8 +13,10 @@ class WebRTCService {
   /// Free STUN servers used for direct P2P connections (chat and calls).
   ///
   /// STUN is enough when both devices can reach each other. On strict mobile
-  /// or office networks a TURN relay is required; see the call notes.
-  static const List<Map<String, dynamic>> iceServers = <Map<String, dynamic>>[
+  /// or office networks a TURN relay is required; the user can add their own
+  /// relay in Settings. See [resolveIceServers].
+  static const List<Map<String, dynamic>> defaultIceServers =
+      <Map<String, dynamic>>[
     {
       "urls": [
         "stun:stun.l.google.com:19302",
@@ -28,6 +32,23 @@ class WebRTCService {
       ],
     },
   ];
+
+  /// Default ICE servers plus the user's own TURN relay when one is set in
+  /// Settings. Nothing changes for users who do not set a relay.
+  static Future<List<Map<String, dynamic>>> resolveIceServers() async {
+    final networkSettings = NetworkSettingsService.instance;
+
+    await networkSettings.ensureLoaded();
+
+    final turnEntry = networkSettings.turnServerEntry;
+
+    return <Map<String, dynamic>>[
+      ...defaultIceServers.map(
+        (server) => Map<String, dynamic>.from(server),
+      ),
+      ?turnEntry,
+    ];
+  }
 
   RTCPeerConnection? peerConnection;
   RTCDataChannel? dataChannel;
@@ -98,8 +119,14 @@ class WebRTCService {
 
     _isRemoteDescriptionSet = false;
 
+    final List<Map<String, dynamic>> servers = await resolveIceServers();
+
+    debugPrint(
+      "=== ICE CONFIG: ${servers.length} server group(s) ===",
+    );
+
     peerConnection = await createPeerConnection({
-      "iceServers": iceServers,
+      "iceServers": servers,
       "iceTransportPolicy": "all",
       "bundlePolicy": "balanced",
       "rtcpMuxPolicy": "require",
