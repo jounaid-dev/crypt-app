@@ -248,7 +248,9 @@ class _ScanQrPageState extends State<ScanQrPage> {
         lastMessageAt: now,
         lastMessage: "",
         unreadCount: 0,
-        verified: false,
+        // A QR scan is the trust anchor for the peer's keys, so the contact
+        // is already verified: no safety number comparison is needed.
+        verified: true,
       );
 
       await _conversationService.addConversation(

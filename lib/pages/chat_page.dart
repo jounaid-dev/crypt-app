@@ -82,6 +82,9 @@ class _ChatPageState extends State<ChatPage> {
   /// Whether the user confirmed the contact's safety number.
   late bool _isVerified;
 
+  /// Completer used to wait for the peer's verification answer.
+  Completer<bool>? _verifyCompleter;
+
   bool _isRecording = false;
   DateTime? _recordStartedAt;
   Timer? _recordTimer;
@@ -1705,6 +1708,16 @@ class _ChatPageState extends State<ChatPage> {
         return;
       }
 
+      if (type == "verify_keys") {
+        await _handleIncomingVerify(payload);
+        return;
+      }
+
+      if (type == "verify_keys_result") {
+        await _handleVerifyResult(payload);
+        return;
+      }
+
       // --------------------------------------------------------
       // ACK
       // --------------------------------------------------------
@@ -2580,27 +2593,24 @@ class _ChatPageState extends State<ChatPage> {
   // verified is only a local note after that comparison.
   // ============================================================
 
-  Future<void> _showSafetyNumberDialog() async {
-    final l10n = AppLocalizations.of(context)!;
-
-    final myUsername = _currentUsername ?? await _accountService.getUsername() ?? "";
-    final mySigningKey = await _accountService.getPublicSigningKey() ?? "";
-    final myEncryptionKey = await _accountService.getPublicEncryptionKey() ?? "";
-
-    if (!mounted) return;
+  /// Computes the safety number for this conversation on this device.
+  Future<String?> _computeSafetyNumber() async {
+    final myUsername =
+        _currentUsername ?? await _accountService.getUsername() ?? "";
+    final mySigningKey =
+        await _accountService.getPublicSigningKey() ?? "";
+    final myEncryptionKey =
+        await _accountService.getPublicEncryptionKey() ?? "";
 
     if (myUsername.isEmpty ||
         mySigningKey.isEmpty ||
         myEncryptionKey.isEmpty ||
         widget.conversation.publicSigningKey.isEmpty ||
         widget.conversation.publicEncryptionKey.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.safetyNumberUnavailable)),
-      );
-      return;
+      return null;
     }
 
-    final safetyNumber = SafetyNumberService.generate(
+    return SafetyNumberService.generate(
       myUsername: myUsername,
       mySigningKey: mySigningKey,
       myEncryptionKey: myEncryptionKey,
@@ -2608,74 +2618,211 @@ class _ChatPageState extends State<ChatPage> {
       peerSigningKey: widget.conversation.publicSigningKey,
       peerEncryptionKey: widget.conversation.publicEncryptionKey,
     );
+  }
 
-    final action = await showDialog<String>(
+  Future<void> _markVerified(bool value) async {
+    await _conversationService.updateConversation(
+      widget.conversation.copyWith(verified: value),
+    );
+
+    if (mounted && !_disposed) {
+      setState(() {
+        _isVerified = value;
+      });
+    }
+  }
+
+  Future<void> _showSafetyNumberDialog() async {
+    final l10n = AppLocalizations.of(context)!;
+
+    final safetyNumber = await _computeSafetyNumber();
+
+    if (!mounted) return;
+
+    if (safetyNumber == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.safetyNumberUnavailable)),
+      );
+      return;
+    }
+
+    // Already verified: offer to remove the mark.
+    if (_isVerified) {
+      final remove = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(l10n.safetyNumberTitle),
+          content: Text(l10n.safetyNumberVerifiedBadge),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(l10n.cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(l10n.safetyNumberMarkUnverified),
+            ),
+          ],
+        ),
+      );
+
+      if (remove == true) {
+        await _markVerified(false);
+      }
+
+      return;
+    }
+
+    // Not verified yet. Try an automatic check between the two phones.
+    if (!_isP2PActive) {
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(l10n.safetyNumberTitle),
+          content: const Text(
+            "Connect to the other phone first. The safety check runs "
+            "automatically once both phones are online.",
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(l10n.ok),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+
+    // Show a progress dialog while the two phones compare their keys.
+    showDialog<void>(
       context: context,
+      barrierDismissible: false,
       builder: (dialogContext) => AlertDialog(
         title: Text(l10n.safetyNumberTitle),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l10n.safetyNumberExplanation),
-              const SizedBox(height: 16),
-              Center(
-                child: SelectableText(
-                  safetyNumber,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontFamily: 'monospace',
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    height: 1.5,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              Center(
-                child: Text(
-                  _isVerified
-                      ? l10n.safetyNumberVerifiedBadge
-                      : l10n.safetyNumberUnverifiedBadge,
-                  style: TextStyle(
-                    color: _isVerified ? Colors.green : Colors.orange,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop('toggle'),
-            child: Text(
-              _isVerified
-                  ? l10n.safetyNumberMarkUnverified
-                  : l10n.safetyNumberMarkVerified,
+        content: Row(
+          children: const [
+            SizedBox(
+              width: 24,
+              height: 24,
+              child: CircularProgressIndicator(strokeWidth: 2.5),
             ),
-          ),
-        ],
+            SizedBox(width: 16),
+            Expanded(child: Text("Checking security...")),
+          ],
+        ),
       ),
     );
 
-    if (action == 'toggle') {
-      final nextValue = !_isVerified;
+    _verifyCompleter = Completer<bool>();
 
-      await _conversationService.updateConversation(
-        widget.conversation.copyWith(verified: nextValue),
-      );
+    final sent = await _sendPayload(
+      <String, dynamic>{
+        "type": "verify_keys",
+        "safetyNumber": safetyNumber,
+      },
+      showConnectionError: false,
+    );
 
-      if (mounted && !_disposed) {
-        setState(() {
-          _isVerified = nextValue;
-        });
+    bool match = false;
+
+    if (sent) {
+      try {
+        match = await _verifyCompleter!.future.timeout(
+          const Duration(seconds: 10),
+        );
+      } catch (_) {
+        match = false;
       }
+    }
+
+    _verifyCompleter = null;
+
+    if (mounted) {
+      Navigator.of(context).pop();
+    }
+
+    if (!mounted || _disposed) return;
+
+    if (match) {
+      await _markVerified(true);
+
+      if (!mounted) return;
+
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(l10n.safetyNumberTitle),
+          content: const Text("Secured and trusted."),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(l10n.ok),
+            ),
+          ],
+        ),
+      );
+    } else {
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(l10n.safetyNumberTitle),
+          content: const Text(
+            "Could not verify. Make sure both phones are online and try "
+            "again.",
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(l10n.ok),
+            ),
+          ],
+        ),
+      );
+    }
+  }
+
+  // ============================================================
+  // CONTACT VERIFICATION HANDSHAKE
+  //
+  // Both phones compute the same safety number from the same keys. When one
+  // phone asks for a check, the other answers with its own number and both
+  // mark the contact as trusted only when the two numbers match.
+  // ============================================================
+
+  Future<void> _handleIncomingVerify(Map<String, dynamic> payload) async {
+    final peerNumber = payload["safetyNumber"]?.toString() ?? "";
+
+    final myNumber = await _computeSafetyNumber();
+
+    if (myNumber == null) return;
+
+    final match = peerNumber == myNumber && peerNumber.isNotEmpty;
+
+    await _sendPayload(
+      <String, dynamic>{
+        "type": "verify_keys_result",
+        "match": match,
+      },
+      showConnectionError: false,
+    );
+
+    if (match) {
+      await _markVerified(true);
+    }
+  }
+
+  Future<void> _handleVerifyResult(Map<String, dynamic> payload) async {
+    final match = payload["match"] == true;
+
+    final completer = _verifyCompleter;
+
+    if (completer != null && !completer.isCompleted) {
+      completer.complete(match);
+    }
+
+    if (match) {
+      await _markVerified(true);
     }
   }
 
